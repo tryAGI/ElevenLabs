@@ -29,10 +29,12 @@ namespace ElevenLabs
             public global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? GetTypeInfo(
                 global::System.Type type, global::System.Text.Json.JsonSerializerOptions options)
             {
+                #pragma warning disable CS0618 // Metadata references a deprecated API model.
                 if (type == typeof(global::ElevenLabs.GPTImage1Request))
                 {
-                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0070.Create_GPTImage1Request(options);
+                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0081.Create_GPTImage1Request(options);
                 }
+                #pragma warning restore CS0618
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);
                 return additional;

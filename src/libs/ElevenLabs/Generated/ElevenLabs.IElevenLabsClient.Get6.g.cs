@@ -5,27 +5,27 @@ namespace ElevenLabs
     public partial interface IElevenLabsClient
     {
         /// <summary>
-        /// Get Agent Conversation Ticket<br/>
-        /// Get an agent conversation ticket by ID.
+        /// Get Agent Issue<br/>
+        /// Get an agent issue by ID.
         /// </summary>
-        /// <param name="agentqaTicketId"></param>
+        /// <param name="issueId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AgentConversationTicketResponseModel> Get6Async(
-            string agentqaTicketId,
+        global::System.Threading.Tasks.Task<global::ElevenLabs.AgentIssueResponseModel> Get6Async(
+            string issueId,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Get Agent Conversation Ticket<br/>
-        /// Get an agent conversation ticket by ID.
+        /// Get Agent Issue<br/>
+        /// Get an agent issue by ID.
         /// </summary>
-        /// <param name="agentqaTicketId"></param>
+        /// <param name="issueId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentConversationTicketResponseModel>> Get6AsResponseAsync(
-            string agentqaTicketId,
+        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentIssueResponseModel>> Get6AsResponseAsync(
+            string issueId,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

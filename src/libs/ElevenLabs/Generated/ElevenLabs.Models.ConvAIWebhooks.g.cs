@@ -31,6 +31,13 @@ namespace ElevenLabs
         public global::ElevenLabs.WebhookTranscriptFormat? TranscriptFormat { get; set; }
 
         /// <summary>
+        /// When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.<br/>
+        /// Default Value: true
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("include_envelope")]
+        public bool? IncludeEnvelope { get; set; }
+
+        /// <summary>
         /// When true, JSON post-call transcription webhooks omit the turn-by-turn transcript. Analysis, metadata, and other conversation fields are still sent. Ignored for OpenTelemetry transcript format.<br/>
         /// Default Value: false
         /// </summary>
@@ -61,6 +68,10 @@ namespace ElevenLabs
         /// Format for transcript webhooks.<br/>
         /// Default Value: json
         /// </param>
+        /// <param name="includeEnvelope">
+        /// When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.<br/>
+        /// Default Value: true
+        /// </param>
         /// <param name="excludeTranscript">
         /// When true, JSON post-call transcription webhooks omit the turn-by-turn transcript. Analysis, metadata, and other conversation fields are still sent. Ignored for OpenTelemetry transcript format.<br/>
         /// Default Value: false
@@ -72,11 +83,13 @@ namespace ElevenLabs
             string? postCallWebhookId,
             global::System.Collections.Generic.IList<global::ElevenLabs.WebhookEventType>? events,
             global::ElevenLabs.WebhookTranscriptFormat? transcriptFormat,
+            bool? includeEnvelope,
             bool? excludeTranscript)
         {
             this.PostCallWebhookId = postCallWebhookId;
             this.Events = events;
             this.TranscriptFormat = transcriptFormat;
+            this.IncludeEnvelope = includeEnvelope;
             this.ExcludeTranscript = excludeTranscript;
         }
 

@@ -285,6 +285,44 @@ namespace ElevenLabs
             : throw new global::System.InvalidOperationException($"Expected union variant 'VoicemailDetection' but the value was {ToString()}.");
 
         /// <summary>
+        /// Allows the agent to update the conversation state (e.g. dynamic variables)<br/>
+        /// using user-defined expressions.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::ElevenLabs.UpdateStateToolConfigInput? UpdateState { get; init; }
+#else
+        public global::ElevenLabs.UpdateStateToolConfigInput? UpdateState { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(UpdateState))]
+#endif
+        public bool IsUpdateState => UpdateState != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickUpdateState(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::ElevenLabs.UpdateStateToolConfigInput? value)
+        {
+            value = UpdateState;
+            return IsUpdateState;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ElevenLabs.UpdateStateToolConfigInput PickUpdateState() => UpdateState is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'UpdateState' but the value was {ToString()}.");
+
+        /// <summary>
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -595,6 +633,29 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator Params2(global::ElevenLabs.UpdateStateToolConfigInput value) => new Params2((global::ElevenLabs.UpdateStateToolConfigInput?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::ElevenLabs.UpdateStateToolConfigInput?(Params2 @this) => @this.UpdateState;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public Params2(global::ElevenLabs.UpdateStateToolConfigInput? value)
+        {
+            UpdateState = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static Params2 FromUpdateState(global::ElevenLabs.UpdateStateToolConfigInput? value) => new Params2(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator Params2(global::ElevenLabs.KnowledgeBaseRagToolConfig value) => new Params2((global::ElevenLabs.KnowledgeBaseRagToolConfig?)value);
 
         /// <summary>
@@ -696,6 +757,7 @@ namespace ElevenLabs
             global::ElevenLabs.SkipTurnToolConfig? skipTurn,
             global::ElevenLabs.PlayDTMFToolConfig? playKeypadTouchTone,
             global::ElevenLabs.VoicemailDetectionToolConfig? voicemailDetection,
+            global::ElevenLabs.UpdateStateToolConfigInput? updateState,
             global::ElevenLabs.KnowledgeBaseRagToolConfig? knowledgeBaseRag,
             global::ElevenLabs.KnowledgeBaseToolConfig? knowledgeBase,
             global::ElevenLabs.StartProcedureToolConfig? startProcedure,
@@ -711,6 +773,7 @@ namespace ElevenLabs
             SkipTurn = skipTurn;
             PlayKeypadTouchTone = playKeypadTouchTone;
             VoicemailDetection = voicemailDetection;
+            UpdateState = updateState;
             KnowledgeBaseRag = knowledgeBaseRag;
             KnowledgeBase = knowledgeBase;
             StartProcedure = startProcedure;
@@ -725,6 +788,7 @@ namespace ElevenLabs
             StartProcedure as object ??
             KnowledgeBase as object ??
             KnowledgeBaseRag as object ??
+            UpdateState as object ??
             VoicemailDetection as object ??
             PlayKeypadTouchTone as object ??
             SkipTurn as object ??
@@ -745,6 +809,7 @@ namespace ElevenLabs
             SkipTurn?.ToString() ??
             PlayKeypadTouchTone?.ToString() ??
             VoicemailDetection?.ToString() ??
+            UpdateState?.ToString() ??
             KnowledgeBaseRag?.ToString() ??
             KnowledgeBase?.ToString() ??
             StartProcedure?.ToString() ??
@@ -756,7 +821,7 @@ namespace ElevenLabs
         /// </summary>
         public bool Validate()
         {
-            return IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && IsVoicemailDetection && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsKnowledgeBaseRag && IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsKnowledgeBaseRag && !IsKnowledgeBase && IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && IsEndProcedure;
+            return IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsUpdateState && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsUpdateState && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsUpdateState && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsUpdateState && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsUpdateState && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsUpdateState && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && IsVoicemailDetection && !IsUpdateState && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && IsUpdateState && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsUpdateState && IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsUpdateState && !IsKnowledgeBaseRag && IsKnowledgeBase && !IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsUpdateState && !IsKnowledgeBaseRag && !IsKnowledgeBase && IsStartProcedure && !IsEndProcedure || !IsEndCall && !IsLanguageDetection && !IsTransferToAgent && !IsTransferToNumber && !IsSkipTurn && !IsPlayKeypadTouchTone && !IsVoicemailDetection && !IsUpdateState && !IsKnowledgeBaseRag && !IsKnowledgeBase && !IsStartProcedure && IsEndProcedure;
         }
 
         /// <summary>
@@ -770,6 +835,7 @@ namespace ElevenLabs
             global::System.Func<global::ElevenLabs.SkipTurnToolConfig, TResult>? skipTurn = null,
             global::System.Func<global::ElevenLabs.PlayDTMFToolConfig, TResult>? playKeypadTouchTone = null,
             global::System.Func<global::ElevenLabs.VoicemailDetectionToolConfig, TResult>? voicemailDetection = null,
+            global::System.Func<global::ElevenLabs.UpdateStateToolConfigInput, TResult>? updateState = null,
             global::System.Func<global::ElevenLabs.KnowledgeBaseRagToolConfig, TResult>? knowledgeBaseRag = null,
             global::System.Func<global::ElevenLabs.KnowledgeBaseToolConfig, TResult>? knowledgeBase = null,
             global::System.Func<global::ElevenLabs.StartProcedureToolConfig, TResult>? startProcedure = null,
@@ -809,21 +875,25 @@ namespace ElevenLabs
             {
                 return voicemailDetection(__value6);
             }
-            else if (KnowledgeBaseRag is { } __value7 && knowledgeBaseRag != null)
+            else if (UpdateState is { } __value7 && updateState != null)
             {
-                return knowledgeBaseRag(__value7);
+                return updateState(__value7);
             }
-            else if (KnowledgeBase is { } __value8 && knowledgeBase != null)
+            else if (KnowledgeBaseRag is { } __value8 && knowledgeBaseRag != null)
             {
-                return knowledgeBase(__value8);
+                return knowledgeBaseRag(__value8);
             }
-            else if (StartProcedure is { } __value9 && startProcedure != null)
+            else if (KnowledgeBase is { } __value9 && knowledgeBase != null)
             {
-                return startProcedure(__value9);
+                return knowledgeBase(__value9);
             }
-            else if (EndProcedure is { } __value10 && endProcedure != null)
+            else if (StartProcedure is { } __value10 && startProcedure != null)
             {
-                return endProcedure(__value10);
+                return startProcedure(__value10);
+            }
+            else if (EndProcedure is { } __value11 && endProcedure != null)
+            {
+                return endProcedure(__value11);
             }
 
             return default(TResult);
@@ -847,6 +917,8 @@ namespace ElevenLabs
 
             global::System.Action<global::ElevenLabs.VoicemailDetectionToolConfig>? voicemailDetection = null,
 
+            global::System.Action<global::ElevenLabs.UpdateStateToolConfigInput>? updateState = null,
+
             global::System.Action<global::ElevenLabs.KnowledgeBaseRagToolConfig>? knowledgeBaseRag = null,
 
             global::System.Action<global::ElevenLabs.KnowledgeBaseToolConfig>? knowledgeBase = null,
@@ -889,21 +961,25 @@ namespace ElevenLabs
             {
                 voicemailDetection?.Invoke(__value6);
             }
-            else if (KnowledgeBaseRag is { } __value7)
+            else if (UpdateState is { } __value7)
             {
-                knowledgeBaseRag?.Invoke(__value7);
+                updateState?.Invoke(__value7);
             }
-            else if (KnowledgeBase is { } __value8)
+            else if (KnowledgeBaseRag is { } __value8)
             {
-                knowledgeBase?.Invoke(__value8);
+                knowledgeBaseRag?.Invoke(__value8);
             }
-            else if (StartProcedure is { } __value9)
+            else if (KnowledgeBase is { } __value9)
             {
-                startProcedure?.Invoke(__value9);
+                knowledgeBase?.Invoke(__value9);
             }
-            else if (EndProcedure is { } __value10)
+            else if (StartProcedure is { } __value10)
             {
-                endProcedure?.Invoke(__value10);
+                startProcedure?.Invoke(__value10);
+            }
+            else if (EndProcedure is { } __value11)
+            {
+                endProcedure?.Invoke(__value11);
             }
         }
 
@@ -918,6 +994,7 @@ namespace ElevenLabs
             global::System.Action<global::ElevenLabs.SkipTurnToolConfig>? skipTurn = null,
             global::System.Action<global::ElevenLabs.PlayDTMFToolConfig>? playKeypadTouchTone = null,
             global::System.Action<global::ElevenLabs.VoicemailDetectionToolConfig>? voicemailDetection = null,
+            global::System.Action<global::ElevenLabs.UpdateStateToolConfigInput>? updateState = null,
             global::System.Action<global::ElevenLabs.KnowledgeBaseRagToolConfig>? knowledgeBaseRag = null,
             global::System.Action<global::ElevenLabs.KnowledgeBaseToolConfig>? knowledgeBase = null,
             global::System.Action<global::ElevenLabs.StartProcedureToolConfig>? startProcedure = null,
@@ -957,21 +1034,25 @@ namespace ElevenLabs
             {
                 voicemailDetection?.Invoke(__value6);
             }
-            else if (KnowledgeBaseRag is { } __value7)
+            else if (UpdateState is { } __value7)
             {
-                knowledgeBaseRag?.Invoke(__value7);
+                updateState?.Invoke(__value7);
             }
-            else if (KnowledgeBase is { } __value8)
+            else if (KnowledgeBaseRag is { } __value8)
             {
-                knowledgeBase?.Invoke(__value8);
+                knowledgeBaseRag?.Invoke(__value8);
             }
-            else if (StartProcedure is { } __value9)
+            else if (KnowledgeBase is { } __value9)
             {
-                startProcedure?.Invoke(__value9);
+                knowledgeBase?.Invoke(__value9);
             }
-            else if (EndProcedure is { } __value10)
+            else if (StartProcedure is { } __value10)
             {
-                endProcedure?.Invoke(__value10);
+                startProcedure?.Invoke(__value10);
+            }
+            else if (EndProcedure is { } __value11)
+            {
+                endProcedure?.Invoke(__value11);
             }
         }
 
@@ -996,6 +1077,8 @@ namespace ElevenLabs
                 typeof(global::ElevenLabs.PlayDTMFToolConfig),
                 VoicemailDetection,
                 typeof(global::ElevenLabs.VoicemailDetectionToolConfig),
+                UpdateState,
+                typeof(global::ElevenLabs.UpdateStateToolConfigInput),
                 KnowledgeBaseRag,
                 typeof(global::ElevenLabs.KnowledgeBaseRagToolConfig),
                 KnowledgeBase,
@@ -1027,6 +1110,7 @@ namespace ElevenLabs
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.SkipTurnToolConfig?>.Default.Equals(SkipTurn, other.SkipTurn) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.PlayDTMFToolConfig?>.Default.Equals(PlayKeypadTouchTone, other.PlayKeypadTouchTone) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.VoicemailDetectionToolConfig?>.Default.Equals(VoicemailDetection, other.VoicemailDetection) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.UpdateStateToolConfigInput?>.Default.Equals(UpdateState, other.UpdateState) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.KnowledgeBaseRagToolConfig?>.Default.Equals(KnowledgeBaseRag, other.KnowledgeBaseRag) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.KnowledgeBaseToolConfig?>.Default.Equals(KnowledgeBase, other.KnowledgeBase) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.StartProcedureToolConfig?>.Default.Equals(StartProcedure, other.StartProcedure) &&

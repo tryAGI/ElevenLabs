@@ -175,6 +175,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        GetConversationDetails,
+        /// <summary>
+        ///
+        /// </summary>
         GetOrderByConfirmationNumber,
         /// <summary>
         ///
@@ -311,6 +315,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        SmbConfirmChange,
+        /// <summary>
+        ///
+        /// </summary>
         SubmitBusinessInfo,
         /// <summary>
         ///
@@ -443,6 +451,7 @@ namespace ElevenLabs
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetClientAppointments => "get_client_appointments",
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetClientByPhone => "get_client_by_phone",
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetClientOrders => "get_client_orders",
+                SMBToolConfigParamsDiscriminatorSmbToolType.GetConversationDetails => "get_conversation_details",
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetOrderByConfirmationNumber => "get_order_by_confirmation_number",
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetSchedule => "get_schedule",
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetWorkspacePlan => "get_workspace_plan",
@@ -477,6 +486,7 @@ namespace ElevenLabs
                 SMBToolConfigParamsDiscriminatorSmbToolType.SearchClients => "search_clients",
                 SMBToolConfigParamsDiscriminatorSmbToolType.SendCustomEmail => "send_custom_email",
                 SMBToolConfigParamsDiscriminatorSmbToolType.SetBookingSlug => "set_booking_slug",
+                SMBToolConfigParamsDiscriminatorSmbToolType.SmbConfirmChange => "smb_confirm_change",
                 SMBToolConfigParamsDiscriminatorSmbToolType.SubmitBusinessInfo => "submit_business_info",
                 SMBToolConfigParamsDiscriminatorSmbToolType.TriggerUserVerification => "trigger_user_verification",
                 SMBToolConfigParamsDiscriminatorSmbToolType.UpdateAgentConfig => "update_agent_config",
@@ -548,6 +558,7 @@ namespace ElevenLabs
                 "get_client_appointments" => SMBToolConfigParamsDiscriminatorSmbToolType.GetClientAppointments,
                 "get_client_by_phone" => SMBToolConfigParamsDiscriminatorSmbToolType.GetClientByPhone,
                 "get_client_orders" => SMBToolConfigParamsDiscriminatorSmbToolType.GetClientOrders,
+                "get_conversation_details" => SMBToolConfigParamsDiscriminatorSmbToolType.GetConversationDetails,
                 "get_order_by_confirmation_number" => SMBToolConfigParamsDiscriminatorSmbToolType.GetOrderByConfirmationNumber,
                 "get_schedule" => SMBToolConfigParamsDiscriminatorSmbToolType.GetSchedule,
                 "get_workspace_plan" => SMBToolConfigParamsDiscriminatorSmbToolType.GetWorkspacePlan,
@@ -582,6 +593,7 @@ namespace ElevenLabs
                 "search_clients" => SMBToolConfigParamsDiscriminatorSmbToolType.SearchClients,
                 "send_custom_email" => SMBToolConfigParamsDiscriminatorSmbToolType.SendCustomEmail,
                 "set_booking_slug" => SMBToolConfigParamsDiscriminatorSmbToolType.SetBookingSlug,
+                "smb_confirm_change" => SMBToolConfigParamsDiscriminatorSmbToolType.SmbConfirmChange,
                 "submit_business_info" => SMBToolConfigParamsDiscriminatorSmbToolType.SubmitBusinessInfo,
                 "trigger_user_verification" => SMBToolConfigParamsDiscriminatorSmbToolType.TriggerUserVerification,
                 "update_agent_config" => SMBToolConfigParamsDiscriminatorSmbToolType.UpdateAgentConfig,

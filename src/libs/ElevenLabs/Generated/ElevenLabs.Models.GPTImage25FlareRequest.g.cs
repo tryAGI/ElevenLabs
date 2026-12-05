@@ -42,13 +42,6 @@ namespace ElevenLabs
         public global::ElevenLabs.GPTImage25FlareRequestQuality? Quality { get; set; }
 
         /// <summary>
-        /// The model to use for the generation.
-        /// </summary>
-        /// <default>"gpt-image-2.5-flare"</default>
-        [global::System.Text.Json.Serialization.JsonPropertyName("model_id")]
-        public string ModelId { get; set; } = "gpt-image-2.5-flare";
-
-        /// <summary>
         /// The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.<br/>
         /// Default Value: 16:9
         /// </summary>
@@ -63,6 +56,21 @@ namespace ElevenLabs
         [global::System.Text.Json.Serialization.JsonPropertyName("resolution")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.GPTImage25FlareRequestResolutionJsonConverter))]
         public global::ElevenLabs.GPTImage25FlareRequestResolution? Resolution { get; set; }
+
+        /// <summary>
+        /// The background of the output image. With `auto`, the model picks the background that suits the image.<br/>
+        /// Default Value: auto
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("background")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.GPTImage25FlareRequestBackgroundJsonConverter))]
+        public global::ElevenLabs.GPTImage25FlareRequestBackground? Background { get; set; }
+
+        /// <summary>
+        /// The model to use for the generation.
+        /// </summary>
+        /// <default>"gpt-image-2.5-flare"</default>
+        [global::System.Text.Json.Serialization.JsonPropertyName("model_id")]
+        public string ModelId { get; set; } = "gpt-image-2.5-flare";
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -97,6 +105,10 @@ namespace ElevenLabs
         /// The resolution of the output image.<br/>
         /// Default Value: 1K
         /// </param>
+        /// <param name="background">
+        /// The background of the output image. With `auto`, the model picks the background that suits the image.<br/>
+        /// Default Value: auto
+        /// </param>
         /// <param name="modelId">
         /// The model to use for the generation.
         /// </param>
@@ -111,6 +123,7 @@ namespace ElevenLabs
             global::ElevenLabs.GPTImage25FlareRequestQuality? quality,
             global::ElevenLabs.GPTImage25FlareRequestAspectRatio? aspectRatio,
             global::ElevenLabs.GPTImage25FlareRequestResolution? resolution,
+            global::ElevenLabs.GPTImage25FlareRequestBackground? background,
             string modelId = "gpt-image-2.5-flare")
         {
             this.Webhook = webhook;
@@ -118,9 +131,10 @@ namespace ElevenLabs
             this.Images = images;
             this.Mask = mask;
             this.Quality = quality;
-            this.ModelId = modelId;
             this.AspectRatio = aspectRatio;
             this.Resolution = resolution;
+            this.Background = background;
+            this.ModelId = modelId;
         }
 
         /// <summary>

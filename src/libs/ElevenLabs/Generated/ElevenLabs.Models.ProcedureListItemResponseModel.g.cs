@@ -31,22 +31,17 @@ namespace ElevenLabs
         /// Procedure type<br/>
         /// Default Value: free_form
         /// </summary>
+        /// <default>global::ElevenLabs.ProcedureType.FreeForm</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.ProcedureTypeJsonConverter))]
-        public global::ElevenLabs.ProcedureType? Type { get; set; }
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required global::ElevenLabs.ProcedureType Type { get; set; } = global::ElevenLabs.ProcedureType.FreeForm;
 
         /// <summary>
         /// When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("trigger")]
         public string? Trigger { get; set; }
-
-        /// <summary>
-        /// True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("has_draft")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required bool HasDraft { get; set; }
 
         /// <summary>
         /// Tool IDs referenced in the procedure content
@@ -73,10 +68,29 @@ namespace ElevenLabs
         public global::System.Collections.Generic.IList<string>? ReferencedDynamicVariables { get; set; }
 
         /// <summary>
+        /// Dynamic variable names written by Update state steps
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("written_dynamic_variables")]
+        public global::System.Collections.Generic.IList<string>? WrittenDynamicVariables { get; set; }
+
+        /// <summary>
         /// Procedure ID of the folder this procedure is placed in. None means root.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("folder_parent_id")]
         public string? FolderParentId { get; set; }
+
+        /// <summary>
+        /// The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("visibility")]
+        public global::ElevenLabs.ProcedureVisibilityOutput? Visibility { get; set; }
+
+        /// <summary>
+        /// True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("has_draft")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required bool HasDraft { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -90,6 +104,10 @@ namespace ElevenLabs
         /// <param name="procedureId">
         /// Procedure ID
         /// </param>
+        /// <param name="type">
+        /// Procedure type<br/>
+        /// Default Value: free_form
+        /// </param>
         /// <param name="hasDraft">
         /// True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.
         /// </param>
@@ -98,10 +116,6 @@ namespace ElevenLabs
         /// </param>
         /// <param name="name">
         /// Procedure name
-        /// </param>
-        /// <param name="type">
-        /// Procedure type<br/>
-        /// Default Value: free_form
         /// </param>
         /// <param name="trigger">
         /// When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.
@@ -118,36 +132,46 @@ namespace ElevenLabs
         /// <param name="referencedDynamicVariables">
         /// Dynamic variable names used in the procedure content
         /// </param>
+        /// <param name="writtenDynamicVariables">
+        /// Dynamic variable names written by Update state steps
+        /// </param>
         /// <param name="folderParentId">
         /// Procedure ID of the folder this procedure is placed in. None means root.
+        /// </param>
+        /// <param name="visibility">
+        /// The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ProcedureListItemResponseModel(
             string procedureId,
+            global::ElevenLabs.ProcedureType type,
             bool hasDraft,
             string? versionId,
             string? name,
-            global::ElevenLabs.ProcedureType? type,
             string? trigger,
             global::System.Collections.Generic.IList<string>? referencedToolIds,
             global::System.Collections.Generic.IList<string>? referencedKbIds,
             global::System.Collections.Generic.IList<string>? referencedProcedureIds,
             global::System.Collections.Generic.IList<string>? referencedDynamicVariables,
-            string? folderParentId)
+            global::System.Collections.Generic.IList<string>? writtenDynamicVariables,
+            string? folderParentId,
+            global::ElevenLabs.ProcedureVisibilityOutput? visibility)
         {
             this.ProcedureId = procedureId ?? throw new global::System.ArgumentNullException(nameof(procedureId));
             this.VersionId = versionId;
             this.Name = name;
             this.Type = type;
             this.Trigger = trigger;
-            this.HasDraft = hasDraft;
             this.ReferencedToolIds = referencedToolIds;
             this.ReferencedKbIds = referencedKbIds;
             this.ReferencedProcedureIds = referencedProcedureIds;
             this.ReferencedDynamicVariables = referencedDynamicVariables;
+            this.WrittenDynamicVariables = writtenDynamicVariables;
             this.FolderParentId = folderParentId;
+            this.Visibility = visibility;
+            this.HasDraft = hasDraft;
         }
 
         /// <summary>
