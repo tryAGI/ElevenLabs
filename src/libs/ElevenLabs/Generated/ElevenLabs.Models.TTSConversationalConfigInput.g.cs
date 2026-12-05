@@ -31,7 +31,7 @@ namespace ElevenLabs
 
         /// <summary>
         /// When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.<br/>
-        /// Default Value: true
+        /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("expressive_mode")]
         public bool? ExpressiveMode { get; set; }
@@ -134,7 +134,7 @@ namespace ElevenLabs
         /// </param>
         /// <param name="expressiveMode">
         /// When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.<br/>
-        /// Default Value: true
+        /// Default Value: false
         /// </param>
         /// <param name="suggestedAudioTags">
         /// Suggested audio tags to boost expressive speech (for eleven_v3 and eleven_v3_conversational models). The agent can still use other tags not listed here.

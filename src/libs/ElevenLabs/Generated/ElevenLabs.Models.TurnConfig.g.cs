@@ -117,7 +117,7 @@ namespace ElevenLabs
 
         /// <summary>
         /// What the agent says when it detects a noisy environment.<br/>
-        /// Default Value: Uhh ... sorry, I'm picking up some noise in the background. Could you move somewhere quieter?
+        /// Default Value: Sorry, I am hearing other people around you. Could you move to a quiet place?
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("noisy_environment_message")]
         public string? NoisyEnvironmentMessage { get; set; }
@@ -190,7 +190,7 @@ namespace ElevenLabs
         /// </param>
         /// <param name="noisyEnvironmentMessage">
         /// What the agent says when it detects a noisy environment.<br/>
-        /// Default Value: Uhh ... sorry, I'm picking up some noise in the background. Could you move somewhere quieter?
+        /// Default Value: Sorry, I am hearing other people around you. Could you move to a quiet place?
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

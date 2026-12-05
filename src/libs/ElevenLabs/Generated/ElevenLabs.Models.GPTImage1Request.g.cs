@@ -4,14 +4,18 @@
 namespace ElevenLabs
 {
     /// <summary>
-    /// Request body for the OpenAI GPT Image 1 model.
+    /// Request body for the OpenAI GPT Image 1 model. This model was retired on<br/>
+    /// October 23, 2026, and requests that name it are refused. Use<br/>
+    /// `gpt-image-2.5-sunburst` instead.
     /// </summary>
+    [global::System.Obsolete("This model marked as deprecated.")]
     public sealed partial class GPTImage1Request
     {
         /// <summary>
         /// Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("webhook")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public global::ElevenLabs.WebhookTarget? Webhook { get; set; }
 
         /// <summary>
@@ -19,18 +23,21 @@ namespace ElevenLabs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("prompt")]
         [global::System.Text.Json.Serialization.JsonRequired]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public required string Prompt { get; set; }
 
         /// <summary>
         /// Up to 5 reference images to edit or draw from.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("images")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public global::System.Collections.Generic.IList<global::ElevenLabs.ImageReference>? Images { get; set; }
 
         /// <summary>
         /// An image whose fully transparent areas mark where the first reference image may be edited; requires `images`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("mask")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public global::ElevenLabs.ImageReference? Mask { get; set; }
 
         /// <summary>
@@ -39,6 +46,7 @@ namespace ElevenLabs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("quality")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.GPTImage1RequestQualityJsonConverter))]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public global::ElevenLabs.GPTImage1RequestQuality? Quality { get; set; }
 
         /// <summary>
@@ -47,6 +55,7 @@ namespace ElevenLabs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("background")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.GPTImage1RequestBackgroundJsonConverter))]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public global::ElevenLabs.GPTImage1RequestBackground? Background { get; set; }
 
         /// <summary>
@@ -55,6 +64,7 @@ namespace ElevenLabs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("aspect_ratio")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.GPTImage1RequestAspectRatioJsonConverter))]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public global::ElevenLabs.GPTImage1RequestAspectRatio? AspectRatio { get; set; }
 
         /// <summary>
@@ -62,6 +72,7 @@ namespace ElevenLabs
         /// </summary>
         /// <default>"gpt-image-1"</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("model_id")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public string ModelId { get; set; } = "gpt-image-1";
 
         /// <summary>
@@ -128,18 +139,6 @@ namespace ElevenLabs
         /// </summary>
         public GPTImage1Request()
         {
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="GPTImage1Request"/> from its single non-const required field,
-        /// hardcoding any const discriminator fields.
-        /// </summary>
-        public static GPTImage1Request FromPrompt(string prompt)
-        {
-            return new GPTImage1Request
-            {
-                Prompt = prompt,
-            };
         }
 
     }

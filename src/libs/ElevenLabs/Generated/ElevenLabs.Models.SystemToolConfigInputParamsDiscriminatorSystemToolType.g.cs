@@ -51,6 +51,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        UpdateState,
+        /// <summary>
+        ///
+        /// </summary>
         VoicemailDetection,
     }
 
@@ -76,6 +80,7 @@ namespace ElevenLabs
                 SystemToolConfigInputParamsDiscriminatorSystemToolType.StartProcedure => "start_procedure",
                 SystemToolConfigInputParamsDiscriminatorSystemToolType.TransferToAgent => "transfer_to_agent",
                 SystemToolConfigInputParamsDiscriminatorSystemToolType.TransferToNumber => "transfer_to_number",
+                SystemToolConfigInputParamsDiscriminatorSystemToolType.UpdateState => "update_state",
                 SystemToolConfigInputParamsDiscriminatorSystemToolType.VoicemailDetection => "voicemail_detection",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -97,6 +102,7 @@ namespace ElevenLabs
                 "start_procedure" => SystemToolConfigInputParamsDiscriminatorSystemToolType.StartProcedure,
                 "transfer_to_agent" => SystemToolConfigInputParamsDiscriminatorSystemToolType.TransferToAgent,
                 "transfer_to_number" => SystemToolConfigInputParamsDiscriminatorSystemToolType.TransferToNumber,
+                "update_state" => SystemToolConfigInputParamsDiscriminatorSystemToolType.UpdateState,
                 "voicemail_detection" => SystemToolConfigInputParamsDiscriminatorSystemToolType.VoicemailDetection,
                 _ => null,
             };

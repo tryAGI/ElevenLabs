@@ -32,11 +32,11 @@ namespace ElevenLabs
             {
                 if (type == typeof(global::ElevenLabs.WebhookToolApiSchemaConfigInputContentType))
                 {
-                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0267.Create_WebhookToolApiSchemaConfigInputContentType2(options);
+                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0314.Create_WebhookToolApiSchemaConfigInputContentType2(options);
                 }
                 if (type == typeof(global::ElevenLabs.WebhookToolApiSchemaConfigInputContentType?))
                 {
-                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0145.Create_NullableWebhookToolApiSchemaConfigInputContentType2(options);
+                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0169.Create_NullableWebhookToolApiSchemaConfigInputContentType2(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

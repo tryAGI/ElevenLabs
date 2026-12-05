@@ -414,6 +414,13 @@ namespace ElevenLabs.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.ListAgentReferencesParams)}");
                 listAgentReferences = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::ElevenLabs.GetConversationDetailsParams? getConversationDetails = default;
+            if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.GetConversationDetails)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GetConversationDetailsParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GetConversationDetailsParams> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.GetConversationDetailsParams)}");
+                getConversationDetails = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::ElevenLabs.CreateAgentProcedureParams? createAgentProcedure = default;
             if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.CreateAgentProcedure)
             {
@@ -532,6 +539,13 @@ namespace ElevenLabs.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GetBookingSlugStatusParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GetBookingSlugStatusParams> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.GetBookingSlugStatusParams)}");
                 getBookingSlugStatus = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ElevenLabs.ConfirmChangeParams? smbConfirmChange = default;
+            if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.SmbConfirmChange)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.ConfirmChangeParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.ConfirmChangeParams> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.ConfirmChangeParams)}");
+                smbConfirmChange = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
             global::ElevenLabs.SetBookingSlugParams? setBookingSlug = default;
             if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.SetBookingSlug)
@@ -802,6 +816,8 @@ namespace ElevenLabs.JsonConverters
 
                 listAgentReferences,
 
+                getConversationDetails,
+
                 createAgentProcedure,
 
                 updateAgentProcedure,
@@ -835,6 +851,8 @@ namespace ElevenLabs.JsonConverters
                 updateBookingPageAppearance,
 
                 getBookingSlugStatus,
+
+                smbConfirmChange,
 
                 setBookingSlug,
 
@@ -1230,6 +1248,12 @@ namespace ElevenLabs.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.ListAgentReferencesParams).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickListAgentReferences(), typeInfo);
             }
+            else if (value.IsGetConversationDetails)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GetConversationDetailsParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GetConversationDetailsParams?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.GetConversationDetailsParams).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickGetConversationDetails(), typeInfo);
+            }
             else if (value.IsCreateAgentProcedure)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.CreateAgentProcedureParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.CreateAgentProcedureParams?> ??
@@ -1331,6 +1355,12 @@ namespace ElevenLabs.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GetBookingSlugStatusParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GetBookingSlugStatusParams?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.GetBookingSlugStatusParams).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickGetBookingSlugStatus(), typeInfo);
+            }
+            else if (value.IsSmbConfirmChange)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.ConfirmChangeParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.ConfirmChangeParams?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.ConfirmChangeParams).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickSmbConfirmChange(), typeInfo);
             }
             else if (value.IsSetBookingSlug)
             {

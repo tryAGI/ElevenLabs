@@ -36,12 +36,21 @@ namespace ElevenLabs.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.ZendeskPlatformMetadata)}");
                 zendeskIntegration = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::ElevenLabs.SlackPlatformMetadata? slackIntegration = default;
+            if (discriminator?.ConversationInitiationSource == global::ElevenLabs.AsyncConversationMetadataPlatformMetadataVariant1DiscriminatorConversationInitiationSource.SlackIntegration)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.SlackPlatformMetadata), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.SlackPlatformMetadata> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.SlackPlatformMetadata)}");
+                slackIntegration = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
 
             var __value = new global::ElevenLabs.PlatformMetadataVariant1(
                 discriminator?.ConversationInitiationSource,
                 plainIntegration,
 
-                zendeskIntegration
+                zendeskIntegration,
+
+                slackIntegration
                 );
 
             return __value;
@@ -68,6 +77,12 @@ namespace ElevenLabs.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.ZendeskPlatformMetadata), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.ZendeskPlatformMetadata?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.ZendeskPlatformMetadata).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickZendeskIntegration(), typeInfo);
+            }
+            else if (value.IsSlackIntegration)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.SlackPlatformMetadata), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.SlackPlatformMetadata?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.SlackPlatformMetadata).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickSlackIntegration(), typeInfo);
             }
         }
     }

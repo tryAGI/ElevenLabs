@@ -87,6 +87,42 @@ namespace ElevenLabs
         public string? AccentPrimary { get; set; }
 
         /// <summary>
+        /// The launcher background color. Defaults to base.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("launcher_base")]
+        public string? LauncherBase { get; set; }
+
+        /// <summary>
+        /// The color of the launcher background when hovered. Defaults to base_hover.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("launcher_base_hover")]
+        public string? LauncherBaseHover { get; set; }
+
+        /// <summary>
+        /// The color of the launcher background when active (clicked). Defaults to base_active.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("launcher_base_active")]
+        public string? LauncherBaseActive { get; set; }
+
+        /// <summary>
+        /// The color of the border against the launcher background. Defaults to base_border.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("launcher_base_border")]
+        public string? LauncherBaseBorder { get; set; }
+
+        /// <summary>
+        /// The color of subtle text against the launcher background. Defaults to base_subtle.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("launcher_base_subtle")]
+        public string? LauncherBaseSubtle { get; set; }
+
+        /// <summary>
+        /// The color of primary text against the launcher background. Defaults to base_primary.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("launcher_base_primary")]
+        public string? LauncherBasePrimary { get; set; }
+
+        /// <summary>
         /// The padding around the edges of the viewport.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("overlay_padding")]
@@ -176,6 +212,24 @@ namespace ElevenLabs
         /// <param name="accentPrimary">
         /// The color of primary text against the accent background.
         /// </param>
+        /// <param name="launcherBase">
+        /// The launcher background color. Defaults to base.
+        /// </param>
+        /// <param name="launcherBaseHover">
+        /// The color of the launcher background when hovered. Defaults to base_hover.
+        /// </param>
+        /// <param name="launcherBaseActive">
+        /// The color of the launcher background when active (clicked). Defaults to base_active.
+        /// </param>
+        /// <param name="launcherBaseBorder">
+        /// The color of the border against the launcher background. Defaults to base_border.
+        /// </param>
+        /// <param name="launcherBaseSubtle">
+        /// The color of subtle text against the launcher background. Defaults to base_subtle.
+        /// </param>
+        /// <param name="launcherBasePrimary">
+        /// The color of primary text against the launcher background. Defaults to base_primary.
+        /// </param>
         /// <param name="overlayPadding">
         /// The padding around the edges of the viewport.
         /// </param>
@@ -214,6 +268,12 @@ namespace ElevenLabs
             string? accentBorder,
             string? accentSubtle,
             string? accentPrimary,
+            string? launcherBase,
+            string? launcherBaseHover,
+            string? launcherBaseActive,
+            string? launcherBaseBorder,
+            string? launcherBaseSubtle,
+            string? launcherBasePrimary,
             double? overlayPadding,
             double? buttonRadius,
             double? inputRadius,
@@ -235,6 +295,12 @@ namespace ElevenLabs
             this.AccentBorder = accentBorder;
             this.AccentSubtle = accentSubtle;
             this.AccentPrimary = accentPrimary;
+            this.LauncherBase = launcherBase;
+            this.LauncherBaseHover = launcherBaseHover;
+            this.LauncherBaseActive = launcherBaseActive;
+            this.LauncherBaseBorder = launcherBaseBorder;
+            this.LauncherBaseSubtle = launcherBaseSubtle;
+            this.LauncherBasePrimary = launcherBasePrimary;
             this.OverlayPadding = overlayPadding;
             this.ButtonRadius = buttonRadius;
             this.InputRadius = inputRadius;

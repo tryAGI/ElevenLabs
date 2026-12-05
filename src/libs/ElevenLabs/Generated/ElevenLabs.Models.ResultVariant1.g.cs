@@ -536,6 +536,80 @@ namespace ElevenLabs
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
+        public global::ElevenLabs.UpdateStateToolSuccessModelInput? UpdateStateSuccess { get; init; }
+#else
+        public global::ElevenLabs.UpdateStateToolSuccessModelInput? UpdateStateSuccess { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(UpdateStateSuccess))]
+#endif
+        public bool IsUpdateStateSuccess => UpdateStateSuccess != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickUpdateStateSuccess(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::ElevenLabs.UpdateStateToolSuccessModelInput? value)
+        {
+            value = UpdateStateSuccess;
+            return IsUpdateStateSuccess;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ElevenLabs.UpdateStateToolSuccessModelInput PickUpdateStateSuccess() => UpdateStateSuccess is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'UpdateStateSuccess' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::ElevenLabs.UpdateStateToolErrorModelInput? UpdateStateError { get; init; }
+#else
+        public global::ElevenLabs.UpdateStateToolErrorModelInput? UpdateStateError { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(UpdateStateError))]
+#endif
+        public bool IsUpdateStateError => UpdateStateError != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickUpdateStateError(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::ElevenLabs.UpdateStateToolErrorModelInput? value)
+        {
+            value = UpdateStateError;
+            return IsUpdateStateError;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ElevenLabs.UpdateStateToolErrorModelInput PickUpdateStateError() => UpdateStateError is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'UpdateStateError' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
         public global::ElevenLabs.KnowledgeBaseRagToolResultModel? KnowledgeBaseRagSuccess { get; init; }
 #else
         public global::ElevenLabs.KnowledgeBaseRagToolResultModel? KnowledgeBaseRagSuccess { get; }
@@ -1115,6 +1189,52 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator ResultVariant1(global::ElevenLabs.UpdateStateToolSuccessModelInput value) => new ResultVariant1((global::ElevenLabs.UpdateStateToolSuccessModelInput?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::ElevenLabs.UpdateStateToolSuccessModelInput?(ResultVariant1 @this) => @this.UpdateStateSuccess;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ResultVariant1(global::ElevenLabs.UpdateStateToolSuccessModelInput? value)
+        {
+            UpdateStateSuccess = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ResultVariant1 FromUpdateStateSuccess(global::ElevenLabs.UpdateStateToolSuccessModelInput? value) => new ResultVariant1(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator ResultVariant1(global::ElevenLabs.UpdateStateToolErrorModelInput value) => new ResultVariant1((global::ElevenLabs.UpdateStateToolErrorModelInput?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::ElevenLabs.UpdateStateToolErrorModelInput?(ResultVariant1 @this) => @this.UpdateStateError;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ResultVariant1(global::ElevenLabs.UpdateStateToolErrorModelInput? value)
+        {
+            UpdateStateError = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ResultVariant1 FromUpdateStateError(global::ElevenLabs.UpdateStateToolErrorModelInput? value) => new ResultVariant1(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator ResultVariant1(global::ElevenLabs.KnowledgeBaseRagToolResultModel value) => new ResultVariant1((global::ElevenLabs.KnowledgeBaseRagToolResultModel?)value);
 
         /// <summary>
@@ -1292,6 +1412,8 @@ namespace ElevenLabs
             global::ElevenLabs.PlayDTMFResultErrorModel? playDtmfError,
             global::ElevenLabs.VoiceMailDetectionResultSuccessModel? voicemailDetectionSuccess,
             global::ElevenLabs.TestToolResultModel? testingToolResult,
+            global::ElevenLabs.UpdateStateToolSuccessModelInput? updateStateSuccess,
+            global::ElevenLabs.UpdateStateToolErrorModelInput? updateStateError,
             global::ElevenLabs.KnowledgeBaseRagToolResultModel? knowledgeBaseRagSuccess,
             global::ElevenLabs.KnowledgeBaseToolResultModel? knowledgeBaseSuccess,
             global::ElevenLabs.StartProcedureToolResultSuccessModel? startProcedureSuccess,
@@ -1317,6 +1439,8 @@ namespace ElevenLabs
             PlayDtmfError = playDtmfError;
             VoicemailDetectionSuccess = voicemailDetectionSuccess;
             TestingToolResult = testingToolResult;
+            UpdateStateSuccess = updateStateSuccess;
+            UpdateStateError = updateStateError;
             KnowledgeBaseRagSuccess = knowledgeBaseRagSuccess;
             KnowledgeBaseSuccess = knowledgeBaseSuccess;
             StartProcedureSuccess = startProcedureSuccess;
@@ -1337,6 +1461,8 @@ namespace ElevenLabs
             StartProcedureSuccess as object ??
             KnowledgeBaseSuccess as object ??
             KnowledgeBaseRagSuccess as object ??
+            UpdateStateError as object ??
+            UpdateStateSuccess as object ??
             TestingToolResult as object ??
             VoicemailDetectionSuccess as object ??
             PlayDtmfError as object ??
@@ -1371,6 +1497,8 @@ namespace ElevenLabs
             PlayDtmfError?.ToString() ??
             VoicemailDetectionSuccess?.ToString() ??
             TestingToolResult?.ToString() ??
+            UpdateStateSuccess?.ToString() ??
+            UpdateStateError?.ToString() ??
             KnowledgeBaseRagSuccess?.ToString() ??
             KnowledgeBaseSuccess?.ToString() ??
             StartProcedureSuccess?.ToString() ??
@@ -1385,7 +1513,7 @@ namespace ElevenLabs
         /// </summary>
         public bool Validate()
         {
-            return IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && IsDummy;
+            return IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && IsEndProcedureSuccess && !IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && IsEndProcedureError && !IsDummy || !IsEndCallSuccess && !IsLanguageDetectionSuccess && !IsTransferToAgentSuccess && !IsTransferToAgentError && !IsTransferToNumberTwilioSuccess && !IsTransferToNumberSipSuccess && !IsTransferToNumberExotelSuccess && !IsTransferToNumberAmazonConnectSuccess && !IsTransferToNumberError && !IsSkipTurnSuccess && !IsPlayDtmfSuccess && !IsPlayDtmfError && !IsVoicemailDetectionSuccess && !IsTestingToolResult && !IsUpdateStateSuccess && !IsUpdateStateError && !IsKnowledgeBaseRagSuccess && !IsKnowledgeBaseSuccess && !IsStartProcedureSuccess && !IsStartProcedureError && !IsEndProcedureSuccess && !IsEndProcedureError && IsDummy;
         }
 
         /// <summary>
@@ -1406,6 +1534,8 @@ namespace ElevenLabs
             global::System.Func<global::ElevenLabs.PlayDTMFResultErrorModel, TResult>? playDtmfError = null,
             global::System.Func<global::ElevenLabs.VoiceMailDetectionResultSuccessModel, TResult>? voicemailDetectionSuccess = null,
             global::System.Func<global::ElevenLabs.TestToolResultModel, TResult>? testingToolResult = null,
+            global::System.Func<global::ElevenLabs.UpdateStateToolSuccessModelInput, TResult>? updateStateSuccess = null,
+            global::System.Func<global::ElevenLabs.UpdateStateToolErrorModelInput, TResult>? updateStateError = null,
             global::System.Func<global::ElevenLabs.KnowledgeBaseRagToolResultModel, TResult>? knowledgeBaseRagSuccess = null,
             global::System.Func<global::ElevenLabs.KnowledgeBaseToolResultModel, TResult>? knowledgeBaseSuccess = null,
             global::System.Func<global::ElevenLabs.StartProcedureToolResultSuccessModel, TResult>? startProcedureSuccess = null,
@@ -1476,33 +1606,41 @@ namespace ElevenLabs
             {
                 return testingToolResult(__value13);
             }
-            else if (KnowledgeBaseRagSuccess is { } __value14 && knowledgeBaseRagSuccess != null)
+            else if (UpdateStateSuccess is { } __value14 && updateStateSuccess != null)
             {
-                return knowledgeBaseRagSuccess(__value14);
+                return updateStateSuccess(__value14);
             }
-            else if (KnowledgeBaseSuccess is { } __value15 && knowledgeBaseSuccess != null)
+            else if (UpdateStateError is { } __value15 && updateStateError != null)
             {
-                return knowledgeBaseSuccess(__value15);
+                return updateStateError(__value15);
             }
-            else if (StartProcedureSuccess is { } __value16 && startProcedureSuccess != null)
+            else if (KnowledgeBaseRagSuccess is { } __value16 && knowledgeBaseRagSuccess != null)
             {
-                return startProcedureSuccess(__value16);
+                return knowledgeBaseRagSuccess(__value16);
             }
-            else if (StartProcedureError is { } __value17 && startProcedureError != null)
+            else if (KnowledgeBaseSuccess is { } __value17 && knowledgeBaseSuccess != null)
             {
-                return startProcedureError(__value17);
+                return knowledgeBaseSuccess(__value17);
             }
-            else if (EndProcedureSuccess is { } __value18 && endProcedureSuccess != null)
+            else if (StartProcedureSuccess is { } __value18 && startProcedureSuccess != null)
             {
-                return endProcedureSuccess(__value18);
+                return startProcedureSuccess(__value18);
             }
-            else if (EndProcedureError is { } __value19 && endProcedureError != null)
+            else if (StartProcedureError is { } __value19 && startProcedureError != null)
             {
-                return endProcedureError(__value19);
+                return startProcedureError(__value19);
             }
-            else if (Dummy is { } __value20 && dummy != null)
+            else if (EndProcedureSuccess is { } __value20 && endProcedureSuccess != null)
             {
-                return dummy(__value20);
+                return endProcedureSuccess(__value20);
+            }
+            else if (EndProcedureError is { } __value21 && endProcedureError != null)
+            {
+                return endProcedureError(__value21);
+            }
+            else if (Dummy is { } __value22 && dummy != null)
+            {
+                return dummy(__value22);
             }
 
             return default(TResult);
@@ -1540,6 +1678,10 @@ namespace ElevenLabs
 
             global::System.Action<global::ElevenLabs.TestToolResultModel>? testingToolResult = null,
 
+            global::System.Action<global::ElevenLabs.UpdateStateToolSuccessModelInput>? updateStateSuccess = null,
+
+            global::System.Action<global::ElevenLabs.UpdateStateToolErrorModelInput>? updateStateError = null,
+
             global::System.Action<global::ElevenLabs.KnowledgeBaseRagToolResultModel>? knowledgeBaseRagSuccess = null,
 
             global::System.Action<global::ElevenLabs.KnowledgeBaseToolResultModel>? knowledgeBaseSuccess = null,
@@ -1616,33 +1758,41 @@ namespace ElevenLabs
             {
                 testingToolResult?.Invoke(__value13);
             }
-            else if (KnowledgeBaseRagSuccess is { } __value14)
+            else if (UpdateStateSuccess is { } __value14)
             {
-                knowledgeBaseRagSuccess?.Invoke(__value14);
+                updateStateSuccess?.Invoke(__value14);
             }
-            else if (KnowledgeBaseSuccess is { } __value15)
+            else if (UpdateStateError is { } __value15)
             {
-                knowledgeBaseSuccess?.Invoke(__value15);
+                updateStateError?.Invoke(__value15);
             }
-            else if (StartProcedureSuccess is { } __value16)
+            else if (KnowledgeBaseRagSuccess is { } __value16)
             {
-                startProcedureSuccess?.Invoke(__value16);
+                knowledgeBaseRagSuccess?.Invoke(__value16);
             }
-            else if (StartProcedureError is { } __value17)
+            else if (KnowledgeBaseSuccess is { } __value17)
             {
-                startProcedureError?.Invoke(__value17);
+                knowledgeBaseSuccess?.Invoke(__value17);
             }
-            else if (EndProcedureSuccess is { } __value18)
+            else if (StartProcedureSuccess is { } __value18)
             {
-                endProcedureSuccess?.Invoke(__value18);
+                startProcedureSuccess?.Invoke(__value18);
             }
-            else if (EndProcedureError is { } __value19)
+            else if (StartProcedureError is { } __value19)
             {
-                endProcedureError?.Invoke(__value19);
+                startProcedureError?.Invoke(__value19);
             }
-            else if (Dummy is { } __value20)
+            else if (EndProcedureSuccess is { } __value20)
             {
-                dummy?.Invoke(__value20);
+                endProcedureSuccess?.Invoke(__value20);
+            }
+            else if (EndProcedureError is { } __value21)
+            {
+                endProcedureError?.Invoke(__value21);
+            }
+            else if (Dummy is { } __value22)
+            {
+                dummy?.Invoke(__value22);
             }
         }
 
@@ -1664,6 +1814,8 @@ namespace ElevenLabs
             global::System.Action<global::ElevenLabs.PlayDTMFResultErrorModel>? playDtmfError = null,
             global::System.Action<global::ElevenLabs.VoiceMailDetectionResultSuccessModel>? voicemailDetectionSuccess = null,
             global::System.Action<global::ElevenLabs.TestToolResultModel>? testingToolResult = null,
+            global::System.Action<global::ElevenLabs.UpdateStateToolSuccessModelInput>? updateStateSuccess = null,
+            global::System.Action<global::ElevenLabs.UpdateStateToolErrorModelInput>? updateStateError = null,
             global::System.Action<global::ElevenLabs.KnowledgeBaseRagToolResultModel>? knowledgeBaseRagSuccess = null,
             global::System.Action<global::ElevenLabs.KnowledgeBaseToolResultModel>? knowledgeBaseSuccess = null,
             global::System.Action<global::ElevenLabs.StartProcedureToolResultSuccessModel>? startProcedureSuccess = null,
@@ -1734,33 +1886,41 @@ namespace ElevenLabs
             {
                 testingToolResult?.Invoke(__value13);
             }
-            else if (KnowledgeBaseRagSuccess is { } __value14)
+            else if (UpdateStateSuccess is { } __value14)
             {
-                knowledgeBaseRagSuccess?.Invoke(__value14);
+                updateStateSuccess?.Invoke(__value14);
             }
-            else if (KnowledgeBaseSuccess is { } __value15)
+            else if (UpdateStateError is { } __value15)
             {
-                knowledgeBaseSuccess?.Invoke(__value15);
+                updateStateError?.Invoke(__value15);
             }
-            else if (StartProcedureSuccess is { } __value16)
+            else if (KnowledgeBaseRagSuccess is { } __value16)
             {
-                startProcedureSuccess?.Invoke(__value16);
+                knowledgeBaseRagSuccess?.Invoke(__value16);
             }
-            else if (StartProcedureError is { } __value17)
+            else if (KnowledgeBaseSuccess is { } __value17)
             {
-                startProcedureError?.Invoke(__value17);
+                knowledgeBaseSuccess?.Invoke(__value17);
             }
-            else if (EndProcedureSuccess is { } __value18)
+            else if (StartProcedureSuccess is { } __value18)
             {
-                endProcedureSuccess?.Invoke(__value18);
+                startProcedureSuccess?.Invoke(__value18);
             }
-            else if (EndProcedureError is { } __value19)
+            else if (StartProcedureError is { } __value19)
             {
-                endProcedureError?.Invoke(__value19);
+                startProcedureError?.Invoke(__value19);
             }
-            else if (Dummy is { } __value20)
+            else if (EndProcedureSuccess is { } __value20)
             {
-                dummy?.Invoke(__value20);
+                endProcedureSuccess?.Invoke(__value20);
+            }
+            else if (EndProcedureError is { } __value21)
+            {
+                endProcedureError?.Invoke(__value21);
+            }
+            else if (Dummy is { } __value22)
+            {
+                dummy?.Invoke(__value22);
             }
         }
 
@@ -1799,6 +1959,10 @@ namespace ElevenLabs
                 typeof(global::ElevenLabs.VoiceMailDetectionResultSuccessModel),
                 TestingToolResult,
                 typeof(global::ElevenLabs.TestToolResultModel),
+                UpdateStateSuccess,
+                typeof(global::ElevenLabs.UpdateStateToolSuccessModelInput),
+                UpdateStateError,
+                typeof(global::ElevenLabs.UpdateStateToolErrorModelInput),
                 KnowledgeBaseRagSuccess,
                 typeof(global::ElevenLabs.KnowledgeBaseRagToolResultModel),
                 KnowledgeBaseSuccess,
@@ -1843,6 +2007,8 @@ namespace ElevenLabs
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.PlayDTMFResultErrorModel?>.Default.Equals(PlayDtmfError, other.PlayDtmfError) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.VoiceMailDetectionResultSuccessModel?>.Default.Equals(VoicemailDetectionSuccess, other.VoicemailDetectionSuccess) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.TestToolResultModel?>.Default.Equals(TestingToolResult, other.TestingToolResult) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.UpdateStateToolSuccessModelInput?>.Default.Equals(UpdateStateSuccess, other.UpdateStateSuccess) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.UpdateStateToolErrorModelInput?>.Default.Equals(UpdateStateError, other.UpdateStateError) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.KnowledgeBaseRagToolResultModel?>.Default.Equals(KnowledgeBaseRagSuccess, other.KnowledgeBaseRagSuccess) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.KnowledgeBaseToolResultModel?>.Default.Equals(KnowledgeBaseSuccess, other.KnowledgeBaseSuccess) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.StartProcedureToolResultSuccessModel?>.Default.Equals(StartProcedureSuccess, other.StartProcedureSuccess) &&

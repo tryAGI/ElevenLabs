@@ -6,7 +6,7 @@
 namespace ElevenLabs
 {
     /// <summary>
-    /// Example: {"can_use_delayed_payment_methods":false,"created_at":1753999199,"first_name":"John","is_api_key_hashed":false,"is_new_user":false,"is_onboarding_checklist_completed":true,"is_onboarding_completed":true,"seat_type":"workspace_member","show_compliance_terms":false,"subscription":{"allowed_to_extend_character_limit":false,"billing_period":"monthly_period","can_extend_character_limit":false,"can_extend_voice_limit":false,"can_use_instant_voice_cloning":true,"can_use_professional_voice_cloning":true,"character_count":17231,"character_limit":100000,"character_refresh_period":"monthly_period","currency":"usd","current_overage":{"amount":"0","currency":"usd"},"max_character_limit_extension":10000,"max_credit_limit_extension":10000,"max_voice_add_edits":230,"next_character_count_reset_unix":1738356858,"professional_voice_limit":1,"professional_voice_slots_used":0,"professional_voice_slots_used_in_workspace":0,"status":"free","tier":"trial","voice_add_edit_counter":212,"voice_limit":120,"voice_slots_used":1},"user_id":"1234567890","workspace_id":"0987654321"}
+    /// Example: {"can_use_delayed_payment_methods":false,"created_at":1753999199,"email":"john@example.com","first_name":"John","is_api_key_hashed":false,"is_new_user":false,"is_onboarding_checklist_completed":true,"is_onboarding_completed":true,"seat_type":"workspace_member","show_compliance_terms":false,"subscription":{"allowed_to_extend_character_limit":false,"billing_period":"monthly_period","can_extend_character_limit":false,"can_extend_voice_limit":false,"can_use_instant_voice_cloning":true,"can_use_professional_voice_cloning":true,"character_count":17231,"character_limit":100000,"character_refresh_period":"monthly_period","currency":"usd","current_overage":{"amount":"0","currency":"usd"},"max_character_limit_extension":10000,"max_credit_limit_extension":10000,"max_voice_add_edits":230,"next_character_count_reset_unix":1738356858,"professional_voice_limit":1,"professional_voice_slots_used":0,"professional_voice_slots_used_in_workspace":0,"status":"free","tier":"trial","voice_add_edit_counter":212,"voice_limit":120,"voice_slots_used":1},"user_id":"1234567890","workspace_id":"0987654321"}
     /// </summary>
     public sealed partial class UserResponseModel
     {
@@ -73,6 +73,19 @@ namespace ElevenLabs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("first_name")]
         public string? FirstName { get; set; }
+
+        /// <summary>
+        /// Email address of the user.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("email")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string Email { get; set; }
+
+        /// <summary>
+        /// URL of the photo from the user's sign-in provider, such as Google. Null unless requested with `include_picture`, and when there is none or it can't be read.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("picture")]
+        public string? Picture { get; set; }
 
         /// <summary>
         /// Whether the user's API key is hashed.<br/>
@@ -146,6 +159,9 @@ namespace ElevenLabs
         /// <param name="isOnboardingChecklistCompleted">
         /// Whether the user's onboarding checklist is completed.
         /// </param>
+        /// <param name="email">
+        /// Email address of the user.
+        /// </param>
         /// <param name="createdAt">
         /// The unix timestamp of the user's creation. 0 if the user was created before the unix timestamp was added.
         /// </param>
@@ -158,6 +174,9 @@ namespace ElevenLabs
         /// </param>
         /// <param name="firstName">
         /// First name of the user.
+        /// </param>
+        /// <param name="picture">
+        /// URL of the photo from the user's sign-in provider, such as Google. Null unless requested with `include_picture`, and when there is none or it can't be read.
         /// </param>
         /// <param name="isApiKeyHashed">
         /// Whether the user's API key is hashed.<br/>
@@ -183,10 +202,12 @@ namespace ElevenLabs
             bool canUseDelayedPaymentMethods,
             bool isOnboardingCompleted,
             bool isOnboardingChecklistCompleted,
+            string email,
             global::System.DateTimeOffset createdAt,
             global::ElevenLabs.SeatType seatType,
             bool? showComplianceTerms,
             string? firstName,
+            string? picture,
             bool? isApiKeyHashed,
             string? xiApiKeyPreview,
             string? referralLinkCode,
@@ -201,6 +222,8 @@ namespace ElevenLabs
             this.IsOnboardingChecklistCompleted = isOnboardingChecklistCompleted;
             this.ShowComplianceTerms = showComplianceTerms;
             this.FirstName = firstName;
+            this.Email = email ?? throw new global::System.ArgumentNullException(nameof(email));
+            this.Picture = picture;
             this.IsApiKeyHashed = isApiKeyHashed;
             this.XiApiKeyPreview = xiApiKeyPreview;
             this.ReferralLinkCode = referralLinkCode;

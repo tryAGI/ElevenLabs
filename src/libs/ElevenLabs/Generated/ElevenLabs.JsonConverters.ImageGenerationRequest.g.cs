@@ -57,6 +57,20 @@ namespace ElevenLabs.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.GPTImage25FlareRequest)}");
                 gptImage25Flare = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::ElevenLabs.GPTImage26SunburstRequest? gptImage26Sunburst = default;
+            if (discriminator?.ModelId == global::ElevenLabs.ImageGenerationRequestDiscriminatorModelId.GptImage26Sunburst)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GPTImage26SunburstRequest), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GPTImage26SunburstRequest> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.GPTImage26SunburstRequest)}");
+                gptImage26Sunburst = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ElevenLabs.GPTImage26FlareRequest? gptImage26Flare = default;
+            if (discriminator?.ModelId == global::ElevenLabs.ImageGenerationRequestDiscriminatorModelId.GptImage26Flare)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GPTImage26FlareRequest), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GPTImage26FlareRequest> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.GPTImage26FlareRequest)}");
+                gptImage26Flare = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::ElevenLabs.Gemini25FlashImageRequest? gemini25FlashImage = default;
             if (discriminator?.ModelId == global::ElevenLabs.ImageGenerationRequestDiscriminatorModelId.Gemini25FlashImage)
             {
@@ -111,6 +125,10 @@ namespace ElevenLabs.JsonConverters
                 gptImage25Sunburst,
 
                 gptImage25Flare,
+
+                gptImage26Sunburst,
+
+                gptImage26Flare,
 
                 gemini25FlashImage,
 
@@ -167,6 +185,18 @@ namespace ElevenLabs.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GPTImage25FlareRequest), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GPTImage25FlareRequest?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.GPTImage25FlareRequest).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickGptImage25Flare(), typeInfo);
+            }
+            else if (value.IsGptImage26Sunburst)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GPTImage26SunburstRequest), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GPTImage26SunburstRequest?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.GPTImage26SunburstRequest).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickGptImage26Sunburst(), typeInfo);
+            }
+            else if (value.IsGptImage26Flare)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GPTImage26FlareRequest), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GPTImage26FlareRequest?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.GPTImage26FlareRequest).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickGptImage26Flare(), typeInfo);
             }
             else if (value.IsGemini25FlashImage)
             {
