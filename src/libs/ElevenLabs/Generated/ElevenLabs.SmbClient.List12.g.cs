@@ -26,10 +26,18 @@ namespace ElevenLabs
             {                s_List12SecurityRequirement0,
             };
         partial void PrepareList12Arguments(
-            global::System.Net.Http.HttpClient httpClient);
+            global::System.Net.Http.HttpClient httpClient,
+            int? periods,
+            int? endedAfterUnix,
+            ref string? cursor,
+            ref int? pageSize);
         partial void PrepareList12Request(
             global::System.Net.Http.HttpClient httpClient,
-            global::System.Net.Http.HttpRequestMessage httpRequestMessage);
+            global::System.Net.Http.HttpRequestMessage httpRequestMessage,
+            int? periods,
+            int? endedAfterUnix,
+            string? cursor,
+            int? pageSize);
         partial void ProcessList12Response(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -40,17 +48,38 @@ namespace ElevenLabs
             ref string content);
 
         /// <summary>
-        /// List Reseller Tiers<br/>
-        /// The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
+        /// List Reseller Workspaces Billing Periods<br/>
+        /// Closed billing periods for each workspace attributed to the caller's reseller: the tier's allowance and what was used against it, as of the close. With cursor-based pagination over workspaces
         /// </summary>
+        /// <param name="periods">
+        /// The latest N closed periods per workspace. Give this or `ended_after_unix`
+        /// </param>
+        /// <param name="endedAfterUnix">
+        /// Closed periods that ended at or after this time, at most 366 days ago. Give this or `periods`
+        /// </param>
+        /// <param name="cursor">
+        /// Pagination cursor from previous response
+        /// </param>
+        /// <param name="pageSize">
+        /// Number of workspaces per page<br/>
+        /// Default Value: 50
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::System.Collections.Generic.IList<global::ElevenLabs.ResellerTierResponse>> List12Async(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.ReceptionResellerWorkspacesBillingPeriodsResponse> List12Async(
+            int? periods = default,
+            int? endedAfterUnix = default,
+            string? cursor = default,
+            int? pageSize = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await List12AsResponseAsync(
+                periods: periods,
+                endedAfterUnix: endedAfterUnix,
+                cursor: cursor,
+                pageSize: pageSize,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -58,13 +87,30 @@ namespace ElevenLabs
             return __response.Body;
         }
         /// <summary>
-        /// List Reseller Tiers<br/>
-        /// The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
+        /// List Reseller Workspaces Billing Periods<br/>
+        /// Closed billing periods for each workspace attributed to the caller's reseller: the tier's allowance and what was used against it, as of the close. With cursor-based pagination over workspaces
         /// </summary>
+        /// <param name="periods">
+        /// The latest N closed periods per workspace. Give this or `ended_after_unix`
+        /// </param>
+        /// <param name="endedAfterUnix">
+        /// Closed periods that ended at or after this time, at most 366 days ago. Give this or `periods`
+        /// </param>
+        /// <param name="cursor">
+        /// Pagination cursor from previous response
+        /// </param>
+        /// <param name="pageSize">
+        /// Number of workspaces per page<br/>
+        /// Default Value: 50
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::System.Collections.Generic.IList<global::ElevenLabs.ResellerTierResponse>>> List12AsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ReceptionResellerWorkspacesBillingPeriodsResponse>> List12AsResponseAsync(
+            int? periods = default,
+            int? endedAfterUnix = default,
+            string? cursor = default,
+            int? pageSize = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -73,7 +119,11 @@ namespace ElevenLabs
             PrepareArguments(
                 client: HttpClient);
             PrepareList12Arguments(
-                httpClient: HttpClient);
+                httpClient: HttpClient,
+                periods: periods,
+                endedAfterUnix: endedAfterUnix,
+                cursor: ref cursor,
+                pageSize: ref pageSize);
 
 
             var __authorizations = global::ElevenLabs.EndPointSecurityResolver.ResolveAuthorizations(
@@ -99,8 +149,14 @@ namespace ElevenLabs
             {
 
                             var __pathBuilder = new global::ElevenLabs.PathBuilder(
-                                path: "/v1/reception/reseller/tier-ladder",
+                                path: "/v1/reception/reseller/workspaces/billing-periods",
                                 baseUri: HttpClient.BaseAddress);
+                            __pathBuilder
+                                .AddOptionalParameter("periods", periods?.ToString())
+                                .AddOptionalParameter("ended_after_unix", endedAfterUnix?.ToString())
+                                .AddOptionalParameter("cursor", cursor)
+                                .AddOptionalParameter("page_size", pageSize?.ToString())
+                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::ElevenLabs.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
@@ -140,7 +196,11 @@ namespace ElevenLabs
                     request: __httpRequest);
                 PrepareList12Request(
                     httpClient: HttpClient,
-                    httpRequestMessage: __httpRequest);
+                    httpRequestMessage: __httpRequest,
+                    periods: periods,
+                    endedAfterUnix: endedAfterUnix,
+                    cursor: cursor,
+                    pageSize: pageSize);
 
                 return __httpRequest;
             }
@@ -159,7 +219,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "List12",
                                 methodName: "List12Async",
-                                pathTemplate: "\"/v1/reception/reseller/tier-ladder\"",
+                                pathTemplate: "\"/v1/reception/reseller/workspaces/billing-periods\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -193,7 +253,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "List12",
                                 methodName: "List12Async",
-                                pathTemplate: "\"/v1/reception/reseller/tier-ladder\"",
+                                pathTemplate: "\"/v1/reception/reseller/workspaces/billing-periods\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -234,7 +294,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "List12",
                                 methodName: "List12Async",
-                                pathTemplate: "\"/v1/reception/reseller/tier-ladder\"",
+                                pathTemplate: "\"/v1/reception/reseller/workspaces/billing-periods\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -282,7 +342,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "List12",
                                 methodName: "List12Async",
-                                pathTemplate: "\"/v1/reception/reseller/tier-ladder\"",
+                                pathTemplate: "\"/v1/reception/reseller/workspaces/billing-periods\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -304,7 +364,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "List12",
                                 methodName: "List12Async",
-                                pathTemplate: "\"/v1/reception/reseller/tier-ladder\"",
+                                pathTemplate: "\"/v1/reception/reseller/workspaces/billing-periods\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -330,13 +390,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -347,7 +407,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -378,9 +438,9 @@ namespace ElevenLabs
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = (global::System.Collections.Generic.IList<global::ElevenLabs.ResellerTierResponse>?)global::System.Text.Json.JsonSerializer.Deserialize(__content, JsonSerializerContext.Options.GetTypeInfo(typeof(global::System.Collections.Generic.IList<global::ElevenLabs.ResellerTierResponse>))) ??
+                                    var __value = global::ElevenLabs.ReceptionResellerWorkspacesBillingPeriodsResponse.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::System.Collections.Generic.IList<global::ElevenLabs.ResellerTierResponse>>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ReceptionResellerWorkspacesBillingPeriodsResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -390,7 +450,7 @@ namespace ElevenLabs
                                 {
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -410,9 +470,9 @@ namespace ElevenLabs
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = (global::System.Collections.Generic.IList<global::ElevenLabs.ResellerTierResponse>?)await global::System.Text.Json.JsonSerializer.DeserializeAsync(__content, JsonSerializerContext.Options.GetTypeInfo(typeof(global::System.Collections.Generic.IList<global::ElevenLabs.ResellerTierResponse>))).ConfigureAwait(false) ??
+                                    var __value = await global::ElevenLabs.ReceptionResellerWorkspacesBillingPeriodsResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::System.Collections.Generic.IList<global::ElevenLabs.ResellerTierResponse>>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ReceptionResellerWorkspacesBillingPeriodsResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -435,7 +495,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -452,5 +512,43 @@ namespace ElevenLabs
                 __httpRequest?.Dispose();
             }
         }
+
+        /// <summary>
+        /// Wraps List12Async as an IAsyncEnumerable&lt;global::ElevenLabs.ReceptionResellerWorkspaceBillingPeriods&gt; that auto-pages over the response.
+        /// </summary>
+        /// <param name="periods">
+        /// The latest N closed periods per workspace. Give this or `ended_after_unix`
+        /// </param>
+        /// <param name="endedAfterUnix">
+        /// Closed periods that ended at or after this time, at most 366 days ago. Give this or `periods`
+        /// </param>
+        /// <param name="pageSize">
+        /// Number of workspaces per page<br/>
+        /// Default Value: 50
+        /// </param>
+        /// <param name="cursor">Initial cursor to start enumerating from. Defaults to null (first page).</param>
+        /// <param name="cancellationToken"></param>
+        public global::System.Collections.Generic.IAsyncEnumerable<global::ElevenLabs.ReceptionResellerWorkspaceBillingPeriods> List12AutoPagingAsync(
+              int? periods = default,
+            int? endedAfterUnix = default,
+            int? pageSize = default,
+            string? cursor = null,
+            global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            return global::ElevenLabs.AutoSDKPager.CursorAsync<global::ElevenLabs.ReceptionResellerWorkspacesBillingPeriodsResponse, global::ElevenLabs.ReceptionResellerWorkspaceBillingPeriods>(
+                fetchPage: (__cursor, __ct) => List12Async(
+                    periods: periods,
+                    endedAfterUnix: endedAfterUnix,
+                    cursor: __cursor,
+                    pageSize: pageSize,
+                    cancellationToken: __ct),
+                extractItems: static __response => __response is null
+                    ? null
+                    : (global::System.Collections.Generic.IEnumerable<global::ElevenLabs.ReceptionResellerWorkspaceBillingPeriods>?)__response.Workspaces,
+                extractNextCursor: static __response => __response is null ? null : __response.NextCursor,
+                initialCursor: cursor,
+                cancellationToken: cancellationToken);
+        }
+
     }
 }

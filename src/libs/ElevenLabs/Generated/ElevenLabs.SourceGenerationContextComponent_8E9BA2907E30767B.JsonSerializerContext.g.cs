@@ -9,7 +9,7 @@ namespace ElevenLabs
         internal static readonly global::ElevenLabs.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::ElevenLabs.SourceGenerationContextMetadataScope>[] {
-                    static () => global::ElevenLabs.SourceGenerationContextComponent_0C1F02909F78C152.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_5284EB02D779EC46.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_5E9A2DC238B716BD.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_8B729CB6020D74A4.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_D27935B594247093.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_F649FC7010F6C904.MetadataScope,
+                    static () => global::ElevenLabs.SourceGenerationContextComponent_0C1F02909F78C152.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_473287F8298DBA71.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_5284EB02D779EC46.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_5D16E032B09A64F4.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_5E9A2DC238B716BD.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_8B729CB6020D74A4.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_D27935B594247093.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_F649FC7010F6C904.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -31,7 +31,7 @@ namespace ElevenLabs
             {
                 if (type == typeof(global::ElevenLabs.GPTImage25FlareRequest))
                 {
-                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0070.Create_GPTImage25FlareRequest(options);
+                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0082.Create_GPTImage25FlareRequest(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

@@ -11,6 +11,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        AnswerKnowledgeGap,
+        /// <summary>
+        ///
+        /// </summary>
         CancelCalendarEvent,
         /// <summary>
         ///
@@ -175,6 +179,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        GetConversationDetails,
+        /// <summary>
+        ///
+        /// </summary>
         GetOrderByConfirmationNumber,
         /// <summary>
         ///
@@ -231,7 +239,15 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        ListKnowledgeGaps,
+        /// <summary>
+        ///
+        /// </summary>
         ListLocations,
+        /// <summary>
+        ///
+        /// </summary>
+        ListNewActivity,
         /// <summary>
         ///
         /// </summary>
@@ -248,6 +264,10 @@ namespace ElevenLabs
         ///
         /// </summary>
         ListTransferRules,
+        /// <summary>
+        ///
+        /// </summary>
+        MarkActivityRead,
         /// <summary>
         ///
         /// </summary>
@@ -308,6 +328,10 @@ namespace ElevenLabs
         ///
         /// </summary>
         SetBookingSlug,
+        /// <summary>
+        ///
+        /// </summary>
+        SmbConfirmChange,
         /// <summary>
         ///
         /// </summary>
@@ -402,6 +426,7 @@ namespace ElevenLabs
         {
             return value switch
             {
+                SMBToolConfigParamsDiscriminatorSmbToolType.AnswerKnowledgeGap => "answer_knowledge_gap",
                 SMBToolConfigParamsDiscriminatorSmbToolType.CancelCalendarEvent => "cancel_calendar_event",
                 SMBToolConfigParamsDiscriminatorSmbToolType.CancelGroupSessionForAll => "cancel_group_session_for_all",
                 SMBToolConfigParamsDiscriminatorSmbToolType.CancelGroupSessionRegistration => "cancel_group_session_registration",
@@ -443,6 +468,7 @@ namespace ElevenLabs
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetClientAppointments => "get_client_appointments",
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetClientByPhone => "get_client_by_phone",
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetClientOrders => "get_client_orders",
+                SMBToolConfigParamsDiscriminatorSmbToolType.GetConversationDetails => "get_conversation_details",
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetOrderByConfirmationNumber => "get_order_by_confirmation_number",
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetSchedule => "get_schedule",
                 SMBToolConfigParamsDiscriminatorSmbToolType.GetWorkspacePlan => "get_workspace_plan",
@@ -457,11 +483,14 @@ namespace ElevenLabs
                 SMBToolConfigParamsDiscriminatorSmbToolType.ListCustomerFacingAgents => "list_customer_facing_agents",
                 SMBToolConfigParamsDiscriminatorSmbToolType.ListGroupSessions => "list_group_sessions",
                 SMBToolConfigParamsDiscriminatorSmbToolType.ListHolidays => "list_holidays",
+                SMBToolConfigParamsDiscriminatorSmbToolType.ListKnowledgeGaps => "list_knowledge_gaps",
                 SMBToolConfigParamsDiscriminatorSmbToolType.ListLocations => "list_locations",
+                SMBToolConfigParamsDiscriminatorSmbToolType.ListNewActivity => "list_new_activity",
                 SMBToolConfigParamsDiscriminatorSmbToolType.ListProducts => "list_products",
                 SMBToolConfigParamsDiscriminatorSmbToolType.ListServices => "list_services",
                 SMBToolConfigParamsDiscriminatorSmbToolType.ListStaff => "list_staff",
                 SMBToolConfigParamsDiscriminatorSmbToolType.ListTransferRules => "list_transfer_rules",
+                SMBToolConfigParamsDiscriminatorSmbToolType.MarkActivityRead => "mark_activity_read",
                 SMBToolConfigParamsDiscriminatorSmbToolType.OptInSmsReminder => "opt_in_sms_reminder",
                 SMBToolConfigParamsDiscriminatorSmbToolType.OptOutSmsReminder => "opt_out_sms_reminder",
                 SMBToolConfigParamsDiscriminatorSmbToolType.OwnerGetClientAppointments => "owner_get_client_appointments",
@@ -477,6 +506,7 @@ namespace ElevenLabs
                 SMBToolConfigParamsDiscriminatorSmbToolType.SearchClients => "search_clients",
                 SMBToolConfigParamsDiscriminatorSmbToolType.SendCustomEmail => "send_custom_email",
                 SMBToolConfigParamsDiscriminatorSmbToolType.SetBookingSlug => "set_booking_slug",
+                SMBToolConfigParamsDiscriminatorSmbToolType.SmbConfirmChange => "smb_confirm_change",
                 SMBToolConfigParamsDiscriminatorSmbToolType.SubmitBusinessInfo => "submit_business_info",
                 SMBToolConfigParamsDiscriminatorSmbToolType.TriggerUserVerification => "trigger_user_verification",
                 SMBToolConfigParamsDiscriminatorSmbToolType.UpdateAgentConfig => "update_agent_config",
@@ -507,6 +537,7 @@ namespace ElevenLabs
         {
             return value switch
             {
+                "answer_knowledge_gap" => SMBToolConfigParamsDiscriminatorSmbToolType.AnswerKnowledgeGap,
                 "cancel_calendar_event" => SMBToolConfigParamsDiscriminatorSmbToolType.CancelCalendarEvent,
                 "cancel_group_session_for_all" => SMBToolConfigParamsDiscriminatorSmbToolType.CancelGroupSessionForAll,
                 "cancel_group_session_registration" => SMBToolConfigParamsDiscriminatorSmbToolType.CancelGroupSessionRegistration,
@@ -548,6 +579,7 @@ namespace ElevenLabs
                 "get_client_appointments" => SMBToolConfigParamsDiscriminatorSmbToolType.GetClientAppointments,
                 "get_client_by_phone" => SMBToolConfigParamsDiscriminatorSmbToolType.GetClientByPhone,
                 "get_client_orders" => SMBToolConfigParamsDiscriminatorSmbToolType.GetClientOrders,
+                "get_conversation_details" => SMBToolConfigParamsDiscriminatorSmbToolType.GetConversationDetails,
                 "get_order_by_confirmation_number" => SMBToolConfigParamsDiscriminatorSmbToolType.GetOrderByConfirmationNumber,
                 "get_schedule" => SMBToolConfigParamsDiscriminatorSmbToolType.GetSchedule,
                 "get_workspace_plan" => SMBToolConfigParamsDiscriminatorSmbToolType.GetWorkspacePlan,
@@ -562,11 +594,14 @@ namespace ElevenLabs
                 "list_customer_facing_agents" => SMBToolConfigParamsDiscriminatorSmbToolType.ListCustomerFacingAgents,
                 "list_group_sessions" => SMBToolConfigParamsDiscriminatorSmbToolType.ListGroupSessions,
                 "list_holidays" => SMBToolConfigParamsDiscriminatorSmbToolType.ListHolidays,
+                "list_knowledge_gaps" => SMBToolConfigParamsDiscriminatorSmbToolType.ListKnowledgeGaps,
                 "list_locations" => SMBToolConfigParamsDiscriminatorSmbToolType.ListLocations,
+                "list_new_activity" => SMBToolConfigParamsDiscriminatorSmbToolType.ListNewActivity,
                 "list_products" => SMBToolConfigParamsDiscriminatorSmbToolType.ListProducts,
                 "list_services" => SMBToolConfigParamsDiscriminatorSmbToolType.ListServices,
                 "list_staff" => SMBToolConfigParamsDiscriminatorSmbToolType.ListStaff,
                 "list_transfer_rules" => SMBToolConfigParamsDiscriminatorSmbToolType.ListTransferRules,
+                "mark_activity_read" => SMBToolConfigParamsDiscriminatorSmbToolType.MarkActivityRead,
                 "opt_in_sms_reminder" => SMBToolConfigParamsDiscriminatorSmbToolType.OptInSmsReminder,
                 "opt_out_sms_reminder" => SMBToolConfigParamsDiscriminatorSmbToolType.OptOutSmsReminder,
                 "owner_get_client_appointments" => SMBToolConfigParamsDiscriminatorSmbToolType.OwnerGetClientAppointments,
@@ -582,6 +617,7 @@ namespace ElevenLabs
                 "search_clients" => SMBToolConfigParamsDiscriminatorSmbToolType.SearchClients,
                 "send_custom_email" => SMBToolConfigParamsDiscriminatorSmbToolType.SendCustomEmail,
                 "set_booking_slug" => SMBToolConfigParamsDiscriminatorSmbToolType.SetBookingSlug,
+                "smb_confirm_change" => SMBToolConfigParamsDiscriminatorSmbToolType.SmbConfirmChange,
                 "submit_business_info" => SMBToolConfigParamsDiscriminatorSmbToolType.SubmitBusinessInfo,
                 "trigger_user_verification" => SMBToolConfigParamsDiscriminatorSmbToolType.TriggerUserVerification,
                 "update_agent_config" => SMBToolConfigParamsDiscriminatorSmbToolType.UpdateAgentConfig,

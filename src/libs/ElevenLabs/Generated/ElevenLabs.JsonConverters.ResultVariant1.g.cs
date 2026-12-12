@@ -120,6 +120,20 @@ namespace ElevenLabs.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.TestToolResultModel)}");
                 testingToolResult = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::ElevenLabs.UpdateStateToolSuccessModelInput? updateStateSuccess = default;
+            if (discriminator?.ResultType == global::ElevenLabs.ConversationHistoryTranscriptSystemToolResultCommonModelInputResultVariant1DiscriminatorResultType.UpdateStateSuccess)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.UpdateStateToolSuccessModelInput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.UpdateStateToolSuccessModelInput> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.UpdateStateToolSuccessModelInput)}");
+                updateStateSuccess = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ElevenLabs.UpdateStateToolErrorModelInput? updateStateError = default;
+            if (discriminator?.ResultType == global::ElevenLabs.ConversationHistoryTranscriptSystemToolResultCommonModelInputResultVariant1DiscriminatorResultType.UpdateStateError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.UpdateStateToolErrorModelInput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.UpdateStateToolErrorModelInput> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.UpdateStateToolErrorModelInput)}");
+                updateStateError = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::ElevenLabs.KnowledgeBaseRagToolResultModel? knowledgeBaseRagSuccess = default;
             if (discriminator?.ResultType == global::ElevenLabs.ConversationHistoryTranscriptSystemToolResultCommonModelInputResultVariant1DiscriminatorResultType.KnowledgeBaseRagSuccess)
             {
@@ -199,6 +213,10 @@ namespace ElevenLabs.JsonConverters
                 voicemailDetectionSuccess,
 
                 testingToolResult,
+
+                updateStateSuccess,
+
+                updateStateError,
 
                 knowledgeBaseRagSuccess,
 
@@ -311,6 +329,18 @@ namespace ElevenLabs.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.TestToolResultModel), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.TestToolResultModel?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.TestToolResultModel).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickTestingToolResult(), typeInfo);
+            }
+            else if (value.IsUpdateStateSuccess)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.UpdateStateToolSuccessModelInput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.UpdateStateToolSuccessModelInput?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.UpdateStateToolSuccessModelInput).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickUpdateStateSuccess(), typeInfo);
+            }
+            else if (value.IsUpdateStateError)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.UpdateStateToolErrorModelInput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.UpdateStateToolErrorModelInput?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.UpdateStateToolErrorModelInput).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickUpdateStateError(), typeInfo);
             }
             else if (value.IsKnowledgeBaseRagSuccess)
             {

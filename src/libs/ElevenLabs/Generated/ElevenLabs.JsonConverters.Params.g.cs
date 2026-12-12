@@ -414,6 +414,13 @@ namespace ElevenLabs.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.ListAgentReferencesParams)}");
                 listAgentReferences = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::ElevenLabs.GetConversationDetailsParams? getConversationDetails = default;
+            if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.GetConversationDetails)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GetConversationDetailsParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GetConversationDetailsParams> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.GetConversationDetailsParams)}");
+                getConversationDetails = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::ElevenLabs.CreateAgentProcedureParams? createAgentProcedure = default;
             if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.CreateAgentProcedure)
             {
@@ -441,6 +448,34 @@ namespace ElevenLabs.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.ListHolidaysParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.ListHolidaysParams> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.ListHolidaysParams)}");
                 listHolidays = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ElevenLabs.ListKnowledgeGapsParams? listKnowledgeGaps = default;
+            if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.ListKnowledgeGaps)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.ListKnowledgeGapsParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.ListKnowledgeGapsParams> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.ListKnowledgeGapsParams)}");
+                listKnowledgeGaps = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ElevenLabs.AnswerKnowledgeGapParams? answerKnowledgeGap = default;
+            if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.AnswerKnowledgeGap)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.AnswerKnowledgeGapParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.AnswerKnowledgeGapParams> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.AnswerKnowledgeGapParams)}");
+                answerKnowledgeGap = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ElevenLabs.ListNewActivityParams? listNewActivity = default;
+            if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.ListNewActivity)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.ListNewActivityParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.ListNewActivityParams> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.ListNewActivityParams)}");
+                listNewActivity = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ElevenLabs.MarkActivityReadParams? markActivityRead = default;
+            if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.MarkActivityRead)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.MarkActivityReadParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.MarkActivityReadParams> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.MarkActivityReadParams)}");
+                markActivityRead = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
             global::ElevenLabs.CreateHolidayParams? createHoliday = default;
             if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.CreateHoliday)
@@ -532,6 +567,13 @@ namespace ElevenLabs.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GetBookingSlugStatusParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GetBookingSlugStatusParams> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.GetBookingSlugStatusParams)}");
                 getBookingSlugStatus = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
+            global::ElevenLabs.ConfirmChangeParams? smbConfirmChange = default;
+            if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.SmbConfirmChange)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.ConfirmChangeParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.ConfirmChangeParams> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.ConfirmChangeParams)}");
+                smbConfirmChange = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
             global::ElevenLabs.SetBookingSlugParams? setBookingSlug = default;
             if (discriminator?.SmbToolType == global::ElevenLabs.SMBToolConfigParamsDiscriminatorSmbToolType.SetBookingSlug)
@@ -802,6 +844,8 @@ namespace ElevenLabs.JsonConverters
 
                 listAgentReferences,
 
+                getConversationDetails,
+
                 createAgentProcedure,
 
                 updateAgentProcedure,
@@ -809,6 +853,14 @@ namespace ElevenLabs.JsonConverters
                 deleteAgentProcedure,
 
                 listHolidays,
+
+                listKnowledgeGaps,
+
+                answerKnowledgeGap,
+
+                listNewActivity,
+
+                markActivityRead,
 
                 createHoliday,
 
@@ -835,6 +887,8 @@ namespace ElevenLabs.JsonConverters
                 updateBookingPageAppearance,
 
                 getBookingSlugStatus,
+
+                smbConfirmChange,
 
                 setBookingSlug,
 
@@ -1230,6 +1284,12 @@ namespace ElevenLabs.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.ListAgentReferencesParams).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickListAgentReferences(), typeInfo);
             }
+            else if (value.IsGetConversationDetails)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GetConversationDetailsParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GetConversationDetailsParams?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.GetConversationDetailsParams).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickGetConversationDetails(), typeInfo);
+            }
             else if (value.IsCreateAgentProcedure)
             {
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.CreateAgentProcedureParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.CreateAgentProcedureParams?> ??
@@ -1253,6 +1313,30 @@ namespace ElevenLabs.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.ListHolidaysParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.ListHolidaysParams?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.ListHolidaysParams).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickListHolidays(), typeInfo);
+            }
+            else if (value.IsListKnowledgeGaps)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.ListKnowledgeGapsParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.ListKnowledgeGapsParams?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.ListKnowledgeGapsParams).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickListKnowledgeGaps(), typeInfo);
+            }
+            else if (value.IsAnswerKnowledgeGap)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.AnswerKnowledgeGapParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.AnswerKnowledgeGapParams?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.AnswerKnowledgeGapParams).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickAnswerKnowledgeGap(), typeInfo);
+            }
+            else if (value.IsListNewActivity)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.ListNewActivityParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.ListNewActivityParams?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.ListNewActivityParams).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickListNewActivity(), typeInfo);
+            }
+            else if (value.IsMarkActivityRead)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.MarkActivityReadParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.MarkActivityReadParams?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.MarkActivityReadParams).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickMarkActivityRead(), typeInfo);
             }
             else if (value.IsCreateHoliday)
             {
@@ -1331,6 +1415,12 @@ namespace ElevenLabs.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.GetBookingSlugStatusParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.GetBookingSlugStatusParams?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.GetBookingSlugStatusParams).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickGetBookingSlugStatus(), typeInfo);
+            }
+            else if (value.IsSmbConfirmChange)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.ConfirmChangeParams), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.ConfirmChangeParams?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.ConfirmChangeParams).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickSmbConfirmChange(), typeInfo);
             }
             else if (value.IsSetBookingSlug)
             {

@@ -31,7 +31,7 @@ namespace ElevenLabs
 
         /// <summary>
         /// When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.<br/>
-        /// Default Value: true
+        /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("expressive_mode")]
         public bool? ExpressiveMode { get; set; }
@@ -86,6 +86,13 @@ namespace ElevenLabs
         public double? CloneStrength { get; set; }
 
         /// <summary>
+        /// The gain in dB for generated speech<br/>
+        /// Default Value: 0F
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("gain_db")]
+        public double? GainDb { get; set; }
+
+        /// <summary>
         /// Method for converting numbers to words before converting text to speech. If set to SYSTEM_PROMPT, the system prompt will be updated to include normalization instructions. If set to ELEVENLABS, the text will be normalized after generation, incurring slight additional latency.<br/>
         /// Default Value: system_prompt
         /// </summary>
@@ -134,7 +141,7 @@ namespace ElevenLabs
         /// </param>
         /// <param name="expressiveMode">
         /// When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.<br/>
-        /// Default Value: true
+        /// Default Value: false
         /// </param>
         /// <param name="suggestedAudioTags">
         /// Suggested audio tags to boost expressive speech (for eleven_v3 and eleven_v3_conversational models). The agent can still use other tags not listed here.
@@ -157,6 +164,10 @@ namespace ElevenLabs
         /// </param>
         /// <param name="cloneStrength">
         /// The clone strength for generated speech<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="gainDb">
+        /// The gain in dB for generated speech<br/>
         /// Default Value: 0F
         /// </param>
         /// <param name="textNormalisationType">
@@ -187,6 +198,7 @@ namespace ElevenLabs
             double? speed,
             double? similarityBoost,
             double? cloneStrength,
+            double? gainDb,
             global::ElevenLabs.TextNormalisationType? textNormalisationType,
             global::System.Collections.Generic.IList<global::ElevenLabs.PydanticPronunciationDictionaryVersionLocator>? pronunciationDictionaryLocators,
             bool? enablePhonemeTags,
@@ -202,6 +214,7 @@ namespace ElevenLabs
             this.Speed = speed;
             this.SimilarityBoost = similarityBoost;
             this.CloneStrength = cloneStrength;
+            this.GainDb = gainDb;
             this.TextNormalisationType = textNormalisationType;
             this.PronunciationDictionaryLocators = pronunciationDictionaryLocators;
             this.EnablePhonemeTags = enablePhonemeTags;

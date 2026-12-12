@@ -1,6 +1,8 @@
 
 #nullable enable
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 namespace ElevenLabs
 {
     public partial class ElevenLabsClient
@@ -27,13 +29,13 @@ namespace ElevenLabs
             };
         partial void PrepareMergeArguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref string agentqaTicketId,
-            global::ElevenLabs.MergeAgentConversationTicketsRequestModel request);
+            ref string issueId,
+            global::ElevenLabs.MergeAgentIssuesRequestModel request);
         partial void PrepareMergeRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            string agentqaTicketId,
-            global::ElevenLabs.MergeAgentConversationTicketsRequestModel request);
+            string issueId,
+            global::ElevenLabs.MergeAgentIssuesRequestModel request);
         partial void ProcessMergeResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -44,23 +46,23 @@ namespace ElevenLabs
             ref string content);
 
         /// <summary>
-        /// Merge Agent Conversation Tickets<br/>
-        /// Merge other open tickets of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this ticket, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the ticket's agent.
+        /// Merge Agent Issues<br/>
+        /// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
         /// </summary>
-        /// <param name="agentqaTicketId"></param>
+        /// <param name="issueId"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentConversationTicketResponseModel> MergeAsync(
-            string agentqaTicketId,
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentIssueResponseModel> MergeAsync(
+            string issueId,
 
-            global::ElevenLabs.MergeAgentConversationTicketsRequestModel request,
+            global::ElevenLabs.MergeAgentIssuesRequestModel request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await MergeAsResponseAsync(
-                agentqaTicketId: agentqaTicketId,
+                issueId: issueId,
 
                 request: request,
                 requestOptions: requestOptions,
@@ -70,18 +72,18 @@ namespace ElevenLabs
             return __response.Body;
         }
         /// <summary>
-        /// Merge Agent Conversation Tickets<br/>
-        /// Merge other open tickets of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this ticket, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the ticket's agent.
+        /// Merge Agent Issues<br/>
+        /// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
         /// </summary>
-        /// <param name="agentqaTicketId"></param>
+        /// <param name="issueId"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentConversationTicketResponseModel>> MergeAsResponseAsync(
-            string agentqaTicketId,
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentIssueResponseModel>> MergeAsResponseAsync(
+            string issueId,
 
-            global::ElevenLabs.MergeAgentConversationTicketsRequestModel request,
+            global::ElevenLabs.MergeAgentIssuesRequestModel request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -93,7 +95,7 @@ namespace ElevenLabs
                 client: HttpClient);
             PrepareMergeArguments(
                 httpClient: HttpClient,
-                agentqaTicketId: ref agentqaTicketId,
+                issueId: ref issueId,
                 request: request);
 
 
@@ -120,7 +122,7 @@ namespace ElevenLabs
             {
 
                             var __pathBuilder = new global::ElevenLabs.PathBuilder(
-                                path: $"/v1/convai/triage-tickets/{agentqaTicketId}/merge",
+                                path: $"/v1/convai/issues/{issueId}/merge",
                                 baseUri: HttpClient.BaseAddress);
                             var __path = __pathBuilder.ToString();
                 __path = global::ElevenLabs.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -168,7 +170,7 @@ namespace ElevenLabs
                 PrepareMergeRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    agentqaTicketId: agentqaTicketId,
+                    issueId: issueId,
                     request: request);
 
                 return __httpRequest;
@@ -188,7 +190,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Merge",
                                 methodName: "MergeAsync",
-                                pathTemplate: "$\"/v1/convai/triage-tickets/{agentqaTicketId}/merge\"",
+                                pathTemplate: "$\"/v1/convai/issues/{issueId}/merge\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -222,7 +224,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Merge",
                                 methodName: "MergeAsync",
-                                pathTemplate: "$\"/v1/convai/triage-tickets/{agentqaTicketId}/merge\"",
+                                pathTemplate: "$\"/v1/convai/issues/{issueId}/merge\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -263,7 +265,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Merge",
                                 methodName: "MergeAsync",
-                                pathTemplate: "$\"/v1/convai/triage-tickets/{agentqaTicketId}/merge\"",
+                                pathTemplate: "$\"/v1/convai/issues/{issueId}/merge\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -311,7 +313,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Merge",
                                 methodName: "MergeAsync",
-                                pathTemplate: "$\"/v1/convai/triage-tickets/{agentqaTicketId}/merge\"",
+                                pathTemplate: "$\"/v1/convai/issues/{issueId}/merge\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -333,7 +335,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Merge",
                                 methodName: "MergeAsync",
-                                pathTemplate: "$\"/v1/convai/triage-tickets/{agentqaTicketId}/merge\"",
+                                pathTemplate: "$\"/v1/convai/issues/{issueId}/merge\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -359,13 +361,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -376,7 +378,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -407,9 +409,9 @@ namespace ElevenLabs
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::ElevenLabs.AgentConversationTicketResponseModel.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::ElevenLabs.AgentIssueResponseModel.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentConversationTicketResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentIssueResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -419,7 +421,7 @@ namespace ElevenLabs
                                 {
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -439,9 +441,9 @@ namespace ElevenLabs
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::ElevenLabs.AgentConversationTicketResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::ElevenLabs.AgentIssueResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentConversationTicketResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentIssueResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -464,7 +466,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -482,29 +484,29 @@ namespace ElevenLabs
             }
         }
         /// <summary>
-        /// Merge Agent Conversation Tickets<br/>
-        /// Merge other open tickets of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this ticket, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the ticket's agent.
+        /// Merge Agent Issues<br/>
+        /// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
         /// </summary>
-        /// <param name="agentqaTicketId"></param>
-        /// <param name="sourceTicketIds">
-        /// Open tickets of the same agent to fold into this one. They are kept with status 'merged', pointing at this ticket.
+        /// <param name="issueId"></param>
+        /// <param name="sourceIssueIds">
+        /// Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentConversationTicketResponseModel> MergeAsync(
-            string agentqaTicketId,
-            global::System.Collections.Generic.IList<string> sourceTicketIds,
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentIssueResponseModel> MergeAsync(
+            string issueId,
+            global::System.Collections.Generic.IList<string> sourceIssueIds,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            var __request = new global::ElevenLabs.MergeAgentConversationTicketsRequestModel
+            var __request = new global::ElevenLabs.MergeAgentIssuesRequestModel
             {
-                SourceTicketIds = sourceTicketIds,
+                SourceIssueIds = sourceIssueIds,
             };
 
             return await MergeAsync(
-                agentqaTicketId: agentqaTicketId,
+                issueId: issueId,
                 request: __request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken).ConfigureAwait(false);

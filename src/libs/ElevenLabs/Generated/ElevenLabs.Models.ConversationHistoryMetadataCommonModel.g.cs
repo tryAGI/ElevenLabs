@@ -190,6 +190,12 @@ namespace ElevenLabs
         public global::System.Collections.Generic.IList<global::ElevenLabs.ConversationVoiceRewardModel>? VoiceRewards { get; set; }
 
         /// <summary>
+        /// Delivery status of each post-call webhook event the conversation's webhook settings send. Unset until the conversation's post-call webhooks run, and for conversations from before this field was added.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("post_call_webhooks")]
+        public global::System.Collections.Generic.Dictionary<string, global::ElevenLabs.PostCallWebhookDelivery>? PostCallWebhooks { get; set; }
+
+        /// <summary>
         /// Total fiat cost of the conversation in USD, i.e. the sum of the LLM price and the non-LLM platform price (the fiat analogue of ``cost``). ``None`` when neither is set (e.g. conversations that predate fiat cost tracking).<br/>
         /// Included only in responses
         /// </summary>
@@ -247,6 +253,9 @@ namespace ElevenLabs
         /// Default Value: unknown
         /// </param>
         /// <param name="voiceRewards"></param>
+        /// <param name="postCallWebhooks">
+        /// Delivery status of each post-call webhook event the conversation's webhook settings send. Unset until the conversation's post-call webhooks run, and for conversations from before this field was added.
+        /// </param>
         /// <param name="costFiat">
         /// Total fiat cost of the conversation in USD, i.e. the sum of the LLM price and the non-LLM platform price (the fiat analogue of ``cost``). ``None`` when neither is set (e.g. conversations that predate fiat cost tracking).<br/>
         /// Included only in responses
@@ -284,6 +293,7 @@ namespace ElevenLabs
             global::ElevenLabs.AgentDefinitionSource? agentCreatedFrom,
             global::ElevenLabs.AgentDefinitionSource? agentLastUpdatedFrom,
             global::System.Collections.Generic.IList<global::ElevenLabs.ConversationVoiceRewardModel>? voiceRewards,
+            global::System.Collections.Generic.Dictionary<string, global::ElevenLabs.PostCallWebhookDelivery>? postCallWebhooks,
             double? costFiat)
         {
             this.StartTimeUnixSecs = startTimeUnixSecs;
@@ -315,6 +325,7 @@ namespace ElevenLabs
             this.AgentCreatedFrom = agentCreatedFrom;
             this.AgentLastUpdatedFrom = agentLastUpdatedFrom;
             this.VoiceRewards = voiceRewards;
+            this.PostCallWebhooks = postCallWebhooks;
             this.CostFiat = costFiat;
         }
 

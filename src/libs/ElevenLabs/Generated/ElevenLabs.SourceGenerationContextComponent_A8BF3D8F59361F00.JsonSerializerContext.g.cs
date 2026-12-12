@@ -32,11 +32,11 @@ namespace ElevenLabs
             {
                 if (type == typeof(global::ElevenLabs.TTSModelFamily))
                 {
-                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0244.Create_TTSModelFamily2(options);
+                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0294.Create_TTSModelFamily2(options);
                 }
                 if (type == typeof(global::ElevenLabs.TTSModelFamily?))
                 {
-                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0137.Create_NullableTTSModelFamily2(options);
+                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0163.Create_NullableTTSModelFamily2(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

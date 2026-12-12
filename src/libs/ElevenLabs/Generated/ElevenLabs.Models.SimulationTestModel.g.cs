@@ -92,14 +92,14 @@ namespace ElevenLabs
 
         /// <summary>
         /// LLM model to use for evaluating simulation results.<br/>
-        /// Default Value: claude-sonnet-4-6
+        /// Default Value: claude-sonnet-5-5
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("evaluation_model")]
         public global::ElevenLabs.Llm? EvaluationModel { get; set; }
 
         /// <summary>
         /// LLM model for the simulated user.<br/>
-        /// Default Value: claude-sonnet-4-6
+        /// Default Value: claude-sonnet-5-5
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("simulated_user_model")]
         public global::ElevenLabs.Llm? SimulatedUserModel { get; set; }
@@ -150,11 +150,11 @@ namespace ElevenLabs
         /// </param>
         /// <param name="evaluationModel">
         /// LLM model to use for evaluating simulation results.<br/>
-        /// Default Value: claude-sonnet-4-6
+        /// Default Value: claude-sonnet-5-5
         /// </param>
         /// <param name="simulatedUserModel">
         /// LLM model for the simulated user.<br/>
-        /// Default Value: claude-sonnet-4-6
+        /// Default Value: claude-sonnet-5-5
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

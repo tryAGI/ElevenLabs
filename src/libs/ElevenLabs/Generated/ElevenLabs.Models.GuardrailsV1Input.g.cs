@@ -27,6 +27,18 @@ namespace ElevenLabs
         public global::ElevenLabs.PromptInjectionGuardrail? PromptInjection { get; set; }
 
         /// <summary>
+        /// Flags caller audio as synthetic. There is no configurable trigger action.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("synthetic_voice")]
+        public global::ElevenLabs.SyntheticVoiceGuardrail? SyntheticVoice { get; set; }
+
+        /// <summary>
+        /// Flags caller audio as human. There is no configurable trigger action.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("human_voice")]
+        public global::ElevenLabs.HumanVoiceGuardrail? HumanVoice { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("content")]
@@ -58,6 +70,12 @@ namespace ElevenLabs
         /// </param>
         /// <param name="focus"></param>
         /// <param name="promptInjection"></param>
+        /// <param name="syntheticVoice">
+        /// Flags caller audio as synthetic. There is no configurable trigger action.
+        /// </param>
+        /// <param name="humanVoice">
+        /// Flags caller audio as human. There is no configurable trigger action.
+        /// </param>
         /// <param name="content"></param>
         /// <param name="moderation"></param>
         /// <param name="custom">
@@ -70,6 +88,8 @@ namespace ElevenLabs
             string? version,
             global::ElevenLabs.FocusGuardrail? focus,
             global::ElevenLabs.PromptInjectionGuardrail? promptInjection,
+            global::ElevenLabs.SyntheticVoiceGuardrail? syntheticVoice,
+            global::ElevenLabs.HumanVoiceGuardrail? humanVoice,
             global::ElevenLabs.ContentGuardrailInput? content,
             global::ElevenLabs.ModerationGuardrailInput? moderation,
             global::ElevenLabs.CustomGuardrailInput? custom)
@@ -77,6 +97,8 @@ namespace ElevenLabs
             this.Version = version;
             this.Focus = focus;
             this.PromptInjection = promptInjection;
+            this.SyntheticVoice = syntheticVoice;
+            this.HumanVoice = humanVoice;
             this.Content = content;
             this.Moderation = moderation;
             this.Custom = custom;
