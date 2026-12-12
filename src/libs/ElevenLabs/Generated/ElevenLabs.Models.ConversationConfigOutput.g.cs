@@ -23,6 +23,12 @@ namespace ElevenLabs
         public int? MaxDurationSeconds { get; set; }
 
         /// <summary>
+        /// How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("max_duration_warning_seconds")]
+        public int? MaxDurationWarningSeconds { get; set; }
+
+        /// <summary>
         /// The events that will be sent to the client
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("client_events")]
@@ -83,6 +89,9 @@ namespace ElevenLabs
         /// The maximum duration of a conversation in seconds<br/>
         /// Default Value: 600
         /// </param>
+        /// <param name="maxDurationWarningSeconds">
+        /// How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.
+        /// </param>
         /// <param name="clientEvents">
         /// The events that will be sent to the client
         /// </param>
@@ -112,6 +121,7 @@ namespace ElevenLabs
         public ConversationConfigOutput(
             bool? textOnly,
             int? maxDurationSeconds,
+            int? maxDurationWarningSeconds,
             global::System.Collections.Generic.IList<global::ElevenLabs.ClientEvent>? clientEvents,
             global::ElevenLabs.FileInputConfig? fileInput,
             bool? monitoringEnabled,
@@ -122,6 +132,7 @@ namespace ElevenLabs
         {
             this.TextOnly = textOnly;
             this.MaxDurationSeconds = maxDurationSeconds;
+            this.MaxDurationWarningSeconds = maxDurationWarningSeconds;
             this.ClientEvents = clientEvents;
             this.FileInput = fileInput;
             this.MonitoringEnabled = monitoringEnabled;

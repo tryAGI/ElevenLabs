@@ -31,9 +31,9 @@ namespace ElevenLabs
 
         /// <summary>
         /// Automatic speech recognition configuration<br/>
-        /// Example: {"keywords":["hello","world"],"provider":"scribe_realtime","quality":"high","user_input_audio_format":"pcm_16000"}
+        /// Example: {"keywords":["hello","world"],"provider":"scribe_v3_live","quality":"high","user_input_audio_format":"pcm_16000"}
         /// </summary>
-        /// <example>{"keywords":["hello","world"],"provider":"scribe_realtime","quality":"high","user_input_audio_format":"pcm_16000"}</example>
+        /// <example>{"keywords":["hello","world"],"provider":"scribe_v3_live","quality":"high","user_input_audio_format":"pcm_16000"}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("asr")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::ElevenLabs.ASRConversationalConfig Asr { get; set; }
@@ -100,6 +100,12 @@ namespace ElevenLabs
         public required global::ElevenLabs.SpeechEngineAuthConfig Auth { get; set; }
 
         /// <summary>
+        /// Public ML-DSA-44 verification keys (RFC 9964 AKP JWKs) for authenticating inbound Speech Engine WebSocket connections from ElevenLabs via the `X-ElevenLabs-Speech-Engine-Signature` ML-DSA-44 JWT header.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("upstream_auth")]
+        public global::ElevenLabs.SpeechEngineUpstreamAuthConfig? UpstreamAuth { get; set; }
+
+        /// <summary>
         /// ISO language code used by the speech engine (e.g. 'en')
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("language")]
@@ -160,7 +166,7 @@ namespace ElevenLabs
         /// </param>
         /// <param name="asr">
         /// Automatic speech recognition configuration<br/>
-        /// Example: {"keywords":["hello","world"],"provider":"scribe_realtime","quality":"high","user_input_audio_format":"pcm_16000"}
+        /// Example: {"keywords":["hello","world"],"provider":"scribe_v3_live","quality":"high","user_input_audio_format":"pcm_16000"}
         /// </param>
         /// <param name="tts">
         /// Text-to-speech output configuration<br/>
@@ -204,6 +210,9 @@ namespace ElevenLabs
         /// <param name="metadata">
         /// Creation and update timestamps with source information
         /// </param>
+        /// <param name="upstreamAuth">
+        /// Public ML-DSA-44 verification keys (RFC 9964 AKP JWKs) for authenticating inbound Speech Engine WebSocket connections from ElevenLabs via the `X-ElevenLabs-Speech-Engine-Signature` ML-DSA-44 JWT header.
+        /// </param>
         /// <param name="accessInfo">
         /// The access information of the speech engine for the user
         /// </param>
@@ -227,6 +236,7 @@ namespace ElevenLabs
             global::System.Collections.Generic.IList<string> tags,
             global::ElevenLabs.SpeechEngineConversationInitiationClientDataConfig overrides,
             global::ElevenLabs.AgentMetadataDBModel metadata,
+            global::ElevenLabs.SpeechEngineUpstreamAuthConfig? upstreamAuth,
             global::ElevenLabs.ResourceAccessInfo? accessInfo)
         {
             this.SpeechEngineId = speechEngineId ?? throw new global::System.ArgumentNullException(nameof(speechEngineId));
@@ -240,6 +250,7 @@ namespace ElevenLabs
             this.Privacy = privacy ?? throw new global::System.ArgumentNullException(nameof(privacy));
             this.CallLimits = callLimits ?? throw new global::System.ArgumentNullException(nameof(callLimits));
             this.Auth = auth ?? throw new global::System.ArgumentNullException(nameof(auth));
+            this.UpstreamAuth = upstreamAuth;
             this.Language = language ?? throw new global::System.ArgumentNullException(nameof(language));
             this.CascadeTimeoutSeconds = cascadeTimeoutSeconds;
             this.Tags = tags ?? throw new global::System.ArgumentNullException(nameof(tags));

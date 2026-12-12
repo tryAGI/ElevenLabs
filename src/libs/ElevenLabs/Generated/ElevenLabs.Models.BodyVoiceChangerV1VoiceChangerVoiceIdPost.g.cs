@@ -56,6 +56,47 @@ namespace ElevenLabs
         public global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat? FileFormat { get; set; }
 
         /// <summary>
+        /// Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.<br/>
+        /// Default Value: speech
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("voice_changer_mode")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerModeJsonConverter))]
+        public global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode? VoiceChangerMode { get; set; }
+
+        /// <summary>
+        /// Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.<br/>
+        /// Default Value: 0F
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("pitch_shift_semitones")]
+        public double? PitchShiftSemitones { get; set; }
+
+        /// <summary>
+        /// Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.<br/>
+        /// Default Value: 0F
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("accent_strength")]
+        public double? AccentStrength { get; set; }
+
+        /// <summary>
+        /// Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("melody_strength")]
+        public double? MelodyStrength { get; set; }
+
+        /// <summary>
+        /// Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.<br/>
+        /// Default Value: 0F
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cadence_strength")]
+        public double? CadenceStrength { get; set; }
+
+        /// <summary>
+        /// Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("target_accent")]
+        public global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent? TargetAccent { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -88,6 +129,28 @@ namespace ElevenLabs
         /// The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.<br/>
         /// Default Value: other
         /// </param>
+        /// <param name="voiceChangerMode">
+        /// Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.<br/>
+        /// Default Value: speech
+        /// </param>
+        /// <param name="pitchShiftSemitones">
+        /// Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="accentStrength">
+        /// Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="melodyStrength">
+        /// Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+        /// </param>
+        /// <param name="cadenceStrength">
+        /// Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="targetAccent">
+        /// Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -98,7 +161,13 @@ namespace ElevenLabs
             string? voiceSettings,
             int? seed,
             bool? removeBackgroundNoise,
-            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat? fileFormat)
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat? fileFormat,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode? voiceChangerMode,
+            double? pitchShiftSemitones,
+            double? accentStrength,
+            double? melodyStrength,
+            double? cadenceStrength,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent? targetAccent)
         {
             this.Audio = audio ?? throw new global::System.ArgumentNullException(nameof(audio));
             this.Audioname = audioname ?? throw new global::System.ArgumentNullException(nameof(audioname));
@@ -107,6 +176,12 @@ namespace ElevenLabs
             this.Seed = seed;
             this.RemoveBackgroundNoise = removeBackgroundNoise;
             this.FileFormat = fileFormat;
+            this.VoiceChangerMode = voiceChangerMode;
+            this.PitchShiftSemitones = pitchShiftSemitones;
+            this.AccentStrength = accentStrength;
+            this.MelodyStrength = melodyStrength;
+            this.CadenceStrength = cadenceStrength;
+            this.TargetAccent = targetAccent;
         }
 
         /// <summary>

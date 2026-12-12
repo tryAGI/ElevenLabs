@@ -57,6 +57,12 @@ namespace ElevenLabs
         public global::ElevenLabs.KnowledgeBaseToolInfo? KnowledgeBaseToolInfo { get; set; }
 
         /// <summary>
+        /// When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("include_source_urls")]
+        public bool? IncludeSourceUrls { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -85,6 +91,9 @@ namespace ElevenLabs
         /// <param name="knowledgeBaseToolInfo">
         /// When set, the agent uses the knowledge_base tool instead of the legacy knowledge_base_rag tool. None means the agent is not opted in.
         /// </param>
+        /// <param name="includeSourceUrls">
+        /// When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -96,7 +105,8 @@ namespace ElevenLabs
             int? maxRetrievedRagChunksCount,
             int? numCandidates,
             string? queryRewritePromptOverride,
-            global::ElevenLabs.KnowledgeBaseToolInfo? knowledgeBaseToolInfo)
+            global::ElevenLabs.KnowledgeBaseToolInfo? knowledgeBaseToolInfo,
+            bool? includeSourceUrls)
         {
             this.Enabled = enabled;
             this.EmbeddingModel = embeddingModel;
@@ -106,6 +116,7 @@ namespace ElevenLabs
             this.NumCandidates = numCandidates;
             this.QueryRewritePromptOverride = queryRewritePromptOverride;
             this.KnowledgeBaseToolInfo = knowledgeBaseToolInfo;
+            this.IncludeSourceUrls = includeSourceUrls;
         }
 
         /// <summary>

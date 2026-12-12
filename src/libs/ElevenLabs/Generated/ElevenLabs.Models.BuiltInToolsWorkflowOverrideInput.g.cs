@@ -15,6 +15,12 @@ namespace ElevenLabs
         public global::ElevenLabs.SystemToolConfigInput? TransferToAgent { get; set; }
 
         /// <summary>
+        /// The update state tool
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("update_state")]
+        public global::ElevenLabs.SystemToolConfigInput? UpdateState { get; set; }
+
+        /// <summary>
         /// The end call tool
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("end_call")]
@@ -62,6 +68,9 @@ namespace ElevenLabs
         /// <param name="transferToAgent">
         /// The transfer to agent tool
         /// </param>
+        /// <param name="updateState">
+        /// The update state tool
+        /// </param>
         /// <param name="endCall">
         /// The end call tool
         /// </param>
@@ -85,6 +94,7 @@ namespace ElevenLabs
 #endif
         public BuiltInToolsWorkflowOverrideInput(
             global::ElevenLabs.SystemToolConfigInput? transferToAgent,
+            global::ElevenLabs.SystemToolConfigInput? updateState,
             global::ElevenLabs.SystemToolConfigInput? endCall,
             global::ElevenLabs.SystemToolConfigInput? languageDetection,
             global::ElevenLabs.SystemToolConfigInput? transferToNumber,
@@ -93,6 +103,7 @@ namespace ElevenLabs
             global::ElevenLabs.SystemToolConfigInput? voicemailDetection)
         {
             this.TransferToAgent = transferToAgent;
+            this.UpdateState = updateState;
             this.EndCall = endCall;
             this.LanguageDetection = languageDetection;
             this.TransferToNumber = transferToNumber;

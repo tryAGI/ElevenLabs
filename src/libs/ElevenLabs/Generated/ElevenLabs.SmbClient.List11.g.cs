@@ -27,11 +27,15 @@ namespace ElevenLabs
             };
         partial void PrepareList11Arguments(
             global::System.Net.Http.HttpClient httpClient,
+            ref int startUnix,
+            ref int endUnix,
             ref string? cursor,
             ref int? pageSize);
         partial void PrepareList11Request(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
+            int startUnix,
+            int endUnix,
             string? cursor,
             int? pageSize);
         partial void ProcessList11Response(
@@ -44,9 +48,15 @@ namespace ElevenLabs
             ref string content);
 
         /// <summary>
-        /// List Reseller Workspaces<br/>
-        /// List workspaces attributed to the caller's reseller, with cursor-based pagination
+        /// List Reseller Workspaces Usage<br/>
+        /// Usage per channel over the window for each workspace attributed to the caller's reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started
         /// </summary>
+        /// <param name="startUnix">
+        /// Start of the usage window, inclusive
+        /// </param>
+        /// <param name="endUnix">
+        /// End of the usage window, exclusive
+        /// </param>
         /// <param name="cursor">
         /// Pagination cursor from previous response
         /// </param>
@@ -57,13 +67,17 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.ResellerWorkspacesResponse> List11Async(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.ResellerWorkspacesUsageResponse> List11Async(
+            int startUnix,
+            int endUnix,
             string? cursor = default,
             int? pageSize = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await List11AsResponseAsync(
+                startUnix: startUnix,
+                endUnix: endUnix,
                 cursor: cursor,
                 pageSize: pageSize,
                 requestOptions: requestOptions,
@@ -73,9 +87,15 @@ namespace ElevenLabs
             return __response.Body;
         }
         /// <summary>
-        /// List Reseller Workspaces<br/>
-        /// List workspaces attributed to the caller's reseller, with cursor-based pagination
+        /// List Reseller Workspaces Usage<br/>
+        /// Usage per channel over the window for each workspace attributed to the caller's reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started
         /// </summary>
+        /// <param name="startUnix">
+        /// Start of the usage window, inclusive
+        /// </param>
+        /// <param name="endUnix">
+        /// End of the usage window, exclusive
+        /// </param>
         /// <param name="cursor">
         /// Pagination cursor from previous response
         /// </param>
@@ -86,7 +106,9 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ResellerWorkspacesResponse>> List11AsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ResellerWorkspacesUsageResponse>> List11AsResponseAsync(
+            int startUnix,
+            int endUnix,
             string? cursor = default,
             int? pageSize = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
@@ -98,6 +120,8 @@ namespace ElevenLabs
                 client: HttpClient);
             PrepareList11Arguments(
                 httpClient: HttpClient,
+                startUnix: ref startUnix,
+                endUnix: ref endUnix,
                 cursor: ref cursor,
                 pageSize: ref pageSize);
 
@@ -125,9 +149,11 @@ namespace ElevenLabs
             {
 
                             var __pathBuilder = new global::ElevenLabs.PathBuilder(
-                                path: "/v1/reception/reseller/workspaces",
+                                path: "/v1/reception/reseller/workspaces/usage",
                                 baseUri: HttpClient.BaseAddress);
                             __pathBuilder
+                                .AddRequiredParameter("start_unix", startUnix.ToString() ?? throw new global::System.InvalidOperationException("A required query parameter returned null from ToString()."))
+                                .AddRequiredParameter("end_unix", endUnix.ToString() ?? throw new global::System.InvalidOperationException("A required query parameter returned null from ToString()."))
                                 .AddOptionalParameter("cursor", cursor)
                                 .AddOptionalParameter("page_size", pageSize?.ToString())
                                 ;
@@ -171,6 +197,8 @@ namespace ElevenLabs
                 PrepareList11Request(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
+                    startUnix: startUnix,
+                    endUnix: endUnix,
                     cursor: cursor,
                     pageSize: pageSize);
 
@@ -191,7 +219,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "List11",
                                 methodName: "List11Async",
-                                pathTemplate: "\"/v1/reception/reseller/workspaces\"",
+                                pathTemplate: "\"/v1/reception/reseller/workspaces/usage\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -225,7 +253,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "List11",
                                 methodName: "List11Async",
-                                pathTemplate: "\"/v1/reception/reseller/workspaces\"",
+                                pathTemplate: "\"/v1/reception/reseller/workspaces/usage\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -266,7 +294,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "List11",
                                 methodName: "List11Async",
-                                pathTemplate: "\"/v1/reception/reseller/workspaces\"",
+                                pathTemplate: "\"/v1/reception/reseller/workspaces/usage\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -314,7 +342,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "List11",
                                 methodName: "List11Async",
-                                pathTemplate: "\"/v1/reception/reseller/workspaces\"",
+                                pathTemplate: "\"/v1/reception/reseller/workspaces/usage\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -336,7 +364,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "List11",
                                 methodName: "List11Async",
-                                pathTemplate: "\"/v1/reception/reseller/workspaces\"",
+                                pathTemplate: "\"/v1/reception/reseller/workspaces/usage\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -362,13 +390,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -379,7 +407,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -410,9 +438,9 @@ namespace ElevenLabs
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::ElevenLabs.ResellerWorkspacesResponse.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::ElevenLabs.ResellerWorkspacesUsageResponse.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ResellerWorkspacesResponse>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ResellerWorkspacesUsageResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -422,7 +450,7 @@ namespace ElevenLabs
                                 {
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -442,9 +470,9 @@ namespace ElevenLabs
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::ElevenLabs.ResellerWorkspacesResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::ElevenLabs.ResellerWorkspacesUsageResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ResellerWorkspacesResponse>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ResellerWorkspacesUsageResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -467,7 +495,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -486,27 +514,36 @@ namespace ElevenLabs
         }
 
         /// <summary>
-        /// Wraps List11Async as an IAsyncEnumerable&lt;global::ElevenLabs.ResellerWorkspaceSummary&gt; that auto-pages over the response.
+        /// Wraps List11Async as an IAsyncEnumerable&lt;global::ElevenLabs.ResellerWorkspaceUsage&gt; that auto-pages over the response.
         /// </summary>
+        /// <param name="startUnix">
+        /// Start of the usage window, inclusive
+        /// </param>
+        /// <param name="endUnix">
+        /// End of the usage window, exclusive
+        /// </param>
         /// <param name="pageSize">
         /// Number of workspaces per page<br/>
         /// Default Value: 50
         /// </param>
         /// <param name="cursor">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
-        public global::System.Collections.Generic.IAsyncEnumerable<global::ElevenLabs.ResellerWorkspaceSummary> List11AutoPagingAsync(
-              int? pageSize = default,
+        public global::System.Collections.Generic.IAsyncEnumerable<global::ElevenLabs.ResellerWorkspaceUsage> List11AutoPagingAsync(
+            int startUnix,
+            int endUnix,             int? pageSize = default,
             string? cursor = null,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            return global::ElevenLabs.AutoSDKPager.CursorAsync<global::ElevenLabs.ResellerWorkspacesResponse, global::ElevenLabs.ResellerWorkspaceSummary>(
+            return global::ElevenLabs.AutoSDKPager.CursorAsync<global::ElevenLabs.ResellerWorkspacesUsageResponse, global::ElevenLabs.ResellerWorkspaceUsage>(
                 fetchPage: (__cursor, __ct) => List11Async(
+                    startUnix: startUnix,
+                    endUnix: endUnix,
                     cursor: __cursor,
                     pageSize: pageSize,
                     cancellationToken: __ct),
                 extractItems: static __response => __response is null
                     ? null
-                    : (global::System.Collections.Generic.IEnumerable<global::ElevenLabs.ResellerWorkspaceSummary>?)__response.Workspaces,
+                    : (global::System.Collections.Generic.IEnumerable<global::ElevenLabs.ResellerWorkspaceUsage>?)__response.Workspaces,
                 extractNextCursor: static __response => __response is null ? null : __response.NextCursor,
                 initialCursor: cursor,
                 cancellationToken: cancellationToken);

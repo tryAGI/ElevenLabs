@@ -64,6 +64,13 @@ namespace ElevenLabs
         public string? TargetLanguage { get; set; }
 
         /// <summary>
+        /// Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.<br/>
+        /// Default Value: 0
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("priority")]
+        public int? Priority { get; set; }
+
+        /// <summary>
         /// Enterprise only. Optional JSON transcript to use instead of transcribing the source: a `{"segments": [...]}` document, at most 20,000 segments and 4 MiB. See [Bring your own transcript](https://elevenlabs.io/docs/eleven-api/guides/how-to/dubbing/bring-your-own-transcript) for the segment fields and their constraints. `source_language` is required whenever a transcript is provided. If any segment carries a `translation`, `target_language` is required and every segment must carry one; those translations seed the target created via `target_language`, which then skips machine translation.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("transcript")]
@@ -111,6 +118,10 @@ namespace ElevenLabs
         /// <param name="targetLanguage">
         /// Optional shortcut: also create a language target in this BCP-47 language, queued to start once the project is ready — equivalent to creating the project and then creating one language target. Must be one of the [languages the dubbing model supports](https://elevenlabs.io/docs/help-center/product/dubbing/which-languages-are-supported-in-dubbing), and a region-qualified tag must be one of the supported dialects. This is the first language target, so it consumes the project's minimum charge rather than adding to it. Its ID is returned in `language_ids`.
         /// </param>
+        /// <param name="priority">
+        /// Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.<br/>
+        /// Default Value: 0
+        /// </param>
         /// <param name="transcript">
         /// Enterprise only. Optional JSON transcript to use instead of transcribing the source: a `{"segments": [...]}` document, at most 20,000 segments and 4 MiB. See [Bring your own transcript](https://elevenlabs.io/docs/eleven-api/guides/how-to/dubbing/bring-your-own-transcript) for the segment fields and their constraints. `source_language` is required whenever a transcript is provided. If any segment carries a `translation`, `target_language` is required and every segment must carry one; those translations seed the target created via `target_language`, which then skips machine translation.
         /// </param>
@@ -130,6 +141,7 @@ namespace ElevenLabs
             global::System.Collections.Generic.IList<string>? keyterms,
             global::System.Collections.Generic.IList<string>? webhookIds,
             string? targetLanguage,
+            int? priority,
             byte[]? transcript,
             string? transcriptname)
         {
@@ -142,6 +154,7 @@ namespace ElevenLabs
             this.Keyterms = keyterms;
             this.WebhookIds = webhookIds;
             this.TargetLanguage = targetLanguage;
+            this.Priority = priority;
             this.Transcript = transcript;
             this.Transcriptname = transcriptname;
         }

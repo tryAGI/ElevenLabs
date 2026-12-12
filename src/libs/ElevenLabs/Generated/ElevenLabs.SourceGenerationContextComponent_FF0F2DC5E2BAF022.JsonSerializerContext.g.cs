@@ -9,7 +9,7 @@ namespace ElevenLabs
         internal static readonly global::ElevenLabs.SourceGenerationContextMetadataScope MetadataScope = new(
                 new SharedMetadataResolver(),
                 new global::System.Func<global::ElevenLabs.SourceGenerationContextMetadataScope>[] {
-                    static () => global::ElevenLabs.SourceGenerationContextComponent_26599EE16C22139B.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_44022632973EEA2C.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_5C69D3BFC7301A2C.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_7F249496107131B7.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_856F46612893082C.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_8E9BA2907E30767B.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_C245CEAB29050054.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_D2A2B3E06ADFA3C7.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_E0B9DC76733B4FF7.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_E4C60D6686A7CC9C.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_F4B91E6884D24049.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_FE119DD7BA80AD20.MetadataScope,
+                    static () => global::ElevenLabs.SourceGenerationContextComponent_26599EE16C22139B.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_44022632973EEA2C.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_53EA58D273C615E0.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_5C69D3BFC7301A2C.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_7F249496107131B7.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_856F46612893082C.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_8E9BA2907E30767B.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_C245CEAB29050054.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_D2A2B3E06ADFA3C7.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_E0B9DC76733B4FF7.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_E4C60D6686A7CC9C.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_ED6A11D407DD1993.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_F4B91E6884D24049.MetadataScope,                    static () => global::ElevenLabs.SourceGenerationContextComponent_FE119DD7BA80AD20.MetadataScope,
                 }, ContributeConverters);
         internal static global::System.Text.Json.Serialization.JsonSerializerContext Default => MetadataScope.Default;
 
@@ -32,11 +32,11 @@ namespace ElevenLabs
             {
                 if (type == typeof(global::ElevenLabs.ImageGenerationRequest))
                 {
-                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0082.Create_ImageGenerationRequest2(options);
+                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0097.Create_ImageGenerationRequest2(options);
                 }
                 if (type == typeof(global::ElevenLabs.ImageGenerationRequest?))
                 {
-                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0122.Create_NullableImageGenerationRequest2(options);
+                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0143.Create_NullableImageGenerationRequest2(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);
