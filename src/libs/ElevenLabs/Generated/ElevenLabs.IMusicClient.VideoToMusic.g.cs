@@ -138,6 +138,13 @@ namespace ElevenLabs
         /// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="finetuneId">
+        /// The ID of the finetune to use for the generation
+        /// </param>
+        /// <param name="finetuneStrength">
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
+        /// </param>
         /// <param name="signWithC2pa">
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
         /// Default Value: false
@@ -155,6 +162,8 @@ namespace ElevenLabs
             bool? addSfx = default,
             bool? separateTracks = default,
             bool? useAudioAsReference = default,
+            string? finetuneId = default,
+            double? finetuneStrength = default,
             bool? signWithC2pa = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -202,6 +211,13 @@ namespace ElevenLabs
         /// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="finetuneId">
+        /// The ID of the finetune to use for the generation
+        /// </param>
+        /// <param name="finetuneStrength">
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
+        /// </param>
         /// <param name="signWithC2pa">
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
         /// Default Value: false
@@ -220,6 +236,8 @@ namespace ElevenLabs
             bool? addSfx = default,
             bool? separateTracks = default,
             bool? useAudioAsReference = default,
+            string? finetuneId = default,
+            double? finetuneStrength = default,
             bool? signWithC2pa = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -265,6 +283,13 @@ namespace ElevenLabs
         /// <param name="useAudioAsReference">
         /// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.<br/>
         /// Default Value: false
+        /// </param>
+        /// <param name="finetuneId">
+        /// The ID of the finetune to use for the generation
+        /// </param>
+        /// <param name="finetuneStrength">
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
         /// </param>
         /// <param name="signWithC2pa">
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
@@ -284,6 +309,8 @@ namespace ElevenLabs
             bool? addSfx = default,
             bool? separateTracks = default,
             bool? useAudioAsReference = default,
+            string? finetuneId = default,
+            double? finetuneStrength = default,
             bool? signWithC2pa = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -329,6 +356,13 @@ namespace ElevenLabs
         /// <param name="useAudioAsReference">
         /// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.<br/>
         /// Default Value: false
+        /// </param>
+        /// <param name="finetuneId">
+        /// The ID of the finetune to use for the generation
+        /// </param>
+        /// <param name="finetuneStrength">
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
         /// </param>
         /// <param name="signWithC2pa">
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
@@ -349,6 +383,8 @@ namespace ElevenLabs
             bool? addSfx = default,
             bool? separateTracks = default,
             bool? useAudioAsReference = default,
+            string? finetuneId = default,
+            double? finetuneStrength = default,
             bool? signWithC2pa = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
@@ -395,6 +431,13 @@ namespace ElevenLabs
         /// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="finetuneId">
+        /// The ID of the finetune to use for the generation
+        /// </param>
+        /// <param name="finetuneStrength">
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
+        /// </param>
         /// <param name="signWithC2pa">
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
         /// Default Value: false
@@ -413,6 +456,8 @@ namespace ElevenLabs
             bool? addSfx = default,
             bool? separateTracks = default,
             bool? useAudioAsReference = default,
+            string? finetuneId = default,
+            double? finetuneStrength = default,
             bool? signWithC2pa = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

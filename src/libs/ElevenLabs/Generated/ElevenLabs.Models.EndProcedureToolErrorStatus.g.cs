@@ -15,6 +15,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        NotActive,
+        /// <summary>
+        ///
+        /// </summary>
         NotFound,
     }
 
@@ -31,6 +35,7 @@ namespace ElevenLabs
             return value switch
             {
                 EndProcedureToolErrorStatus.InvalidId => "invalid_id",
+                EndProcedureToolErrorStatus.NotActive => "not_active",
                 EndProcedureToolErrorStatus.NotFound => "not_found",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -43,6 +48,7 @@ namespace ElevenLabs
             return value switch
             {
                 "invalid_id" => EndProcedureToolErrorStatus.InvalidId,
+                "not_active" => EndProcedureToolErrorStatus.NotActive,
                 "not_found" => EndProcedureToolErrorStatus.NotFound,
                 _ => null,
             };

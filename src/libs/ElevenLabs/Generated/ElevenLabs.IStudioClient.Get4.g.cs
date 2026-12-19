@@ -5,8 +5,8 @@ namespace ElevenLabs
     public partial interface IStudioClient
     {
         /// <summary>
-        /// Get Chapter Snapshot<br/>
-        /// Returns the chapter snapshot.
+        /// Get Chapter<br/>
+        /// Returns information about a specific chapter.
         /// </summary>
         /// <param name="projectId">
         /// The ID of the Studio project.
@@ -14,21 +14,17 @@ namespace ElevenLabs
         /// <param name="chapterId">
         /// The ID of the chapter.
         /// </param>
-        /// <param name="chapterSnapshotId">
-        /// The ID of the chapter snapshot.
-        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.ChapterSnapshotExtendedResponseModel> Get4Async(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.ChapterWithContentResponseModel> Get4Async(
             string projectId,
             string chapterId,
-            string chapterSnapshotId,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Get Chapter Snapshot<br/>
-        /// Returns the chapter snapshot.
+        /// Get Chapter<br/>
+        /// Returns information about a specific chapter.
         /// </summary>
         /// <param name="projectId">
         /// The ID of the Studio project.
@@ -36,16 +32,12 @@ namespace ElevenLabs
         /// <param name="chapterId">
         /// The ID of the chapter.
         /// </param>
-        /// <param name="chapterSnapshotId">
-        /// The ID of the chapter snapshot.
-        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ChapterSnapshotExtendedResponseModel>> Get4AsResponseAsync(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ChapterWithContentResponseModel>> Get4AsResponseAsync(
             string projectId,
             string chapterId,
-            string chapterSnapshotId,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

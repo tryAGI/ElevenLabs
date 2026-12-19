@@ -71,6 +71,13 @@ namespace ElevenLabs.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.VoicemailDetectionToolConfig)}");
                 voicemailDetection = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::ElevenLabs.UpdateStateToolConfigInput? updateState = default;
+            if (discriminator?.SystemToolType == global::ElevenLabs.SystemToolConfigInputParamsDiscriminatorSystemToolType.UpdateState)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.UpdateStateToolConfigInput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.UpdateStateToolConfigInput> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.UpdateStateToolConfigInput)}");
+                updateState = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::ElevenLabs.KnowledgeBaseRagToolConfig? knowledgeBaseRag = default;
             if (discriminator?.SystemToolType == global::ElevenLabs.SystemToolConfigInputParamsDiscriminatorSystemToolType.KnowledgeBaseRag)
             {
@@ -115,6 +122,8 @@ namespace ElevenLabs.JsonConverters
                 playKeypadTouchTone,
 
                 voicemailDetection,
+
+                updateState,
 
                 knowledgeBaseRag,
 
@@ -179,6 +188,12 @@ namespace ElevenLabs.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.VoicemailDetectionToolConfig), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.VoicemailDetectionToolConfig?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.VoicemailDetectionToolConfig).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickVoicemailDetection(), typeInfo);
+            }
+            else if (value.IsUpdateState)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.UpdateStateToolConfigInput), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.UpdateStateToolConfigInput?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.UpdateStateToolConfigInput).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickUpdateState(), typeInfo);
             }
             else if (value.IsKnowledgeBaseRag)
             {

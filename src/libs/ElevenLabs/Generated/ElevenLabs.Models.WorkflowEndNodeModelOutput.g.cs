@@ -16,6 +16,12 @@ namespace ElevenLabs
         public string Type { get; set; } = "end";
 
         /// <summary>
+        /// Human-readable label for the node used throughout the UI.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("label")]
+        public string? Label { get; set; }
+
+        /// <summary>
         /// Position of the node in the workflow.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("position")]
@@ -58,6 +64,9 @@ namespace ElevenLabs
         /// Whether reaching this End node ends the conversation as a success or a failure.<br/>
         /// Default Value: success
         /// </param>
+        /// <param name="label">
+        /// Human-readable label for the node used throughout the UI.
+        /// </param>
         /// <param name="type">
         /// Default Value: end
         /// </param>
@@ -68,9 +77,11 @@ namespace ElevenLabs
             global::ElevenLabs.PositionOutput position,
             global::System.Collections.Generic.IList<string> edgeOrder,
             global::ElevenLabs.WorkflowEndNodeOutcome outcome,
+            string? label,
             string type = "end")
         {
             this.Type = type;
+            this.Label = label;
             this.Position = position ?? throw new global::System.ArgumentNullException(nameof(position));
             this.EdgeOrder = edgeOrder ?? throw new global::System.ArgumentNullException(nameof(edgeOrder));
             this.Outcome = outcome;

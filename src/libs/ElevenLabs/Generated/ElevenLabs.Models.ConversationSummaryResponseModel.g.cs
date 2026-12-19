@@ -150,6 +150,18 @@ namespace ElevenLabs
         public global::ElevenLabs.TelephonyDirection? Direction { get; set; }
 
         /// <summary>
+        /// The user's phone number for a call, SMS, or WhatsApp conversation, when available. For calls, this is the inbound caller or outbound destination.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("user_phone_number")]
+        public string? UserPhoneNumber { get; set; }
+
+        /// <summary>
+        /// The agent's phone number for a call, SMS, or WhatsApp conversation, when available.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("agent_phone_number")]
+        public string? AgentPhoneNumber { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("rating")]
@@ -220,6 +232,12 @@ namespace ElevenLabs
         /// <param name="conversationInitiationSource"></param>
         /// <param name="toolNames"></param>
         /// <param name="direction"></param>
+        /// <param name="userPhoneNumber">
+        /// The user's phone number for a call, SMS, or WhatsApp conversation, when available. For calls, this is the inbound caller or outbound destination.
+        /// </param>
+        /// <param name="agentPhoneNumber">
+        /// The agent's phone number for a call, SMS, or WhatsApp conversation, when available.
+        /// </param>
         /// <param name="rating"></param>
         /// <param name="sentimentAnalysis"></param>
         /// <param name="dataCollectionResults"></param>
@@ -253,6 +271,8 @@ namespace ElevenLabs
             global::ElevenLabs.ConversationInitiationSource? conversationInitiationSource,
             global::System.Collections.Generic.IList<string>? toolNames,
             global::ElevenLabs.TelephonyDirection? direction,
+            string? userPhoneNumber,
+            string? agentPhoneNumber,
             double? rating,
             global::ElevenLabs.ConversationSentimentAnalysis? sentimentAnalysis,
             object? dataCollectionResults,
@@ -281,6 +301,8 @@ namespace ElevenLabs
             this.ConversationInitiationSource = conversationInitiationSource;
             this.ToolNames = toolNames;
             this.Direction = direction;
+            this.UserPhoneNumber = userPhoneNumber;
+            this.AgentPhoneNumber = agentPhoneNumber;
             this.Rating = rating;
             this.SentimentAnalysis = sentimentAnalysis;
             this.DataCollectionResults = dataCollectionResults;

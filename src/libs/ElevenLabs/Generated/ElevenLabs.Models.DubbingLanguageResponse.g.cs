@@ -44,7 +44,7 @@ namespace ElevenLabs
         public string? ModelId { get; set; }
 
         /// <summary>
-        /// Voice settings applied to every speaker in this language, or null if the defaults apply.
+        /// Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("voice_settings")]
         public global::ElevenLabs.VoiceSettings? VoiceSettings { get; set; }
@@ -128,7 +128,7 @@ namespace ElevenLabs
         /// Dubbing model this target is dubbed with, inherited from the project and not selectable per language.
         /// </param>
         /// <param name="voiceSettings">
-        /// Voice settings applied to every speaker in this language, or null if the defaults apply.
+        /// Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.
         /// </param>
         /// <param name="outputs">
         /// Signed output URLs; null until the target has produced an output (present once `completed`, and kept while `stale` — compare `output_revision` against `revision` to tell whether the output is up to date).

@@ -36,6 +36,18 @@ namespace ElevenLabs
         public string? LanguageCode { get; set; }
 
         /// <summary>
+        /// Additional ISO-639-1 or ISO-639-3 language codes that may be present in the audio, alongside language_code. Improves transcription accuracy for multilingual audio. Supported by scribe_v3.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("secondary_language_codes")]
+        public global::System.Collections.Generic.IList<string>? SecondaryLanguageCodes { get; set; }
+
+        /// <summary>
+        /// How numbers are formatted in the transcript: 'digits' (e.g. '42') or 'words' (e.g. 'forty-two'). Supported by scribe_v3.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("numbers_format")]
+        public global::ElevenLabs.BodySpeechToTextV1SpeechToTextPostNumbersFormat? NumbersFormat { get; set; }
+
+        /// <summary>
         /// Natural-language instruction applied to the final transcript (max 2000 characters). The edited text is returned in 'edited_transcript' alongside the original transcript. Cannot be combined with entity_detection, entity_redaction or use_multi_channel. Usage of this parameter will incur an additional 30% surcharge on the base transcription cost, billed for at least 10 seconds of audio.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("transcript_edit")]
@@ -157,7 +169,7 @@ namespace ElevenLabs
         public global::ElevenLabs.AnyOf<string, global::System.Collections.Generic.IList<string>>? EntityDetection { get; set; }
 
         /// <summary>
-        /// If true, the transcription will not have any filler words, false starts and non-speech sounds.<br/>
+        /// If true, the transcription will not have any filler words, false starts and non-speech sounds. Supported by scribe_v2, scribe_v2_medical and scribe_v3.<br/>
         /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("no_verbatim")]
@@ -176,6 +188,13 @@ namespace ElevenLabs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("detect_speaker_roles")]
         public bool? DetectSpeakerRoles { get; set; }
+
+        /// <summary>
+        /// Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("infer_speaker_names")]
+        public bool? InferSpeakerNames { get; set; }
 
         /// <summary>
         /// Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.
@@ -218,6 +237,12 @@ namespace ElevenLabs
         /// </param>
         /// <param name="languageCode">
         /// An ISO-639-1 or ISO-639-3 language_code corresponding to the language of the audio file. Can sometimes improve transcription performance if known beforehand. Defaults to null, in this case the language is predicted automatically.
+        /// </param>
+        /// <param name="secondaryLanguageCodes">
+        /// Additional ISO-639-1 or ISO-639-3 language codes that may be present in the audio, alongside language_code. Improves transcription accuracy for multilingual audio. Supported by scribe_v3.
+        /// </param>
+        /// <param name="numbersFormat">
+        /// How numbers are formatted in the transcript: 'digits' (e.g. '42') or 'words' (e.g. 'forty-two'). Supported by scribe_v3.
         /// </param>
         /// <param name="transcriptEdit">
         /// Natural-language instruction applied to the final transcript (max 2000 characters). The edited text is returned in 'edited_transcript' alongside the original transcript. Cannot be combined with entity_detection, entity_redaction or use_multi_channel. Usage of this parameter will incur an additional 30% surcharge on the base transcription cost, billed for at least 10 seconds of audio.
@@ -278,7 +303,7 @@ namespace ElevenLabs
         /// Detect entities in the transcript. Can be 'all' to detect all entities, a single entity type or category string, or a list of entity types/categories. Categories include 'pii', 'phi', 'pci', 'other', 'offensive_language'. When enabled, detected entities will be returned in the 'entities' field with their text, type, and character positions.
         /// </param>
         /// <param name="noVerbatim">
-        /// If true, the transcription will not have any filler words, false starts and non-speech sounds.<br/>
+        /// If true, the transcription will not have any filler words, false starts and non-speech sounds. Supported by scribe_v2, scribe_v2_medical and scribe_v3.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="useSpeakerLibrary">
@@ -287,6 +312,10 @@ namespace ElevenLabs
         /// </param>
         /// <param name="detectSpeakerRoles">
         /// Whether to detect speaker roles (agent vs customer). Requires diarize=true. Cannot be used with use_multi_channel=true. When enabled, speaker_id values will be 'agent' and 'customer' instead of 'speaker_0', 'speaker_1', etc. Usage incurs an additional 10% surcharge on base transcription cost.<br/>
+        /// Default Value: false
+        /// </param>
+        /// <param name="inferSpeakerNames">
+        /// Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="entityRedaction">
@@ -308,6 +337,8 @@ namespace ElevenLabs
             byte[]? file,
             string? filename,
             string? languageCode,
+            global::System.Collections.Generic.IList<string>? secondaryLanguageCodes,
+            global::ElevenLabs.BodySpeechToTextV1SpeechToTextPostNumbersFormat? numbersFormat,
             string? transcriptEdit,
             bool? tagAudioEvents,
             int? numSpeakers,
@@ -328,6 +359,7 @@ namespace ElevenLabs
             bool? noVerbatim,
             bool? useSpeakerLibrary,
             bool? detectSpeakerRoles,
+            bool? inferSpeakerNames,
             global::ElevenLabs.AnyOf<string, global::System.Collections.Generic.IList<string>>? entityRedaction,
             string? entityRedactionMode,
             global::System.Collections.Generic.IList<string>? keyterms)
@@ -336,6 +368,8 @@ namespace ElevenLabs
             this.File = file;
             this.Filename = filename;
             this.LanguageCode = languageCode;
+            this.SecondaryLanguageCodes = secondaryLanguageCodes;
+            this.NumbersFormat = numbersFormat;
             this.TranscriptEdit = transcriptEdit;
             this.TagAudioEvents = tagAudioEvents;
             this.NumSpeakers = numSpeakers;
@@ -356,6 +390,7 @@ namespace ElevenLabs
             this.NoVerbatim = noVerbatim;
             this.UseSpeakerLibrary = useSpeakerLibrary;
             this.DetectSpeakerRoles = detectSpeakerRoles;
+            this.InferSpeakerNames = inferSpeakerNames;
             this.EntityRedaction = entityRedaction;
             this.EntityRedactionMode = entityRedactionMode;
             this.Keyterms = keyterms;

@@ -36,6 +36,13 @@ namespace ElevenLabs.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.RefreshTokenAuthResponse)}");
                 refreshTokenAuth = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::ElevenLabs.OAuth2PasswordGrantResponse? oauth2PasswordGrant = default;
+            if (discriminator?.AuthType == global::ElevenLabs.UpdateAuthConnectionResponseDiscriminatorAuthType.Oauth2PasswordGrant)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.OAuth2PasswordGrantResponse), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.OAuth2PasswordGrantResponse> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::ElevenLabs.OAuth2PasswordGrantResponse)}");
+                oauth2PasswordGrant = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::ElevenLabs.BasicAuthResponse? basicAuth = default;
             if (discriminator?.AuthType == global::ElevenLabs.UpdateAuthConnectionResponseDiscriminatorAuthType.BasicAuth)
             {
@@ -120,6 +127,8 @@ namespace ElevenLabs.JsonConverters
 
                 refreshTokenAuth,
 
+                oauth2PasswordGrant,
+
                 basicAuth,
 
                 bearerAuth,
@@ -167,6 +176,12 @@ namespace ElevenLabs.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.RefreshTokenAuthResponse), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.RefreshTokenAuthResponse?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.RefreshTokenAuthResponse).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickRefreshTokenAuth(), typeInfo);
+            }
+            else if (value.IsOauth2PasswordGrant)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::ElevenLabs.OAuth2PasswordGrantResponse), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::ElevenLabs.OAuth2PasswordGrantResponse?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::ElevenLabs.OAuth2PasswordGrantResponse).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickOauth2PasswordGrant(), typeInfo);
             }
             else if (value.IsBasicAuth)
             {
