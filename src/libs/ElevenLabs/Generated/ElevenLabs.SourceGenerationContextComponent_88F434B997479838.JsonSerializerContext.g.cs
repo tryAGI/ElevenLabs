@@ -32,11 +32,11 @@ namespace ElevenLabs
             {
                 if (type == typeof(global::ElevenLabs.AnyOf<string, int?>))
                 {
-                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0213.Create_SourceGenerationContextMetadataType_88F434B997479838(options);
+                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0258.Create_SourceGenerationContextMetadataType_88F434B997479838(options);
                 }
                 if (type == typeof(global::ElevenLabs.AnyOf<string, int?>?))
                 {
-                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0234.Create_SourceGenerationContextMetadataType_EE2C1CBC58621DF9(options);
+                    return global::ElevenLabs.SourceGenerationContextMetadata0FactoryBatch0285.Create_SourceGenerationContextMetadataType_EE2C1CBC58621DF9(options);
                 }
                 global::System.Text.Json.Serialization.Metadata.JsonTypeInfo? additional = null;
                 ResolveAdditionalTypeInfo(type, options, ref additional);

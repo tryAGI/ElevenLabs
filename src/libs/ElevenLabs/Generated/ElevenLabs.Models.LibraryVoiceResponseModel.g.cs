@@ -219,6 +219,12 @@ namespace ElevenLabs
         public bool? IsBookmarked { get; set; }
 
         /// <summary>
+        /// Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("add_blocked_reason")]
+        public string? AddBlockedReason { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -323,6 +329,9 @@ namespace ElevenLabs
         /// <param name="isBookmarked">
         /// Whether the voice is bookmarked by the current user. Only relevant when is_added_by_user is True.
         /// </param>
+        /// <param name="addBlockedReason">
+        /// Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -358,7 +367,8 @@ namespace ElevenLabs
             string? tiktokUsername,
             string? imageUrl,
             bool? isAddedByUser,
-            bool? isBookmarked)
+            bool? isBookmarked,
+            string? addBlockedReason)
         {
             this.PublicOwnerId = publicOwnerId ?? throw new global::System.ArgumentNullException(nameof(publicOwnerId));
             this.VoiceId = voiceId ?? throw new global::System.ArgumentNullException(nameof(voiceId));
@@ -392,6 +402,7 @@ namespace ElevenLabs
             this.ImageUrl = imageUrl;
             this.IsAddedByUser = isAddedByUser;
             this.IsBookmarked = isBookmarked;
+            this.AddBlockedReason = addBlockedReason;
         }
 
         /// <summary>

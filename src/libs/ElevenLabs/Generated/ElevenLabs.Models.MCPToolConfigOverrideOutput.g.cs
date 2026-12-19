@@ -63,6 +63,12 @@ namespace ElevenLabs
         public global::ElevenLabs.ToolExecutionMode? ExecutionMode { get; set; }
 
         /// <summary>
+        /// If set, replaces the server's whole large_result_handling setting for this tool.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("large_result_handling")]
+        public global::ElevenLabs.LargeResultHandling? LargeResultHandling { get; set; }
+
+        /// <summary>
         /// If set, overrides the server's response timeout for this MCP tool (seconds).
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("response_timeout_secs")]
@@ -113,6 +119,9 @@ namespace ElevenLabs
         /// <param name="executionMode">
         /// If set, overrides the server's execution_mode setting for this tool
         /// </param>
+        /// <param name="largeResultHandling">
+        /// If set, replaces the server's whole large_result_handling setting for this tool.
+        /// </param>
         /// <param name="responseTimeoutSecs">
         /// If set, overrides the server's response timeout for this MCP tool (seconds).
         /// </param>
@@ -135,6 +144,7 @@ namespace ElevenLabs
             global::ElevenLabs.AnyOf<global::ElevenLabs.ToolCallSoundType?, string>? toolCallSound,
             global::ElevenLabs.ToolCallSoundBehavior? toolCallSoundBehavior,
             global::ElevenLabs.ToolExecutionMode? executionMode,
+            global::ElevenLabs.LargeResultHandling? largeResultHandling,
             int? responseTimeoutSecs,
             global::System.Collections.Generic.IList<global::ElevenLabs.DynamicVariableAssignment>? assignments,
             object? inputOverrides,
@@ -146,6 +156,7 @@ namespace ElevenLabs
             this.ToolCallSound = toolCallSound;
             this.ToolCallSoundBehavior = toolCallSoundBehavior;
             this.ExecutionMode = executionMode;
+            this.LargeResultHandling = largeResultHandling;
             this.ResponseTimeoutSecs = responseTimeoutSecs;
             this.Assignments = assignments;
             this.InputOverrides = inputOverrides;

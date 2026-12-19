@@ -87,6 +87,9 @@ namespace ElevenLabs
         /// <param name="executionMode">
         /// If set, overrides the server's execution_mode setting for this tool
         /// </param>
+        /// <param name="largeResultHandling">
+        /// If set, replaces the server's whole large_result_handling setting for this tool.
+        /// </param>
         /// <param name="responseTimeoutSecs">
         /// If set, overrides the server's response timeout for this MCP tool.
         /// </param>
@@ -111,6 +114,7 @@ namespace ElevenLabs
             global::ElevenLabs.AnyOf<global::ElevenLabs.ToolCallSoundType?, string>? toolCallSound = default,
             global::ElevenLabs.ToolCallSoundBehavior? toolCallSoundBehavior = default,
             global::ElevenLabs.ToolExecutionMode? executionMode = default,
+            global::ElevenLabs.LargeResultHandling? largeResultHandling = default,
             int? responseTimeoutSecs = default,
             global::System.Collections.Generic.IList<global::ElevenLabs.DynamicVariableAssignment>? assignments = default,
             object? inputOverrides = default,

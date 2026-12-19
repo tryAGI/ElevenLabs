@@ -71,7 +71,7 @@ namespace ElevenLabs
         public bool? AutoRebase { get; set; }
 
         /// <summary>
-        /// Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.
+        /// Set while the branch is kept in sync with another branch: automatically (`auto_rebase`), or with a chosen branch other than main. Null otherwise.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("sync_status")]
         public global::ElevenLabs.BranchSyncStatus? SyncStatus { get; set; }
@@ -94,6 +94,12 @@ namespace ElevenLabs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("parent_branch_id")]
         public string? ParentBranchId { get; set; }
+
+        /// <summary>
+        /// ID of the branch `commits_ahead` and `commits_behind` compare against: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Null for main itself.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("base_branch_id")]
+        public string? BaseBranchId { get; set; }
 
         /// <summary>
         /// Whether a draft exists for the branch<br/>
@@ -123,13 +129,13 @@ namespace ElevenLabs
         public int? Calls7d { get; set; }
 
         /// <summary>
-        /// Number of commits on this branch not yet on main, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+        /// Number of commits on this branch not yet on its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("commits_ahead")]
         public int? CommitsAhead { get; set; }
 
         /// <summary>
-        /// Number of commits on main not yet incorporated into this branch, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+        /// Number of commits on its base branch not yet incorporated into this branch. The base branch is the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("commits_behind")]
         public int? CommitsBehind { get; set; }
@@ -163,7 +169,7 @@ namespace ElevenLabs
         /// Default Value: false
         /// </param>
         /// <param name="syncStatus">
-        /// Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.
+        /// Set while the branch is kept in sync with another branch: automatically (`auto_rebase`), or with a chosen branch other than main. Null otherwise.
         /// </param>
         /// <param name="accessInfo">
         /// Access information for the branch
@@ -174,6 +180,9 @@ namespace ElevenLabs
         /// </param>
         /// <param name="parentBranchId">
         /// ID of the parent branch
+        /// </param>
+        /// <param name="baseBranchId">
+        /// ID of the branch `commits_ahead` and `commits_behind` compare against: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Null for main itself.
         /// </param>
         /// <param name="draftExists">
         /// Whether a draft exists for the branch<br/>
@@ -191,10 +200,10 @@ namespace ElevenLabs
         /// Default Value: 0
         /// </param>
         /// <param name="commitsAhead">
-        /// Number of commits on this branch not yet on main, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+        /// Number of commits on this branch not yet on its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
         /// </param>
         /// <param name="commitsBehind">
-        /// Number of commits on main not yet incorporated into this branch, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+        /// Number of commits on its base branch not yet incorporated into this branch. The base branch is the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
         /// </param>
         /// <param name="mergedIntoBranchId">
         /// ID of the branch this branch's tip version was merged into, if any
@@ -216,6 +225,7 @@ namespace ElevenLabs
             global::ElevenLabs.ResourceAccessInfo? accessInfo,
             double? currentLivePercentage,
             string? parentBranchId,
+            string? baseBranchId,
             bool? draftExists,
             int? draftCreatedAt,
             bool? draftIsBehindTip,
@@ -237,6 +247,7 @@ namespace ElevenLabs
             this.AccessInfo = accessInfo;
             this.CurrentLivePercentage = currentLivePercentage;
             this.ParentBranchId = parentBranchId;
+            this.BaseBranchId = baseBranchId;
             this.DraftExists = draftExists;
             this.DraftCreatedAt = draftCreatedAt;
             this.DraftIsBehindTip = draftIsBehindTip;

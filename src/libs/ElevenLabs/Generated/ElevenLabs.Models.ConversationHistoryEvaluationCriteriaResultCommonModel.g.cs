@@ -18,6 +18,12 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("name")]
+        public string? Name { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("result")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.EvaluationSuccessResultJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -60,6 +66,7 @@ namespace ElevenLabs
         /// <param name="criteriaId"></param>
         /// <param name="result"></param>
         /// <param name="rationale"></param>
+        /// <param name="name"></param>
         /// <param name="scoringMode"></param>
         /// <param name="score"></param>
         /// <param name="maxScore"></param>
@@ -70,11 +77,13 @@ namespace ElevenLabs
             string criteriaId,
             global::ElevenLabs.EvaluationSuccessResult result,
             string rationale,
+            string? name,
             global::ElevenLabs.CriteriaScoringMode? scoringMode,
             int? score,
             int? maxScore)
         {
             this.CriteriaId = criteriaId ?? throw new global::System.ArgumentNullException(nameof(criteriaId));
+            this.Name = name;
             this.Result = result;
             this.Rationale = rationale ?? throw new global::System.ArgumentNullException(nameof(rationale));
             this.ScoringMode = scoringMode;

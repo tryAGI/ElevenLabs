@@ -275,8 +275,9 @@ namespace ElevenLabs
             : throw new global::System.InvalidOperationException($"Expected union variant 'Boolean' but the value was {ToString()}.");
 
         /// <summary>
-        /// An `array` output, delivered as `content` once completed: one output per<br/>
-        /// element, each an output in its own right with its own `status`. A list can<br/>
+        /// An `array` output, delivered as `content` once the list exists: one output<br/>
+        /// per element, each an output in its own right with its own `status`, and<br/>
+        /// the array's `status` the roll-up of theirs. A list can<br/>
         /// be arbitrarily long, so `content` is its first page; when `has_more` is<br/>
         /// true, `next_cursor` leads to the rest.
         /// </summary>

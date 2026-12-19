@@ -4,7 +4,7 @@
 namespace ElevenLabs
 {
     /// <summary>
-    /// Example: {"asr":{"keywords":[],"provider":"elevenlabs","quality":"high","user_input_audio_format":"pcm_16000"},"auth":{"enable_auth":false},"call_limits":{"agent_concurrency_limit":-1,"bursting_enabled":true,"daily_limit":100000},"cascade_timeout_seconds":4.0,"conversation":{"client_events":["audio","interruption","agent_response","user_transcript"],"max_duration_seconds":600},"language":"en","metadata":{"created_at_unix_secs":1714000000,"created_from":"api","last_updated_from":"api","updated_at_unix_secs":1714000000},"name":"My Speech Engine","overrides":{"first_message":false},"privacy":{"apply_to_existing_conversations":false,"delete_audio":false,"delete_transcript_and_pii":false,"record_voice":true,"retention_days":-1,"zero_retention_mode":false},"speech_engine":{"request_headers":{},"ws_url":"wss://example.com/transcript"},"speech_engine_id":"seng_3701k3ttaq12ewp8b7qv5rfyszkz","tags":["production","v1"],"tts":{"agent_output_audio_format":"pcm_16000","model_id":"eleven_flash_v2","optimize_streaming_latency":3,"similarity_boost":0.8,"speed":1.0,"stability":0.5,"voice_id":"cjVigY5qzO86Huf0OWal"},"turn":{"mode":"turn","silence_end_call_timeout":-1,"turn_eagerness":"normal","turn_timeout":7.0},"vad":{"background_voice_detection":false}}
+    /// Example: {"asr":{"keywords":[],"provider":"elevenlabs","quality":"high","user_input_audio_format":"pcm_16000"},"auth":{"enable_auth":false},"call_limits":{"agent_concurrency_limit":-1,"bursting_enabled":true,"daily_limit":100000},"cascade_timeout_seconds":4.0,"conversation":{"client_events":["audio","interruption","agent_response","user_transcript"],"max_duration_seconds":600},"language":"en","metadata":{"created_at_unix_secs":1714000000,"created_from":"api","last_updated_from":"api","updated_at_unix_secs":1714000000},"name":"My Speech Engine","overrides":{"first_message":false},"privacy":{"apply_to_existing_conversations":false,"delete_audio":false,"delete_transcript_and_pii":false,"record_voice":true,"retention_days":-1,"zero_retention_mode":false},"speech_engine":{"request_headers":{},"ws_url":"wss://example.com/transcript"},"speech_engine_id":"seng_3701k3ttaq12ewp8b7qv5rfyszkz","tags":["production","v1"],"tts":{"agent_output_audio_format":"pcm_16000","model_id":"eleven_flash_v2","optimize_streaming_latency":3,"similarity_boost":0.8,"speed":1.0,"stability":0.5,"voice_id":"cjVigY5qzO86Huf0OWal"},"turn":{"mode":"turn","silence_end_call_timeout":-1,"turn_eagerness":"normal","turn_timeout":7.0},"vad":{"background_voice_detection":true}}
     /// </summary>
     public sealed partial class SpeechEngineResponse
     {
@@ -31,9 +31,9 @@ namespace ElevenLabs
 
         /// <summary>
         /// Automatic speech recognition configuration<br/>
-        /// Example: {"keywords":["hello","world"],"provider":"scribe_realtime","quality":"high","user_input_audio_format":"pcm_16000"}
+        /// Example: {"keywords":["hello","world"],"provider":"scribe_v3_live","quality":"high","user_input_audio_format":"pcm_16000"}
         /// </summary>
-        /// <example>{"keywords":["hello","world"],"provider":"scribe_realtime","quality":"high","user_input_audio_format":"pcm_16000"}</example>
+        /// <example>{"keywords":["hello","world"],"provider":"scribe_v3_live","quality":"high","user_input_audio_format":"pcm_16000"}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("asr")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::ElevenLabs.ASRConversationalConfig Asr { get; set; }
@@ -58,9 +58,9 @@ namespace ElevenLabs
 
         /// <summary>
         /// Configuration for voice activity detection<br/>
-        /// Example: {"background_voice_detection":false}
+        /// Example: {"background_voice_detection":true}
         /// </summary>
-        /// <example>{"background_voice_detection":false}</example>
+        /// <example>{"background_voice_detection":true}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("vad")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::ElevenLabs.VADConfig Vad { get; set; }
@@ -98,6 +98,12 @@ namespace ElevenLabs
         [global::System.Text.Json.Serialization.JsonPropertyName("auth")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::ElevenLabs.SpeechEngineAuthConfig Auth { get; set; }
+
+        /// <summary>
+        /// Public ML-DSA-44 verification keys (RFC 9964 AKP JWKs) for authenticating inbound Speech Engine WebSocket connections from ElevenLabs via the `X-ElevenLabs-Speech-Engine-Signature` ML-DSA-44 JWT header.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("upstream_auth")]
+        public global::ElevenLabs.SpeechEngineUpstreamAuthConfig? UpstreamAuth { get; set; }
 
         /// <summary>
         /// ISO language code used by the speech engine (e.g. 'en')
@@ -160,7 +166,7 @@ namespace ElevenLabs
         /// </param>
         /// <param name="asr">
         /// Automatic speech recognition configuration<br/>
-        /// Example: {"keywords":["hello","world"],"provider":"scribe_realtime","quality":"high","user_input_audio_format":"pcm_16000"}
+        /// Example: {"keywords":["hello","world"],"provider":"scribe_v3_live","quality":"high","user_input_audio_format":"pcm_16000"}
         /// </param>
         /// <param name="tts">
         /// Text-to-speech output configuration<br/>
@@ -172,7 +178,7 @@ namespace ElevenLabs
         /// </param>
         /// <param name="vad">
         /// Configuration for voice activity detection<br/>
-        /// Example: {"background_voice_detection":false}
+        /// Example: {"background_voice_detection":true}
         /// </param>
         /// <param name="conversation">
         /// Conversation-level settings including client events and duration limits<br/>
@@ -204,6 +210,9 @@ namespace ElevenLabs
         /// <param name="metadata">
         /// Creation and update timestamps with source information
         /// </param>
+        /// <param name="upstreamAuth">
+        /// Public ML-DSA-44 verification keys (RFC 9964 AKP JWKs) for authenticating inbound Speech Engine WebSocket connections from ElevenLabs via the `X-ElevenLabs-Speech-Engine-Signature` ML-DSA-44 JWT header.
+        /// </param>
         /// <param name="accessInfo">
         /// The access information of the speech engine for the user
         /// </param>
@@ -227,6 +236,7 @@ namespace ElevenLabs
             global::System.Collections.Generic.IList<string> tags,
             global::ElevenLabs.SpeechEngineConversationInitiationClientDataConfig overrides,
             global::ElevenLabs.AgentMetadataDBModel metadata,
+            global::ElevenLabs.SpeechEngineUpstreamAuthConfig? upstreamAuth,
             global::ElevenLabs.ResourceAccessInfo? accessInfo)
         {
             this.SpeechEngineId = speechEngineId ?? throw new global::System.ArgumentNullException(nameof(speechEngineId));
@@ -240,6 +250,7 @@ namespace ElevenLabs
             this.Privacy = privacy ?? throw new global::System.ArgumentNullException(nameof(privacy));
             this.CallLimits = callLimits ?? throw new global::System.ArgumentNullException(nameof(callLimits));
             this.Auth = auth ?? throw new global::System.ArgumentNullException(nameof(auth));
+            this.UpstreamAuth = upstreamAuth;
             this.Language = language ?? throw new global::System.ArgumentNullException(nameof(language));
             this.CascadeTimeoutSeconds = cascadeTimeoutSeconds;
             this.Tags = tags ?? throw new global::System.ArgumentNullException(nameof(tags));

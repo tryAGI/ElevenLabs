@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace ElevenLabs
@@ -42,9 +44,16 @@ namespace ElevenLabs
         public global::System.Collections.Generic.IList<string>? RequestedReviewerUserIds { get; set; }
 
         /// <summary>
-        /// Triage ticket of this agent that the merge_proposal resolves. Merging it resolves the ticket if still open.
+        /// Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("issue_id")]
+        public string? IssueId { get; set; }
+
+        /// <summary>
+        /// Deprecated: use `issue_id`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("triage_ticket_id")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public string? TriageTicketId { get; set; }
 
         /// <summary>
@@ -71,8 +80,8 @@ namespace ElevenLabs
         /// <param name="requestedReviewerUserIds">
         /// User IDs to request a review from.
         /// </param>
-        /// <param name="triageTicketId">
-        /// Triage ticket of this agent that the merge_proposal resolves. Merging it resolves the ticket if still open.
+        /// <param name="issueId">
+        /// Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -83,14 +92,14 @@ namespace ElevenLabs
             string title,
             string? description,
             global::System.Collections.Generic.IList<string>? requestedReviewerUserIds,
-            string? triageTicketId)
+            string? issueId)
         {
             this.SourceBranchId = sourceBranchId ?? throw new global::System.ArgumentNullException(nameof(sourceBranchId));
             this.TargetBranchId = targetBranchId ?? throw new global::System.ArgumentNullException(nameof(targetBranchId));
             this.Title = title ?? throw new global::System.ArgumentNullException(nameof(title));
             this.Description = description;
             this.RequestedReviewerUserIds = requestedReviewerUserIds;
-            this.TriageTicketId = triageTicketId;
+            this.IssueId = issueId;
         }
 
         /// <summary>

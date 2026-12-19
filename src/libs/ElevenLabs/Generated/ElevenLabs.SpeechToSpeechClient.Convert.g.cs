@@ -294,6 +294,54 @@ namespace ElevenLabs
                                     name: "\"file_format\"");
 
                             }
+                            if (request.VoiceChangerMode != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent((request.VoiceChangerMode).HasValue ? (request.VoiceChangerMode).GetValueOrDefault().ToValueString() : string.Empty),
+                                    name: "\"voice_changer_mode\"");
+
+                            }
+                            if (request.PitchShiftSemitones != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.PitchShiftSemitones, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"pitch_shift_semitones\"");
+
+                            }
+                            if (request.AccentStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.AccentStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"accent_strength\"");
+
+                            }
+                            if (request.MelodyStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.MelodyStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"melody_strength\"");
+
+                            }
+                            if (request.CadenceStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.CadenceStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"cadence_strength\"");
+
+                            }
+                            if (request.TargetAccent != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.TargetAccent.ToString() ?? string.Empty),
+                                    name: "\"target_accent\"");
+
+                            }
 
                             __httpRequest.Content = __httpRequestContent;
 
@@ -502,13 +550,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -519,7 +567,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -562,7 +610,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -776,6 +824,54 @@ namespace ElevenLabs
                                     name: "\"file_format\"");
 
                             }
+                            if (request.VoiceChangerMode != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent((request.VoiceChangerMode).HasValue ? (request.VoiceChangerMode).GetValueOrDefault().ToValueString() : string.Empty),
+                                    name: "\"voice_changer_mode\"");
+
+                            }
+                            if (request.PitchShiftSemitones != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.PitchShiftSemitones, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"pitch_shift_semitones\"");
+
+                            }
+                            if (request.AccentStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.AccentStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"accent_strength\"");
+
+                            }
+                            if (request.MelodyStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.MelodyStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"melody_strength\"");
+
+                            }
+                            if (request.CadenceStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.CadenceStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"cadence_strength\"");
+
+                            }
+                            if (request.TargetAccent != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.TargetAccent.ToString() ?? string.Empty),
+                                    name: "\"target_accent\"");
+
+                            }
 
                             __httpRequest.Content = __httpRequestContent;
 
@@ -984,13 +1080,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -1001,7 +1097,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -1048,7 +1144,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -1261,6 +1357,54 @@ namespace ElevenLabs
                                     name: "\"file_format\"");
 
                             }
+                            if (request.VoiceChangerMode != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent((request.VoiceChangerMode).HasValue ? (request.VoiceChangerMode).GetValueOrDefault().ToValueString() : string.Empty),
+                                    name: "\"voice_changer_mode\"");
+
+                            }
+                            if (request.PitchShiftSemitones != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.PitchShiftSemitones, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"pitch_shift_semitones\"");
+
+                            }
+                            if (request.AccentStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.AccentStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"accent_strength\"");
+
+                            }
+                            if (request.MelodyStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.MelodyStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"melody_strength\"");
+
+                            }
+                            if (request.CadenceStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.CadenceStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"cadence_strength\"");
+
+                            }
+                            if (request.TargetAccent != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.TargetAccent.ToString() ?? string.Empty),
+                                    name: "\"target_accent\"");
+
+                            }
 
                             __httpRequest.Content = __httpRequestContent;
 
@@ -1469,13 +1613,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -1486,7 +1630,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -1566,7 +1710,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -1631,6 +1775,28 @@ namespace ElevenLabs
         /// The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.<br/>
         /// Default Value: other
         /// </param>
+        /// <param name="voiceChangerMode">
+        /// Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.<br/>
+        /// Default Value: speech
+        /// </param>
+        /// <param name="pitchShiftSemitones">
+        /// Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="accentStrength">
+        /// Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="melodyStrength">
+        /// Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+        /// </param>
+        /// <param name="cadenceStrength">
+        /// Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="targetAccent">
+        /// Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -1646,6 +1812,12 @@ namespace ElevenLabs
             int? seed = default,
             bool? removeBackgroundNoise = default,
             global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat? fileFormat = default,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode? voiceChangerMode = default,
+            double? pitchShiftSemitones = default,
+            double? accentStrength = default,
+            double? melodyStrength = default,
+            double? cadenceStrength = default,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent? targetAccent = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -1658,6 +1830,12 @@ namespace ElevenLabs
                 Seed = seed,
                 RemoveBackgroundNoise = removeBackgroundNoise,
                 FileFormat = fileFormat,
+                VoiceChangerMode = voiceChangerMode,
+                PitchShiftSemitones = pitchShiftSemitones,
+                AccentStrength = accentStrength,
+                MelodyStrength = melodyStrength,
+                CadenceStrength = cadenceStrength,
+                TargetAccent = targetAccent,
             };
 
             return await ConvertAsync(
@@ -1718,6 +1896,28 @@ namespace ElevenLabs
         /// The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.<br/>
         /// Default Value: other
         /// </param>
+        /// <param name="voiceChangerMode">
+        /// Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.<br/>
+        /// Default Value: speech
+        /// </param>
+        /// <param name="pitchShiftSemitones">
+        /// Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="accentStrength">
+        /// Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="melodyStrength">
+        /// Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+        /// </param>
+        /// <param name="cadenceStrength">
+        /// Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="targetAccent">
+        /// Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
@@ -1733,6 +1933,12 @@ namespace ElevenLabs
             int? seed = default,
             bool? removeBackgroundNoise = default,
             global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat? fileFormat = default,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode? voiceChangerMode = default,
+            double? pitchShiftSemitones = default,
+            double? accentStrength = default,
+            double? melodyStrength = default,
+            double? cadenceStrength = default,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent? targetAccent = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -1749,6 +1955,12 @@ namespace ElevenLabs
                 Seed = seed,
                 RemoveBackgroundNoise = removeBackgroundNoise,
                 FileFormat = fileFormat,
+                VoiceChangerMode = voiceChangerMode,
+                PitchShiftSemitones = pitchShiftSemitones,
+                AccentStrength = accentStrength,
+                MelodyStrength = melodyStrength,
+                CadenceStrength = cadenceStrength,
+                TargetAccent = targetAccent,
             };
             PrepareArguments(
                 client: HttpClient);
@@ -1898,6 +2110,54 @@ namespace ElevenLabs
                                 __httpRequestContent.Add(
                                     content: new global::System.Net.Http.StringContent(request.FileFormat.ToString() ?? string.Empty),
                                     name: "\"file_format\"");
+
+                            }
+                            if (request.VoiceChangerMode != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent((request.VoiceChangerMode).HasValue ? (request.VoiceChangerMode).GetValueOrDefault().ToValueString() : string.Empty),
+                                    name: "\"voice_changer_mode\"");
+
+                            }
+                            if (request.PitchShiftSemitones != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.PitchShiftSemitones, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"pitch_shift_semitones\"");
+
+                            }
+                            if (request.AccentStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.AccentStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"accent_strength\"");
+
+                            }
+                            if (request.MelodyStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.MelodyStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"melody_strength\"");
+
+                            }
+                            if (request.CadenceStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.CadenceStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"cadence_strength\"");
+
+                            }
+                            if (request.TargetAccent != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.TargetAccent.ToString() ?? string.Empty),
+                                    name: "\"target_accent\"");
 
                             }
 
@@ -2108,13 +2368,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -2125,7 +2385,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -2197,7 +2457,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -2262,6 +2522,28 @@ namespace ElevenLabs
         /// The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.<br/>
         /// Default Value: other
         /// </param>
+        /// <param name="voiceChangerMode">
+        /// Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.<br/>
+        /// Default Value: speech
+        /// </param>
+        /// <param name="pitchShiftSemitones">
+        /// Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="accentStrength">
+        /// Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="melodyStrength">
+        /// Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+        /// </param>
+        /// <param name="cadenceStrength">
+        /// Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="targetAccent">
+        /// Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
@@ -2277,6 +2559,12 @@ namespace ElevenLabs
             int? seed = default,
             bool? removeBackgroundNoise = default,
             global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat? fileFormat = default,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode? voiceChangerMode = default,
+            double? pitchShiftSemitones = default,
+            double? accentStrength = default,
+            double? melodyStrength = default,
+            double? cadenceStrength = default,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent? targetAccent = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -2293,6 +2581,12 @@ namespace ElevenLabs
                 Seed = seed,
                 RemoveBackgroundNoise = removeBackgroundNoise,
                 FileFormat = fileFormat,
+                VoiceChangerMode = voiceChangerMode,
+                PitchShiftSemitones = pitchShiftSemitones,
+                AccentStrength = accentStrength,
+                MelodyStrength = melodyStrength,
+                CadenceStrength = cadenceStrength,
+                TargetAccent = targetAccent,
             };
             PrepareArguments(
                 client: HttpClient);
@@ -2442,6 +2736,54 @@ namespace ElevenLabs
                                 __httpRequestContent.Add(
                                     content: new global::System.Net.Http.StringContent(request.FileFormat.ToString() ?? string.Empty),
                                     name: "\"file_format\"");
+
+                            }
+                            if (request.VoiceChangerMode != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent((request.VoiceChangerMode).HasValue ? (request.VoiceChangerMode).GetValueOrDefault().ToValueString() : string.Empty),
+                                    name: "\"voice_changer_mode\"");
+
+                            }
+                            if (request.PitchShiftSemitones != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.PitchShiftSemitones, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"pitch_shift_semitones\"");
+
+                            }
+                            if (request.AccentStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.AccentStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"accent_strength\"");
+
+                            }
+                            if (request.MelodyStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.MelodyStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"melody_strength\"");
+
+                            }
+                            if (request.CadenceStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.CadenceStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"cadence_strength\"");
+
+                            }
+                            if (request.TargetAccent != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.TargetAccent.ToString() ?? string.Empty),
+                                    name: "\"target_accent\"");
 
                             }
 
@@ -2652,13 +2994,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -2669,7 +3011,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -2712,7 +3054,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -2781,6 +3123,28 @@ namespace ElevenLabs
         /// The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.<br/>
         /// Default Value: other
         /// </param>
+        /// <param name="voiceChangerMode">
+        /// Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.<br/>
+        /// Default Value: speech
+        /// </param>
+        /// <param name="pitchShiftSemitones">
+        /// Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="accentStrength">
+        /// Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="melodyStrength">
+        /// Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+        /// </param>
+        /// <param name="cadenceStrength">
+        /// Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="targetAccent">
+        /// Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+        /// </param>
         /// <returns>The response metadata and an unbuffered body stream. The caller must dispose Body to release the HTTP response.</returns>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -2797,6 +3161,12 @@ namespace ElevenLabs
             int? seed = default,
             bool? removeBackgroundNoise = default,
             global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat? fileFormat = default,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode? voiceChangerMode = default,
+            double? pitchShiftSemitones = default,
+            double? accentStrength = default,
+            double? melodyStrength = default,
+            double? cadenceStrength = default,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent? targetAccent = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -2813,6 +3183,12 @@ namespace ElevenLabs
                 Seed = seed,
                 RemoveBackgroundNoise = removeBackgroundNoise,
                 FileFormat = fileFormat,
+                VoiceChangerMode = voiceChangerMode,
+                PitchShiftSemitones = pitchShiftSemitones,
+                AccentStrength = accentStrength,
+                MelodyStrength = melodyStrength,
+                CadenceStrength = cadenceStrength,
+                TargetAccent = targetAccent,
             };
             PrepareArguments(
                 client: HttpClient);
@@ -2962,6 +3338,54 @@ namespace ElevenLabs
                                 __httpRequestContent.Add(
                                     content: new global::System.Net.Http.StringContent(request.FileFormat.ToString() ?? string.Empty),
                                     name: "\"file_format\"");
+
+                            }
+                            if (request.VoiceChangerMode != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent((request.VoiceChangerMode).HasValue ? (request.VoiceChangerMode).GetValueOrDefault().ToValueString() : string.Empty),
+                                    name: "\"voice_changer_mode\"");
+
+                            }
+                            if (request.PitchShiftSemitones != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.PitchShiftSemitones, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"pitch_shift_semitones\"");
+
+                            }
+                            if (request.AccentStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.AccentStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"accent_strength\"");
+
+                            }
+                            if (request.MelodyStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.MelodyStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"melody_strength\"");
+
+                            }
+                            if (request.CadenceStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.CadenceStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"cadence_strength\"");
+
+                            }
+                            if (request.TargetAccent != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.TargetAccent.ToString() ?? string.Empty),
+                                    name: "\"target_accent\"");
 
                             }
 
@@ -3172,13 +3596,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -3189,7 +3613,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -3236,7 +3660,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -3305,6 +3729,28 @@ namespace ElevenLabs
         /// The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.<br/>
         /// Default Value: other
         /// </param>
+        /// <param name="voiceChangerMode">
+        /// Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.<br/>
+        /// Default Value: speech
+        /// </param>
+        /// <param name="pitchShiftSemitones">
+        /// Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="accentStrength">
+        /// Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="melodyStrength">
+        /// Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+        /// </param>
+        /// <param name="cadenceStrength">
+        /// Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.<br/>
+        /// Default Value: 0F
+        /// </param>
+        /// <param name="targetAccent">
+        /// Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
@@ -3320,6 +3766,12 @@ namespace ElevenLabs
             int? seed = default,
             bool? removeBackgroundNoise = default,
             global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat? fileFormat = default,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode? voiceChangerMode = default,
+            double? pitchShiftSemitones = default,
+            double? accentStrength = default,
+            double? melodyStrength = default,
+            double? cadenceStrength = default,
+            global::ElevenLabs.BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent? targetAccent = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -3336,6 +3788,12 @@ namespace ElevenLabs
                 Seed = seed,
                 RemoveBackgroundNoise = removeBackgroundNoise,
                 FileFormat = fileFormat,
+                VoiceChangerMode = voiceChangerMode,
+                PitchShiftSemitones = pitchShiftSemitones,
+                AccentStrength = accentStrength,
+                MelodyStrength = melodyStrength,
+                CadenceStrength = cadenceStrength,
+                TargetAccent = targetAccent,
             };
             PrepareArguments(
                 client: HttpClient);
@@ -3485,6 +3943,54 @@ namespace ElevenLabs
                                 __httpRequestContent.Add(
                                     content: new global::System.Net.Http.StringContent(request.FileFormat.ToString() ?? string.Empty),
                                     name: "\"file_format\"");
+
+                            }
+                            if (request.VoiceChangerMode != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent((request.VoiceChangerMode).HasValue ? (request.VoiceChangerMode).GetValueOrDefault().ToValueString() : string.Empty),
+                                    name: "\"voice_changer_mode\"");
+
+                            }
+                            if (request.PitchShiftSemitones != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.PitchShiftSemitones, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"pitch_shift_semitones\"");
+
+                            }
+                            if (request.AccentStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.AccentStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"accent_strength\"");
+
+                            }
+                            if (request.MelodyStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.MelodyStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"melody_strength\"");
+
+                            }
+                            if (request.CadenceStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.CadenceStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"cadence_strength\"");
+
+                            }
+                            if (request.TargetAccent != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.TargetAccent.ToString() ?? string.Empty),
+                                    name: "\"target_accent\"");
 
                             }
 
@@ -3695,13 +4201,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -3712,7 +4218,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -3792,7 +4298,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(

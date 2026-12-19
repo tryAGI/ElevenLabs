@@ -58,6 +58,13 @@ namespace ElevenLabs
         public bool? CloneStrength { get; set; }
 
         /// <summary>
+        /// Whether to allow overriding the gain_db field.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("gain_db")]
+        public bool? GainDb { get; set; }
+
+        /// <summary>
         /// Whether to allow overriding the pronunciation_dictionary_locators field.<br/>
         /// Default Value: false
         /// </summary>
@@ -101,6 +108,10 @@ namespace ElevenLabs
         /// Whether to allow overriding the clone_strength field.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="gainDb">
+        /// Whether to allow overriding the gain_db field.<br/>
+        /// Default Value: false
+        /// </param>
         /// <param name="pronunciationDictionaryLocators">
         /// Whether to allow overriding the pronunciation_dictionary_locators field.<br/>
         /// Default Value: false
@@ -116,6 +127,7 @@ namespace ElevenLabs
             bool? speed,
             bool? similarityBoost,
             bool? cloneStrength,
+            bool? gainDb,
             bool? pronunciationDictionaryLocators)
         {
             this.ModelId = modelId;
@@ -125,6 +137,7 @@ namespace ElevenLabs
             this.Speed = speed;
             this.SimilarityBoost = similarityBoost;
             this.CloneStrength = cloneStrength;
+            this.GainDb = gainDb;
             this.PronunciationDictionaryLocators = pronunciationDictionaryLocators;
         }
 

@@ -264,6 +264,14 @@ namespace ElevenLabs
         public bool? Dismissible { get; set; }
 
         /// <summary>
+        /// Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always<br/>
+        /// Default Value: never
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("start_collapsed")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.WidgetStartCollapsedJsonConverter))]
+        public global::ElevenLabs.WidgetStartCollapsed? StartCollapsed { get; set; }
+
+        /// <summary>
         /// Whether to show agent working/done/error status during tool use<br/>
         /// Default Value: false
         /// </summary>
@@ -329,6 +337,14 @@ namespace ElevenLabs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("transcript_speech_sync_enabled")]
         public bool? TranscriptSpeechSyncEnabled { get; set; }
+
+        /// <summary>
+        /// Whether the widget floats over a corner of the page or opens as a full-height side panel<br/>
+        /// Default Value: default
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("layout")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.WidgetLayoutJsonConverter))]
+        public global::ElevenLabs.WidgetLayout? Layout { get; set; }
 
         /// <summary>
         ///
@@ -527,6 +543,10 @@ namespace ElevenLabs
         /// Whether the widget can be dismissed by the user<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="startCollapsed">
+        /// Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always<br/>
+        /// Default Value: never
+        /// </param>
         /// <param name="showAgentStatus">
         /// Whether to show agent working/done/error status during tool use<br/>
         /// Default Value: false
@@ -563,6 +583,10 @@ namespace ElevenLabs
         /// <param name="transcriptSpeechSyncEnabled">
         /// Whether voice call transcripts are revealed as the agent speaks<br/>
         /// Default Value: true
+        /// </param>
+        /// <param name="layout">
+        /// Whether the widget floats over a corner of the page or opens as a full-height side panel<br/>
+        /// Default Value: default
         /// </param>
         /// <param name="supportedLanguageOverrides"></param>
         /// <param name="languagePresets">
@@ -626,6 +650,7 @@ namespace ElevenLabs
             bool? defaultExpanded,
             bool? alwaysExpanded,
             bool? dismissible,
+            global::ElevenLabs.WidgetStartCollapsed? startCollapsed,
             bool? showAgentStatus,
             bool? showConversationId,
             bool? stripAudioTags,
@@ -636,6 +661,7 @@ namespace ElevenLabs
             bool? endConfirmationEnabled,
             bool? mobileFullscreen,
             bool? transcriptSpeechSyncEnabled,
+            global::ElevenLabs.WidgetLayout? layout,
             global::System.Collections.Generic.IList<string>? supportedLanguageOverrides,
             global::System.Collections.Generic.Dictionary<string, global::ElevenLabs.WidgetLanguagePresetResponse>? languagePresets,
             bool? textOnly,
@@ -682,6 +708,7 @@ namespace ElevenLabs
             this.DefaultExpanded = defaultExpanded;
             this.AlwaysExpanded = alwaysExpanded;
             this.Dismissible = dismissible;
+            this.StartCollapsed = startCollapsed;
             this.ShowAgentStatus = showAgentStatus;
             this.ShowConversationId = showConversationId;
             this.StripAudioTags = stripAudioTags;
@@ -692,6 +719,7 @@ namespace ElevenLabs
             this.EndConfirmationEnabled = endConfirmationEnabled;
             this.MobileFullscreen = mobileFullscreen;
             this.TranscriptSpeechSyncEnabled = transcriptSpeechSyncEnabled;
+            this.Layout = layout;
             this.Language = language ?? throw new global::System.ArgumentNullException(nameof(language));
             this.SupportedLanguageOverrides = supportedLanguageOverrides;
             this.LanguagePresets = languagePresets;

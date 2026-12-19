@@ -239,6 +239,22 @@ namespace ElevenLabs
                                     name: "\"use_audio_as_reference\"");
 
                             }
+                            if (request.FinetuneId != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.FinetuneId ?? string.Empty),
+                                    name: "\"finetune_id\"");
+
+                            }
+                            if (request.FinetuneStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.FinetuneStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"finetune_strength\"");
+
+                            }
                             if (request.SignWithC2pa != default)
                             {
 
@@ -466,7 +482,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -498,7 +514,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -540,7 +556,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -721,6 +737,22 @@ namespace ElevenLabs
                                     name: "\"use_audio_as_reference\"");
 
                             }
+                            if (request.FinetuneId != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.FinetuneId ?? string.Empty),
+                                    name: "\"finetune_id\"");
+
+                            }
+                            if (request.FinetuneStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.FinetuneStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"finetune_strength\"");
+
+                            }
                             if (request.SignWithC2pa != default)
                             {
 
@@ -948,7 +980,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -980,7 +1012,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -1026,7 +1058,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -1204,6 +1236,22 @@ namespace ElevenLabs
                                 __httpRequestContent.Add(
                                     content: new global::System.Net.Http.StringContent((global::System.Convert.ToString(request.UseAudioAsReference, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty).ToLowerInvariant()),
                                     name: "\"use_audio_as_reference\"");
+
+                            }
+                            if (request.FinetuneId != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.FinetuneId ?? string.Empty),
+                                    name: "\"finetune_id\"");
+
+                            }
+                            if (request.FinetuneStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.FinetuneStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"finetune_strength\"");
 
                             }
                             if (request.SignWithC2pa != default)
@@ -1433,7 +1481,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -1465,7 +1513,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -1544,7 +1592,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -1602,6 +1650,13 @@ namespace ElevenLabs
         /// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="finetuneId">
+        /// The ID of the finetune to use for the generation
+        /// </param>
+        /// <param name="finetuneStrength">
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
+        /// </param>
         /// <param name="signWithC2pa">
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
         /// Default Value: false
@@ -1619,6 +1674,8 @@ namespace ElevenLabs
             bool? addSfx = default,
             bool? separateTracks = default,
             bool? useAudioAsReference = default,
+            string? finetuneId = default,
+            double? finetuneStrength = default,
             bool? signWithC2pa = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -1632,6 +1689,8 @@ namespace ElevenLabs
                 AddSfx = addSfx,
                 SeparateTracks = separateTracks,
                 UseAudioAsReference = useAudioAsReference,
+                FinetuneId = finetuneId,
+                FinetuneStrength = finetuneStrength,
                 SignWithC2pa = signWithC2pa,
             };
 
@@ -1686,6 +1745,13 @@ namespace ElevenLabs
         /// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="finetuneId">
+        /// The ID of the finetune to use for the generation
+        /// </param>
+        /// <param name="finetuneStrength">
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
+        /// </param>
         /// <param name="signWithC2pa">
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
         /// Default Value: false
@@ -1704,6 +1770,8 @@ namespace ElevenLabs
             bool? addSfx = default,
             bool? separateTracks = default,
             bool? useAudioAsReference = default,
+            string? finetuneId = default,
+            double? finetuneStrength = default,
             bool? signWithC2pa = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -1721,6 +1789,8 @@ namespace ElevenLabs
                 AddSfx = addSfx,
                 SeparateTracks = separateTracks,
                 UseAudioAsReference = useAudioAsReference,
+                FinetuneId = finetuneId,
+                FinetuneStrength = finetuneStrength,
                 SignWithC2pa = signWithC2pa,
             };
             PrepareArguments(
@@ -1884,6 +1954,22 @@ namespace ElevenLabs
                                 __httpRequestContent.Add(
                                     content: new global::System.Net.Http.StringContent((global::System.Convert.ToString(request.UseAudioAsReference, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty).ToLowerInvariant()),
                                     name: "\"use_audio_as_reference\"");
+
+                            }
+                            if (request.FinetuneId != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.FinetuneId ?? string.Empty),
+                                    name: "\"finetune_id\"");
+
+                            }
+                            if (request.FinetuneStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.FinetuneStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"finetune_strength\"");
 
                             }
                             if (request.SignWithC2pa != default)
@@ -2113,7 +2199,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -2145,7 +2231,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -2216,7 +2302,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -2276,6 +2362,13 @@ namespace ElevenLabs
         /// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="finetuneId">
+        /// The ID of the finetune to use for the generation
+        /// </param>
+        /// <param name="finetuneStrength">
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
+        /// </param>
         /// <param name="signWithC2pa">
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
         /// Default Value: false
@@ -2294,6 +2387,8 @@ namespace ElevenLabs
             bool? addSfx = default,
             bool? separateTracks = default,
             bool? useAudioAsReference = default,
+            string? finetuneId = default,
+            double? finetuneStrength = default,
             bool? signWithC2pa = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -2311,6 +2406,8 @@ namespace ElevenLabs
                 AddSfx = addSfx,
                 SeparateTracks = separateTracks,
                 UseAudioAsReference = useAudioAsReference,
+                FinetuneId = finetuneId,
+                FinetuneStrength = finetuneStrength,
                 SignWithC2pa = signWithC2pa,
             };
             PrepareArguments(
@@ -2474,6 +2571,22 @@ namespace ElevenLabs
                                 __httpRequestContent.Add(
                                     content: new global::System.Net.Http.StringContent((global::System.Convert.ToString(request.UseAudioAsReference, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty).ToLowerInvariant()),
                                     name: "\"use_audio_as_reference\"");
+
+                            }
+                            if (request.FinetuneId != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.FinetuneId ?? string.Empty),
+                                    name: "\"finetune_id\"");
+
+                            }
+                            if (request.FinetuneStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.FinetuneStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"finetune_strength\"");
 
                             }
                             if (request.SignWithC2pa != default)
@@ -2703,7 +2816,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -2735,7 +2848,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -2777,7 +2890,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -2841,6 +2954,13 @@ namespace ElevenLabs
         /// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="finetuneId">
+        /// The ID of the finetune to use for the generation
+        /// </param>
+        /// <param name="finetuneStrength">
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
+        /// </param>
         /// <param name="signWithC2pa">
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
         /// Default Value: false
@@ -2860,6 +2980,8 @@ namespace ElevenLabs
             bool? addSfx = default,
             bool? separateTracks = default,
             bool? useAudioAsReference = default,
+            string? finetuneId = default,
+            double? finetuneStrength = default,
             bool? signWithC2pa = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -2877,6 +2999,8 @@ namespace ElevenLabs
                 AddSfx = addSfx,
                 SeparateTracks = separateTracks,
                 UseAudioAsReference = useAudioAsReference,
+                FinetuneId = finetuneId,
+                FinetuneStrength = finetuneStrength,
                 SignWithC2pa = signWithC2pa,
             };
             PrepareArguments(
@@ -3040,6 +3164,22 @@ namespace ElevenLabs
                                 __httpRequestContent.Add(
                                     content: new global::System.Net.Http.StringContent((global::System.Convert.ToString(request.UseAudioAsReference, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty).ToLowerInvariant()),
                                     name: "\"use_audio_as_reference\"");
+
+                            }
+                            if (request.FinetuneId != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.FinetuneId ?? string.Empty),
+                                    name: "\"finetune_id\"");
+
+                            }
+                            if (request.FinetuneStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.FinetuneStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"finetune_strength\"");
 
                             }
                             if (request.SignWithC2pa != default)
@@ -3269,7 +3409,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -3301,7 +3441,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -3347,7 +3487,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __ex,
                                     responseBody: __content,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -3411,6 +3551,13 @@ namespace ElevenLabs
         /// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="finetuneId">
+        /// The ID of the finetune to use for the generation
+        /// </param>
+        /// <param name="finetuneStrength">
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
+        /// </param>
         /// <param name="signWithC2pa">
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
         /// Default Value: false
@@ -3429,6 +3576,8 @@ namespace ElevenLabs
             bool? addSfx = default,
             bool? separateTracks = default,
             bool? useAudioAsReference = default,
+            string? finetuneId = default,
+            double? finetuneStrength = default,
             bool? signWithC2pa = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -3446,6 +3595,8 @@ namespace ElevenLabs
                 AddSfx = addSfx,
                 SeparateTracks = separateTracks,
                 UseAudioAsReference = useAudioAsReference,
+                FinetuneId = finetuneId,
+                FinetuneStrength = finetuneStrength,
                 SignWithC2pa = signWithC2pa,
             };
             PrepareArguments(
@@ -3609,6 +3760,22 @@ namespace ElevenLabs
                                 __httpRequestContent.Add(
                                     content: new global::System.Net.Http.StringContent((global::System.Convert.ToString(request.UseAudioAsReference, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty).ToLowerInvariant()),
                                     name: "\"use_audio_as_reference\"");
+
+                            }
+                            if (request.FinetuneId != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.FinetuneId ?? string.Empty),
+                                    name: "\"finetune_id\"");
+
+                            }
+                            if (request.FinetuneStrength != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.FinetuneStrength, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    name: "\"finetune_strength\"");
 
                             }
                             if (request.SignWithC2pa != default)
@@ -3838,7 +4005,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_403 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_403,
                                     responseBody: __content_403,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -3870,7 +4037,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -3949,7 +4116,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(

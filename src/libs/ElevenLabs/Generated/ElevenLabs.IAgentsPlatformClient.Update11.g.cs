@@ -65,6 +65,9 @@ namespace ElevenLabs
         /// <param name="executionMode">
         /// If set, overrides the server's execution_mode setting for this tool
         /// </param>
+        /// <param name="largeResultHandling">
+        /// If set, changes how the agent receives large results from the tools of this MCP server.
+        /// </param>
         /// <param name="responseTimeoutSecs">
         /// The maximum time in seconds to wait for each MCP tool call to complete.
         /// </param>
@@ -94,6 +97,7 @@ namespace ElevenLabs
             global::ElevenLabs.ToolCallSoundType? toolCallSound = default,
             global::ElevenLabs.ToolCallSoundBehavior? toolCallSoundBehavior = default,
             global::ElevenLabs.ToolExecutionMode? executionMode = default,
+            global::ElevenLabs.LargeResultHandling? largeResultHandling = default,
             int? responseTimeoutSecs = default,
             object? requestHeaders = default,
             object? requestMeta = default,

@@ -4,7 +4,9 @@
 namespace ElevenLabs
 {
     /// <summary>
-    ///
+    /// For the escalate system tool in a simulation, `is_error` picks the outcome<br/>
+    /// (false: handed over, true: failed) and `mock_result` is ignored. An exact<br/>
+    /// condition on `escalation_rule` limits the mock to that rule.
     /// </summary>
     public sealed partial class ToolResponseMockConfigInput
     {

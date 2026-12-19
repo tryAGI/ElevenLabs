@@ -1,6 +1,8 @@
 
 #nullable enable
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 namespace ElevenLabs
 {
     public partial class ElevenLabsClient
@@ -29,14 +31,15 @@ namespace ElevenLabs
             global::System.Net.Http.HttpClient httpClient,
             ref int? pageSize,
             ref string? agentId,
-            ref global::ElevenLabs.AgentConversationTicketStatus? status,
-            global::System.Collections.Generic.IList<global::ElevenLabs.AgentConversationTicketSource>? sources,
-            global::System.Collections.Generic.IList<global::ElevenLabs.AgentConversationTicketPriority>? priorities,
-            ref global::ElevenLabs.AgentConversationTicketSortBy? sortBy,
+            ref string? conversationId,
+            ref global::ElevenLabs.AgentIssueStatus? status,
+            global::System.Collections.Generic.IList<global::ElevenLabs.AgentIssueSource>? sources,
+            global::System.Collections.Generic.IList<global::ElevenLabs.AgentIssuePriority>? priorities,
+            ref global::ElevenLabs.AgentIssueSortBy? sortBy,
             ref string? ownerUserId,
             ref string? assigneeUserId,
-            ref global::ElevenLabs.AgentConversationTicketIssueType? issueType,
             ref string? label,
+            ref string? mergedIntoIssueId,
             ref string? mergedIntoTicketId,
             ref string? search,
             ref string? cursor);
@@ -45,14 +48,15 @@ namespace ElevenLabs
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             int? pageSize,
             string? agentId,
-            global::ElevenLabs.AgentConversationTicketStatus? status,
-            global::System.Collections.Generic.IList<global::ElevenLabs.AgentConversationTicketSource>? sources,
-            global::System.Collections.Generic.IList<global::ElevenLabs.AgentConversationTicketPriority>? priorities,
-            global::ElevenLabs.AgentConversationTicketSortBy? sortBy,
+            string? conversationId,
+            global::ElevenLabs.AgentIssueStatus? status,
+            global::System.Collections.Generic.IList<global::ElevenLabs.AgentIssueSource>? sources,
+            global::System.Collections.Generic.IList<global::ElevenLabs.AgentIssuePriority>? priorities,
+            global::ElevenLabs.AgentIssueSortBy? sortBy,
             string? ownerUserId,
             string? assigneeUserId,
-            global::ElevenLabs.AgentConversationTicketIssueType? issueType,
             string? label,
+            string? mergedIntoIssueId,
             string? mergedIntoTicketId,
             string? search,
             string? cursor);
@@ -66,46 +70,49 @@ namespace ElevenLabs
             ref string content);
 
         /// <summary>
-        /// List Workspace Conversation Tickets<br/>
-        /// List conversation triage tickets across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, tickets assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Tickets for agents the caller cannot access are omitted.
+        /// List Workspace Agent Issues<br/>
+        /// List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
         /// </summary>
         /// <param name="pageSize">
-        /// How many agent conversation tickets to return. Can not exceed 100.<br/>
+        /// How many agent issues to return. Can not exceed 100.<br/>
         /// Default Value: 100
         /// </param>
         /// <param name="agentId">
-        /// Only tickets for this agent.
+        /// Only issues for this agent.
+        /// </param>
+        /// <param name="conversationId">
+        /// Filter agent issues by conversation id.
         /// </param>
         /// <param name="status">
-        /// Filter tickets by status.
+        /// Filter agent issues by status.
         /// </param>
         /// <param name="sources">
-        /// Filter tickets by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+        /// Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
         /// </param>
         /// <param name="priorities">
-        /// Filter tickets by priority. Repeat the parameter to filter by multiple priorities.
+        /// Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
         /// </param>
         /// <param name="sortBy">
-        /// Order by most recently created, by priority (most urgent first, then most recently created), or by most recently reported (the newest report merged into the issue, else its creation).<br/>
+        /// Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).<br/>
         /// Default Value: created_at
         /// </param>
         /// <param name="ownerUserId">
-        /// Filter tickets by creator. Use 'agent' for agent-raised tickets.
+        /// Filter agent issues by creator. Use 'agent' for agent-raised issues.
         /// </param>
         /// <param name="assigneeUserId">
-        /// Filter tickets by assignee. Use 'unassigned' for tickets with no assignee.
-        /// </param>
-        /// <param name="issueType">
-        /// Filter clusters by issue type.
+        /// Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
         /// </param>
         /// <param name="label">
-        /// Filter tickets by an exact label.
+        /// Filter agent issues by an exact label.
+        /// </param>
+        /// <param name="mergedIntoIssueId">
+        /// Filter agent issues merged into this issue.
         /// </param>
         /// <param name="mergedIntoTicketId">
-        /// Filter tickets merged into this ticket.
+        /// Deprecated: use `merged_into_issue_id`.
         /// </param>
         /// <param name="search">
-        /// Case-insensitive free-text search across the ticket's title, description, comments, and turn comments.
+        /// Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
         /// </param>
         /// <param name="cursor">
         /// Used for fetching next page. Cursor is returned in the response.
@@ -113,17 +120,18 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentConversationTicketsPageResponseModel> ListForWorkspaceAsync(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentIssuesPageResponseModel> ListForWorkspaceAsync(
             int? pageSize = default,
             string? agentId = default,
-            global::ElevenLabs.AgentConversationTicketStatus? status = default,
-            global::System.Collections.Generic.IList<global::ElevenLabs.AgentConversationTicketSource>? sources = default,
-            global::System.Collections.Generic.IList<global::ElevenLabs.AgentConversationTicketPriority>? priorities = default,
-            global::ElevenLabs.AgentConversationTicketSortBy? sortBy = default,
+            string? conversationId = default,
+            global::ElevenLabs.AgentIssueStatus? status = default,
+            global::System.Collections.Generic.IList<global::ElevenLabs.AgentIssueSource>? sources = default,
+            global::System.Collections.Generic.IList<global::ElevenLabs.AgentIssuePriority>? priorities = default,
+            global::ElevenLabs.AgentIssueSortBy? sortBy = default,
             string? ownerUserId = default,
             string? assigneeUserId = default,
-            global::ElevenLabs.AgentConversationTicketIssueType? issueType = default,
             string? label = default,
+            string? mergedIntoIssueId = default,
             string? mergedIntoTicketId = default,
             string? search = default,
             string? cursor = default,
@@ -133,14 +141,15 @@ namespace ElevenLabs
             var __response = await ListForWorkspaceAsResponseAsync(
                 pageSize: pageSize,
                 agentId: agentId,
+                conversationId: conversationId,
                 status: status,
                 sources: sources,
                 priorities: priorities,
                 sortBy: sortBy,
                 ownerUserId: ownerUserId,
                 assigneeUserId: assigneeUserId,
-                issueType: issueType,
                 label: label,
+                mergedIntoIssueId: mergedIntoIssueId,
                 mergedIntoTicketId: mergedIntoTicketId,
                 search: search,
                 cursor: cursor,
@@ -151,46 +160,49 @@ namespace ElevenLabs
             return __response.Body;
         }
         /// <summary>
-        /// List Workspace Conversation Tickets<br/>
-        /// List conversation triage tickets across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, tickets assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Tickets for agents the caller cannot access are omitted.
+        /// List Workspace Agent Issues<br/>
+        /// List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
         /// </summary>
         /// <param name="pageSize">
-        /// How many agent conversation tickets to return. Can not exceed 100.<br/>
+        /// How many agent issues to return. Can not exceed 100.<br/>
         /// Default Value: 100
         /// </param>
         /// <param name="agentId">
-        /// Only tickets for this agent.
+        /// Only issues for this agent.
+        /// </param>
+        /// <param name="conversationId">
+        /// Filter agent issues by conversation id.
         /// </param>
         /// <param name="status">
-        /// Filter tickets by status.
+        /// Filter agent issues by status.
         /// </param>
         /// <param name="sources">
-        /// Filter tickets by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+        /// Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
         /// </param>
         /// <param name="priorities">
-        /// Filter tickets by priority. Repeat the parameter to filter by multiple priorities.
+        /// Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
         /// </param>
         /// <param name="sortBy">
-        /// Order by most recently created, by priority (most urgent first, then most recently created), or by most recently reported (the newest report merged into the issue, else its creation).<br/>
+        /// Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).<br/>
         /// Default Value: created_at
         /// </param>
         /// <param name="ownerUserId">
-        /// Filter tickets by creator. Use 'agent' for agent-raised tickets.
+        /// Filter agent issues by creator. Use 'agent' for agent-raised issues.
         /// </param>
         /// <param name="assigneeUserId">
-        /// Filter tickets by assignee. Use 'unassigned' for tickets with no assignee.
-        /// </param>
-        /// <param name="issueType">
-        /// Filter clusters by issue type.
+        /// Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
         /// </param>
         /// <param name="label">
-        /// Filter tickets by an exact label.
+        /// Filter agent issues by an exact label.
+        /// </param>
+        /// <param name="mergedIntoIssueId">
+        /// Filter agent issues merged into this issue.
         /// </param>
         /// <param name="mergedIntoTicketId">
-        /// Filter tickets merged into this ticket.
+        /// Deprecated: use `merged_into_issue_id`.
         /// </param>
         /// <param name="search">
-        /// Case-insensitive free-text search across the ticket's title, description, comments, and turn comments.
+        /// Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
         /// </param>
         /// <param name="cursor">
         /// Used for fetching next page. Cursor is returned in the response.
@@ -198,17 +210,18 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentConversationTicketsPageResponseModel>> ListForWorkspaceAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentIssuesPageResponseModel>> ListForWorkspaceAsResponseAsync(
             int? pageSize = default,
             string? agentId = default,
-            global::ElevenLabs.AgentConversationTicketStatus? status = default,
-            global::System.Collections.Generic.IList<global::ElevenLabs.AgentConversationTicketSource>? sources = default,
-            global::System.Collections.Generic.IList<global::ElevenLabs.AgentConversationTicketPriority>? priorities = default,
-            global::ElevenLabs.AgentConversationTicketSortBy? sortBy = default,
+            string? conversationId = default,
+            global::ElevenLabs.AgentIssueStatus? status = default,
+            global::System.Collections.Generic.IList<global::ElevenLabs.AgentIssueSource>? sources = default,
+            global::System.Collections.Generic.IList<global::ElevenLabs.AgentIssuePriority>? priorities = default,
+            global::ElevenLabs.AgentIssueSortBy? sortBy = default,
             string? ownerUserId = default,
             string? assigneeUserId = default,
-            global::ElevenLabs.AgentConversationTicketIssueType? issueType = default,
             string? label = default,
+            string? mergedIntoIssueId = default,
             string? mergedIntoTicketId = default,
             string? search = default,
             string? cursor = default,
@@ -223,14 +236,15 @@ namespace ElevenLabs
                 httpClient: HttpClient,
                 pageSize: ref pageSize,
                 agentId: ref agentId,
+                conversationId: ref conversationId,
                 status: ref status,
                 sources: sources,
                 priorities: priorities,
                 sortBy: ref sortBy,
                 ownerUserId: ref ownerUserId,
                 assigneeUserId: ref assigneeUserId,
-                issueType: ref issueType,
                 label: ref label,
+                mergedIntoIssueId: ref mergedIntoIssueId,
                 mergedIntoTicketId: ref mergedIntoTicketId,
                 search: ref search,
                 cursor: ref cursor);
@@ -259,19 +273,20 @@ namespace ElevenLabs
             {
 
                             var __pathBuilder = new global::ElevenLabs.PathBuilder(
-                                path: "/v1/convai/triage-tickets",
+                                path: "/v1/convai/issues",
                                 baseUri: HttpClient.BaseAddress);
                             __pathBuilder
                                 .AddOptionalParameter("page_size", pageSize?.ToString())
                                 .AddOptionalParameter("agent_id", agentId)
+                                .AddOptionalParameter("conversation_id", conversationId)
                                 .AddOptionalParameter("status", status?.ToValueString())
                                 .AddOptionalParameter("sources", sources, selector: static x => x.ToValueString(), delimiter: ",", explode: true)
                                 .AddOptionalParameter("priorities", priorities, selector: static x => x.ToValueString(), delimiter: ",", explode: true)
                                 .AddOptionalParameter("sort_by", sortBy?.ToValueString())
                                 .AddOptionalParameter("owner_user_id", ownerUserId)
                                 .AddOptionalParameter("assignee_user_id", assigneeUserId)
-                                .AddOptionalParameter("issue_type", issueType?.ToValueString())
                                 .AddOptionalParameter("label", label)
+                                .AddOptionalParameter("merged_into_issue_id", mergedIntoIssueId)
                                 .AddOptionalParameter("merged_into_ticket_id", mergedIntoTicketId)
                                 .AddOptionalParameter("search", search)
                                 .AddOptionalParameter("cursor", cursor)
@@ -318,14 +333,15 @@ namespace ElevenLabs
                     httpRequestMessage: __httpRequest,
                     pageSize: pageSize,
                     agentId: agentId,
+                    conversationId: conversationId,
                     status: status,
                     sources: sources,
                     priorities: priorities,
                     sortBy: sortBy,
                     ownerUserId: ownerUserId,
                     assigneeUserId: assigneeUserId,
-                    issueType: issueType,
                     label: label,
+                    mergedIntoIssueId: mergedIntoIssueId,
                     mergedIntoTicketId: mergedIntoTicketId,
                     search: search,
                     cursor: cursor);
@@ -347,7 +363,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "ListForWorkspace",
                                 methodName: "ListForWorkspaceAsync",
-                                pathTemplate: "\"/v1/convai/triage-tickets\"",
+                                pathTemplate: "\"/v1/convai/issues\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -381,7 +397,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "ListForWorkspace",
                                 methodName: "ListForWorkspaceAsync",
-                                pathTemplate: "\"/v1/convai/triage-tickets\"",
+                                pathTemplate: "\"/v1/convai/issues\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -422,7 +438,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "ListForWorkspace",
                                 methodName: "ListForWorkspaceAsync",
-                                pathTemplate: "\"/v1/convai/triage-tickets\"",
+                                pathTemplate: "\"/v1/convai/issues\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -470,7 +486,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "ListForWorkspace",
                                 methodName: "ListForWorkspaceAsync",
-                                pathTemplate: "\"/v1/convai/triage-tickets\"",
+                                pathTemplate: "\"/v1/convai/issues\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -492,7 +508,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "ListForWorkspace",
                                 methodName: "ListForWorkspaceAsync",
-                                pathTemplate: "\"/v1/convai/triage-tickets\"",
+                                pathTemplate: "\"/v1/convai/issues\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -518,13 +534,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -535,7 +551,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -566,9 +582,9 @@ namespace ElevenLabs
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::ElevenLabs.GetAgentConversationTicketsPageResponseModel.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::ElevenLabs.GetAgentIssuesPageResponseModel.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentConversationTicketsPageResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentIssuesPageResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -578,7 +594,7 @@ namespace ElevenLabs
                                 {
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -598,9 +614,9 @@ namespace ElevenLabs
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::ElevenLabs.GetAgentConversationTicketsPageResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::ElevenLabs.GetAgentIssuesPageResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentConversationTicketsPageResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentIssuesPageResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -623,7 +639,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -640,89 +656,5 @@ namespace ElevenLabs
                 __httpRequest?.Dispose();
             }
         }
-
-        /// <summary>
-        /// Wraps ListForWorkspaceAsync as an IAsyncEnumerable&lt;global::ElevenLabs.AgentConversationTicketResponseModel&gt; that auto-pages over the response.
-        /// </summary>
-        /// <param name="pageSize">
-        /// How many agent conversation tickets to return. Can not exceed 100.<br/>
-        /// Default Value: 100
-        /// </param>
-        /// <param name="agentId">
-        /// Only tickets for this agent.
-        /// </param>
-        /// <param name="status">
-        /// Filter tickets by status.
-        /// </param>
-        /// <param name="sources">
-        /// Filter tickets by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
-        /// </param>
-        /// <param name="priorities">
-        /// Filter tickets by priority. Repeat the parameter to filter by multiple priorities.
-        /// </param>
-        /// <param name="sortBy">
-        /// Order by most recently created, by priority (most urgent first, then most recently created), or by most recently reported (the newest report merged into the issue, else its creation).<br/>
-        /// Default Value: created_at
-        /// </param>
-        /// <param name="ownerUserId">
-        /// Filter tickets by creator. Use 'agent' for agent-raised tickets.
-        /// </param>
-        /// <param name="assigneeUserId">
-        /// Filter tickets by assignee. Use 'unassigned' for tickets with no assignee.
-        /// </param>
-        /// <param name="issueType">
-        /// Filter clusters by issue type.
-        /// </param>
-        /// <param name="label">
-        /// Filter tickets by an exact label.
-        /// </param>
-        /// <param name="mergedIntoTicketId">
-        /// Filter tickets merged into this ticket.
-        /// </param>
-        /// <param name="search">
-        /// Case-insensitive free-text search across the ticket's title, description, comments, and turn comments.
-        /// </param>
-        /// <param name="cursor">Initial cursor to start enumerating from. Defaults to null (first page).</param>
-        /// <param name="cancellationToken"></param>
-        public global::System.Collections.Generic.IAsyncEnumerable<global::ElevenLabs.AgentConversationTicketResponseModel> ListForWorkspaceAutoPagingAsync(
-              int? pageSize = default,
-            string? agentId = default,
-            global::ElevenLabs.AgentConversationTicketStatus? status = default,
-            global::System.Collections.Generic.IList<global::ElevenLabs.AgentConversationTicketSource>? sources = default,
-            global::System.Collections.Generic.IList<global::ElevenLabs.AgentConversationTicketPriority>? priorities = default,
-            global::ElevenLabs.AgentConversationTicketSortBy? sortBy = default,
-            string? ownerUserId = default,
-            string? assigneeUserId = default,
-            global::ElevenLabs.AgentConversationTicketIssueType? issueType = default,
-            string? label = default,
-            string? mergedIntoTicketId = default,
-            string? search = default,
-            string? cursor = null,
-            global::System.Threading.CancellationToken cancellationToken = default)
-        {
-            return global::ElevenLabs.AutoSDKPager.CursorAsync<global::ElevenLabs.GetAgentConversationTicketsPageResponseModel, global::ElevenLabs.AgentConversationTicketResponseModel>(
-                fetchPage: (__cursor, __ct) => ListForWorkspaceAsync(
-                    pageSize: pageSize,
-                    agentId: agentId,
-                    status: status,
-                    sources: sources,
-                    priorities: priorities,
-                    sortBy: sortBy,
-                    ownerUserId: ownerUserId,
-                    assigneeUserId: assigneeUserId,
-                    issueType: issueType,
-                    label: label,
-                    mergedIntoTicketId: mergedIntoTicketId,
-                    search: search,
-                    cursor: __cursor,
-                    cancellationToken: __ct),
-                extractItems: static __response => __response is null
-                    ? null
-                    : (global::System.Collections.Generic.IEnumerable<global::ElevenLabs.AgentConversationTicketResponseModel>?)__response.AgentConversationTickets,
-                extractNextCursor: static __response => __response is null ? null : __response.NextCursor,
-                initialCursor: cursor,
-                cancellationToken: cancellationToken);
-        }
-
     }
 }
