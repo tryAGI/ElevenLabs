@@ -16,6 +16,12 @@ namespace ElevenLabs
         public string Type { get; set; } = "standalone_agent";
 
         /// <summary>
+        /// Human-readable label for the node used throughout the UI.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("label")]
+        public string? Label { get; set; }
+
+        /// <summary>
         /// Position of the node in the workflow.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("position")]
@@ -116,6 +122,9 @@ namespace ElevenLabs
         /// Defines whether the base voice, TTS model and voice settings should be carried over to the transferred agent.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="label">
+        /// Human-readable label for the node used throughout the UI.
+        /// </param>
         /// <param name="agentId">
         /// The ID of the agent to transfer the conversation to. None means transfer within the current agent.
         /// </param>
@@ -141,6 +150,7 @@ namespace ElevenLabs
             bool enableTransferredAgentFirstMessage,
             bool preserveClientTtsOverrides,
             bool preserveVoiceSettings,
+            string? label,
             string? agentId,
             string? branchId,
             string? nodeId,
@@ -148,6 +158,7 @@ namespace ElevenLabs
             string type = "standalone_agent")
         {
             this.Type = type;
+            this.Label = label;
             this.Position = position ?? throw new global::System.ArgumentNullException(nameof(position));
             this.EdgeOrder = edgeOrder ?? throw new global::System.ArgumentNullException(nameof(edgeOrder));
             this.AgentId = agentId;

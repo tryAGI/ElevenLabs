@@ -26,10 +26,26 @@ namespace ElevenLabs
             {                s_Get18SecurityRequirement0,
             };
         partial void PrepareGet18Arguments(
-            global::System.Net.Http.HttpClient httpClient);
+            global::System.Net.Http.HttpClient httpClient,
+            ref string toolId,
+            ref string? cursor,
+            ref int? pageSize,
+            bool? isError,
+            ref string? agentId,
+            ref string? branchId,
+            double? startTime,
+            double? endTime);
         partial void PrepareGet18Request(
             global::System.Net.Http.HttpClient httpClient,
-            global::System.Net.Http.HttpRequestMessage httpRequestMessage);
+            global::System.Net.Http.HttpRequestMessage httpRequestMessage,
+            string toolId,
+            string? cursor,
+            int? pageSize,
+            bool? isError,
+            string? agentId,
+            string? branchId,
+            double? startTime,
+            double? endTime);
         partial void ProcessGet18Response(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -40,17 +56,58 @@ namespace ElevenLabs
             ref string content);
 
         /// <summary>
-        /// Get Convai Settings<br/>
-        /// Retrieve Convai settings for the workspace
+        /// Get Tool Executions<br/>
+        /// Get paginated list of tool executions for a specific tool.
         /// </summary>
+        /// <param name="toolId">
+        /// ID of the requested tool.
+        /// </param>
+        /// <param name="cursor">
+        /// Used for fetching next page. Cursor is returned in the response.
+        /// </param>
+        /// <param name="pageSize">
+        /// How many documents to return at maximum. Can not exceed 100, defaults to 30.<br/>
+        /// Default Value: 30
+        /// </param>
+        /// <param name="isError">
+        /// Filter by error status. If not provided, returns all executions.
+        /// </param>
+        /// <param name="agentId">
+        /// Filter by agent ID.
+        /// </param>
+        /// <param name="branchId">
+        /// Filter by agent branch ID.
+        /// </param>
+        /// <param name="startTime">
+        /// Filter executions from this Unix timestamp (inclusive).
+        /// </param>
+        /// <param name="endTime">
+        /// Filter executions until this Unix timestamp (inclusive).
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetConvAISettingsResponseModel> Get18Async(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetToolExecutionsPageResponseModel> Get18Async(
+            string toolId,
+            string? cursor = default,
+            int? pageSize = default,
+            bool? isError = default,
+            string? agentId = default,
+            string? branchId = default,
+            double? startTime = default,
+            double? endTime = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await Get18AsResponseAsync(
+                toolId: toolId,
+                cursor: cursor,
+                pageSize: pageSize,
+                isError: isError,
+                agentId: agentId,
+                branchId: branchId,
+                startTime: startTime,
+                endTime: endTime,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -58,13 +115,46 @@ namespace ElevenLabs
             return __response.Body;
         }
         /// <summary>
-        /// Get Convai Settings<br/>
-        /// Retrieve Convai settings for the workspace
+        /// Get Tool Executions<br/>
+        /// Get paginated list of tool executions for a specific tool.
         /// </summary>
+        /// <param name="toolId">
+        /// ID of the requested tool.
+        /// </param>
+        /// <param name="cursor">
+        /// Used for fetching next page. Cursor is returned in the response.
+        /// </param>
+        /// <param name="pageSize">
+        /// How many documents to return at maximum. Can not exceed 100, defaults to 30.<br/>
+        /// Default Value: 30
+        /// </param>
+        /// <param name="isError">
+        /// Filter by error status. If not provided, returns all executions.
+        /// </param>
+        /// <param name="agentId">
+        /// Filter by agent ID.
+        /// </param>
+        /// <param name="branchId">
+        /// Filter by agent branch ID.
+        /// </param>
+        /// <param name="startTime">
+        /// Filter executions from this Unix timestamp (inclusive).
+        /// </param>
+        /// <param name="endTime">
+        /// Filter executions until this Unix timestamp (inclusive).
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConvAISettingsResponseModel>> Get18AsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetToolExecutionsPageResponseModel>> Get18AsResponseAsync(
+            string toolId,
+            string? cursor = default,
+            int? pageSize = default,
+            bool? isError = default,
+            string? agentId = default,
+            string? branchId = default,
+            double? startTime = default,
+            double? endTime = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -73,7 +163,15 @@ namespace ElevenLabs
             PrepareArguments(
                 client: HttpClient);
             PrepareGet18Arguments(
-                httpClient: HttpClient);
+                httpClient: HttpClient,
+                toolId: ref toolId,
+                cursor: ref cursor,
+                pageSize: ref pageSize,
+                isError: isError,
+                agentId: ref agentId,
+                branchId: ref branchId,
+                startTime: startTime,
+                endTime: endTime);
 
 
             var __authorizations = global::ElevenLabs.EndPointSecurityResolver.ResolveAuthorizations(
@@ -99,8 +197,17 @@ namespace ElevenLabs
             {
 
                             var __pathBuilder = new global::ElevenLabs.PathBuilder(
-                                path: "/v1/convai/settings",
+                                path: $"/v1/convai/tools/{toolId}/executions",
                                 baseUri: HttpClient.BaseAddress);
+                            __pathBuilder
+                                .AddOptionalParameter("cursor", cursor)
+                                .AddOptionalParameter("page_size", pageSize?.ToString())
+                                .AddOptionalParameter("is_error", isError?.ToString().ToLowerInvariant())
+                                .AddOptionalParameter("agent_id", agentId)
+                                .AddOptionalParameter("branch_id", branchId)
+                                .AddOptionalParameter("start_time", startTime?.ToString())
+                                .AddOptionalParameter("end_time", endTime?.ToString())
+                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::ElevenLabs.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
@@ -140,7 +247,15 @@ namespace ElevenLabs
                     request: __httpRequest);
                 PrepareGet18Request(
                     httpClient: HttpClient,
-                    httpRequestMessage: __httpRequest);
+                    httpRequestMessage: __httpRequest,
+                    toolId: toolId,
+                    cursor: cursor,
+                    pageSize: pageSize,
+                    isError: isError,
+                    agentId: agentId,
+                    branchId: branchId,
+                    startTime: startTime,
+                    endTime: endTime);
 
                 return __httpRequest;
             }
@@ -159,7 +274,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Get18",
                                 methodName: "Get18Async",
-                                pathTemplate: "\"/v1/convai/settings\"",
+                                pathTemplate: "$\"/v1/convai/tools/{toolId}/executions\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -193,7 +308,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Get18",
                                 methodName: "Get18Async",
-                                pathTemplate: "\"/v1/convai/settings\"",
+                                pathTemplate: "$\"/v1/convai/tools/{toolId}/executions\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -234,7 +349,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Get18",
                                 methodName: "Get18Async",
-                                pathTemplate: "\"/v1/convai/settings\"",
+                                pathTemplate: "$\"/v1/convai/tools/{toolId}/executions\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -282,7 +397,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Get18",
                                 methodName: "Get18Async",
-                                pathTemplate: "\"/v1/convai/settings\"",
+                                pathTemplate: "$\"/v1/convai/tools/{toolId}/executions\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -304,7 +419,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Get18",
                                 methodName: "Get18Async",
-                                pathTemplate: "\"/v1/convai/settings\"",
+                                pathTemplate: "$\"/v1/convai/tools/{toolId}/executions\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -330,13 +445,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -347,7 +462,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -378,9 +493,9 @@ namespace ElevenLabs
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::ElevenLabs.GetConvAISettingsResponseModel.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::ElevenLabs.GetToolExecutionsPageResponseModel.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConvAISettingsResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetToolExecutionsPageResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -390,7 +505,7 @@ namespace ElevenLabs
                                 {
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -410,9 +525,9 @@ namespace ElevenLabs
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::ElevenLabs.GetConvAISettingsResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::ElevenLabs.GetToolExecutionsPageResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConvAISettingsResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetToolExecutionsPageResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -435,7 +550,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -452,5 +567,62 @@ namespace ElevenLabs
                 __httpRequest?.Dispose();
             }
         }
+
+        /// <summary>
+        /// Wraps Get18Async as an IAsyncEnumerable&lt;global::ElevenLabs.ToolExecutionResponseModel&gt; that auto-pages over the response.
+        /// </summary>
+        /// <param name="toolId">
+        /// ID of the requested tool.
+        /// </param>
+        /// <param name="pageSize">
+        /// How many documents to return at maximum. Can not exceed 100, defaults to 30.<br/>
+        /// Default Value: 30
+        /// </param>
+        /// <param name="isError">
+        /// Filter by error status. If not provided, returns all executions.
+        /// </param>
+        /// <param name="agentId">
+        /// Filter by agent ID.
+        /// </param>
+        /// <param name="branchId">
+        /// Filter by agent branch ID.
+        /// </param>
+        /// <param name="startTime">
+        /// Filter executions from this Unix timestamp (inclusive).
+        /// </param>
+        /// <param name="endTime">
+        /// Filter executions until this Unix timestamp (inclusive).
+        /// </param>
+        /// <param name="cursor">Initial cursor to start enumerating from. Defaults to null (first page).</param>
+        /// <param name="cancellationToken"></param>
+        public global::System.Collections.Generic.IAsyncEnumerable<global::ElevenLabs.ToolExecutionResponseModel> Get18AutoPagingAsync(
+            string toolId,             int? pageSize = default,
+            bool? isError = default,
+            string? agentId = default,
+            string? branchId = default,
+            double? startTime = default,
+            double? endTime = default,
+            string? cursor = null,
+            global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            return global::ElevenLabs.AutoSDKPager.CursorAsync<global::ElevenLabs.GetToolExecutionsPageResponseModel, global::ElevenLabs.ToolExecutionResponseModel>(
+                fetchPage: (__cursor, __ct) => Get18Async(
+                    toolId: toolId,
+                    cursor: __cursor,
+                    pageSize: pageSize,
+                    isError: isError,
+                    agentId: agentId,
+                    branchId: branchId,
+                    startTime: startTime,
+                    endTime: endTime,
+                    cancellationToken: __ct),
+                extractItems: static __response => __response is null
+                    ? null
+                    : (global::System.Collections.Generic.IEnumerable<global::ElevenLabs.ToolExecutionResponseModel>?)__response.Executions,
+                extractNextCursor: static __response => __response is null ? null : __response.NextCursor,
+                initialCursor: cursor,
+                cancellationToken: cancellationToken);
+        }
+
     }
 }

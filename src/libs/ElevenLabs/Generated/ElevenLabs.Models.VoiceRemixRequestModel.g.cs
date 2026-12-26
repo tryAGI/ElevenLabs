@@ -9,7 +9,7 @@ namespace ElevenLabs
     public sealed partial class VoiceRemixRequestModel
     {
         /// <summary>
-        /// Description of the changes to make to the voice.
+        /// The change to make to the voice, such as 'Make this sound older.'
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("voice_description")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -29,7 +29,7 @@ namespace ElevenLabs
         public bool? AutoGenerateText { get; set; }
 
         /// <summary>
-        /// Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.<br/>
+        /// Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.<br/>
         /// Default Value: 0.5F
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("loudness")]
@@ -42,7 +42,7 @@ namespace ElevenLabs
         public int? Seed { get; set; }
 
         /// <summary>
-        /// Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.<br/>
+        /// Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.<br/>
         /// Default Value: 2
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("guidance_scale")]
@@ -68,10 +68,18 @@ namespace ElevenLabs
         public string? RemixingSessionIterationId { get; set; }
 
         /// <summary>
-        /// Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+        /// How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("prompt_strength")]
         public double? PromptStrength { get; set; }
+
+        /// <summary>
+        /// Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.<br/>
+        /// Default Value: eleven_ttv_v3
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("model_id")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.VoiceRemixRequestModelModelIdJsonConverter))]
+        public global::ElevenLabs.VoiceRemixRequestModelModelId? ModelId { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -83,7 +91,7 @@ namespace ElevenLabs
         /// Initializes a new instance of the <see cref="VoiceRemixRequestModel" /> class.
         /// </summary>
         /// <param name="voiceDescription">
-        /// Description of the changes to make to the voice.
+        /// The change to make to the voice, such as 'Make this sound older.'
         /// </param>
         /// <param name="text">
         /// Text to generate, text length has to be between 100 and 1000.
@@ -93,14 +101,14 @@ namespace ElevenLabs
         /// Default Value: false
         /// </param>
         /// <param name="loudness">
-        /// Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.<br/>
+        /// Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.<br/>
         /// Default Value: 0.5F
         /// </param>
         /// <param name="seed">
         /// Random number that controls the voice generation. Same seed with same inputs produces same voice.
         /// </param>
         /// <param name="guidanceScale">
-        /// Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.<br/>
+        /// Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.<br/>
         /// Default Value: 2
         /// </param>
         /// <param name="streamPreviews">
@@ -114,7 +122,11 @@ namespace ElevenLabs
         /// The id of the remixing session iteration where these generations should be attached to. If not provided, a new iteration will be created.
         /// </param>
         /// <param name="promptStrength">
-        /// Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+        /// How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
+        /// </param>
+        /// <param name="modelId">
+        /// Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.<br/>
+        /// Default Value: eleven_ttv_v3
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -129,7 +141,8 @@ namespace ElevenLabs
             bool? streamPreviews,
             string? remixingSessionId,
             string? remixingSessionIterationId,
-            double? promptStrength)
+            double? promptStrength,
+            global::ElevenLabs.VoiceRemixRequestModelModelId? modelId)
         {
             this.VoiceDescription = voiceDescription ?? throw new global::System.ArgumentNullException(nameof(voiceDescription));
             this.Text = text;
@@ -141,6 +154,7 @@ namespace ElevenLabs
             this.RemixingSessionId = remixingSessionId;
             this.RemixingSessionIterationId = remixingSessionIterationId;
             this.PromptStrength = promptStrength;
+            this.ModelId = modelId;
         }
 
         /// <summary>

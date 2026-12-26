@@ -27,11 +27,11 @@ namespace ElevenLabs
             };
         partial void PrepareUpdate9Arguments(
             global::System.Net.Http.HttpClient httpClient,
-            global::ElevenLabs.PatchConvAIDashboardSettingsRequest request);
+            global::ElevenLabs.PatchConvAISettingsRequest request);
         partial void PrepareUpdate9Request(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            global::ElevenLabs.PatchConvAIDashboardSettingsRequest request);
+            global::ElevenLabs.PatchConvAISettingsRequest request);
         partial void ProcessUpdate9Response(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -42,16 +42,16 @@ namespace ElevenLabs
             ref string content);
 
         /// <summary>
-        /// Update Convai Dashboard Settings<br/>
-        /// Update Convai dashboard settings for the workspace
+        /// Update Convai Settings<br/>
+        /// Update Convai settings for the workspace
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetConvAIDashboardSettingsResponseModel> Update9Async(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetConvAISettingsResponseModel> Update9Async(
 
-            global::ElevenLabs.PatchConvAIDashboardSettingsRequest request,
+            global::ElevenLabs.PatchConvAISettingsRequest request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -65,16 +65,16 @@ namespace ElevenLabs
             return __response.Body;
         }
         /// <summary>
-        /// Update Convai Dashboard Settings<br/>
-        /// Update Convai dashboard settings for the workspace
+        /// Update Convai Settings<br/>
+        /// Update Convai settings for the workspace
         /// </summary>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConvAIDashboardSettingsResponseModel>> Update9AsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConvAISettingsResponseModel>> Update9AsResponseAsync(
 
-            global::ElevenLabs.PatchConvAIDashboardSettingsRequest request,
+            global::ElevenLabs.PatchConvAISettingsRequest request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -112,7 +112,7 @@ namespace ElevenLabs
             {
 
                             var __pathBuilder = new global::ElevenLabs.PathBuilder(
-                                path: "/v1/convai/settings/dashboard",
+                                path: "/v1/convai/settings",
                                 baseUri: HttpClient.BaseAddress);
                             var __path = __pathBuilder.ToString();
                 __path = global::ElevenLabs.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -179,7 +179,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update9",
                                 methodName: "Update9Async",
-                                pathTemplate: "\"/v1/convai/settings/dashboard\"",
+                                pathTemplate: "\"/v1/convai/settings\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -213,7 +213,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update9",
                                 methodName: "Update9Async",
-                                pathTemplate: "\"/v1/convai/settings/dashboard\"",
+                                pathTemplate: "\"/v1/convai/settings\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -254,7 +254,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update9",
                                 methodName: "Update9Async",
-                                pathTemplate: "\"/v1/convai/settings/dashboard\"",
+                                pathTemplate: "\"/v1/convai/settings\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -302,7 +302,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update9",
                                 methodName: "Update9Async",
-                                pathTemplate: "\"/v1/convai/settings/dashboard\"",
+                                pathTemplate: "\"/v1/convai/settings\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -324,7 +324,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update9",
                                 methodName: "Update9Async",
-                                pathTemplate: "\"/v1/convai/settings/dashboard\"",
+                                pathTemplate: "\"/v1/convai/settings\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -350,13 +350,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -367,7 +367,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -398,9 +398,9 @@ namespace ElevenLabs
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::ElevenLabs.GetConvAIDashboardSettingsResponseModel.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::ElevenLabs.GetConvAISettingsResponseModel.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConvAIDashboardSettingsResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConvAISettingsResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -410,7 +410,7 @@ namespace ElevenLabs
                                 {
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -430,9 +430,9 @@ namespace ElevenLabs
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::ElevenLabs.GetConvAIDashboardSettingsResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::ElevenLabs.GetConvAISettingsResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConvAIDashboardSettingsResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConvAISettingsResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -455,7 +455,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -473,21 +473,50 @@ namespace ElevenLabs
             }
         }
         /// <summary>
-        /// Update Convai Dashboard Settings<br/>
-        /// Update Convai dashboard settings for the workspace
+        /// Update Convai Settings<br/>
+        /// Update Convai settings for the workspace
         /// </summary>
-        /// <param name="charts"></param>
+        /// <param name="conversationInitiationClientDataWebhook"></param>
+        /// <param name="webhooks"></param>
+        /// <param name="canUseMcpServers">
+        /// Whether the workspace can use MCP servers<br/>
+        /// Default Value: false
+        /// </param>
+        /// <param name="ragRetentionPeriodDays">
+        /// Default Value: 10
+        /// </param>
+        /// <param name="conversationEmbeddingRetentionDays">
+        /// Days to retain conversation embeddings. None means use the system default (30 days).
+        /// </param>
+        /// <param name="defaultLivekitStack">
+        /// Default Value: standard
+        /// </param>
+        /// <param name="userMemory">
+        /// User memory policy applied to the memory of every agent in the workspace with user memories on.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetConvAIDashboardSettingsResponseModel> Update9Async(
-            global::System.Collections.Generic.IList<global::ElevenLabs.ChartsItem2>? charts = default,
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetConvAISettingsResponseModel> Update9Async(
+            global::ElevenLabs.ConversationInitiationClientDataWebhook? conversationInitiationClientDataWebhook = default,
+            global::ElevenLabs.ConvAIWebhooks? webhooks = default,
+            bool? canUseMcpServers = default,
+            int? ragRetentionPeriodDays = default,
+            int? conversationEmbeddingRetentionDays = default,
+            global::ElevenLabs.LivekitStackType? defaultLivekitStack = default,
+            global::ElevenLabs.WorkspaceUserMemorySettings? userMemory = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            var __request = new global::ElevenLabs.PatchConvAIDashboardSettingsRequest
+            var __request = new global::ElevenLabs.PatchConvAISettingsRequest
             {
-                Charts = charts,
+                ConversationInitiationClientDataWebhook = conversationInitiationClientDataWebhook,
+                Webhooks = webhooks,
+                CanUseMcpServers = canUseMcpServers,
+                RagRetentionPeriodDays = ragRetentionPeriodDays,
+                ConversationEmbeddingRetentionDays = conversationEmbeddingRetentionDays,
+                DefaultLivekitStack = defaultLivekitStack,
+                UserMemory = userMemory,
             };
 
             return await Update9Async(

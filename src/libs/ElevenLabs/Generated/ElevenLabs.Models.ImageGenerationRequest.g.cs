@@ -15,7 +15,9 @@ namespace ElevenLabs
         public global::ElevenLabs.ImageGenerationRequestDiscriminatorModelId? ModelId { get; }
 
         /// <summary>
-        /// Request body for the OpenAI GPT Image 1 model.
+        /// Request body for the OpenAI GPT Image 1 model. This model was retired on<br/>
+        /// October 23, 2026, and requests that name it are refused. Use<br/>
+        /// `gpt-image-2.5-sunburst` instead.
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::ElevenLabs.GPTImage1Request? GptImage1 { get; init; }
@@ -52,7 +54,9 @@ namespace ElevenLabs
             : throw new global::System.InvalidOperationException($"Expected union variant 'GptImage1' but the value was {ToString()}.");
 
         /// <summary>
-        /// Request body for the OpenAI GPT Image 1.5 model.
+        /// Request body for the OpenAI GPT Image 1.5 model. This model was retired on<br/>
+        /// December 1, 2026, and requests that name it fail with a `410`<br/>
+        /// `model_retired` error. Use `gpt-image-2.5-sunburst` instead.
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::ElevenLabs.GPTImage15Request? GptImage15 { get; init; }
@@ -198,6 +202,80 @@ namespace ElevenLabs
         public global::ElevenLabs.GPTImage25FlareRequest PickGptImage25Flare() => GptImage25Flare is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'GptImage25Flare' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Request body for the OpenAI GPT Image 2.6 Sunburst model.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::ElevenLabs.GPTImage26SunburstRequest? GptImage26Sunburst { get; init; }
+#else
+        public global::ElevenLabs.GPTImage26SunburstRequest? GptImage26Sunburst { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(GptImage26Sunburst))]
+#endif
+        public bool IsGptImage26Sunburst => GptImage26Sunburst != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickGptImage26Sunburst(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::ElevenLabs.GPTImage26SunburstRequest? value)
+        {
+            value = GptImage26Sunburst;
+            return IsGptImage26Sunburst;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ElevenLabs.GPTImage26SunburstRequest PickGptImage26Sunburst() => GptImage26Sunburst is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'GptImage26Sunburst' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Request body for the OpenAI GPT Image 2.6 Flare model.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::ElevenLabs.GPTImage26FlareRequest? GptImage26Flare { get; init; }
+#else
+        public global::ElevenLabs.GPTImage26FlareRequest? GptImage26Flare { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(GptImage26Flare))]
+#endif
+        public bool IsGptImage26Flare => GptImage26Flare != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickGptImage26Flare(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::ElevenLabs.GPTImage26FlareRequest? value)
+        {
+            value = GptImage26Flare;
+            return IsGptImage26Flare;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ElevenLabs.GPTImage26FlareRequest PickGptImage26Flare() => GptImage26Flare is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'GptImage26Flare' but the value was {ToString()}.");
 
         /// <summary>
         /// Request body for the Google Gemini 2.5 Flash image model.
@@ -542,6 +620,52 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator ImageGenerationRequest(global::ElevenLabs.GPTImage26SunburstRequest value) => new ImageGenerationRequest((global::ElevenLabs.GPTImage26SunburstRequest?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::ElevenLabs.GPTImage26SunburstRequest?(ImageGenerationRequest @this) => @this.GptImage26Sunburst;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ImageGenerationRequest(global::ElevenLabs.GPTImage26SunburstRequest? value)
+        {
+            GptImage26Sunburst = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ImageGenerationRequest FromGptImage26Sunburst(global::ElevenLabs.GPTImage26SunburstRequest? value) => new ImageGenerationRequest(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator ImageGenerationRequest(global::ElevenLabs.GPTImage26FlareRequest value) => new ImageGenerationRequest((global::ElevenLabs.GPTImage26FlareRequest?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::ElevenLabs.GPTImage26FlareRequest?(ImageGenerationRequest @this) => @this.GptImage26Flare;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ImageGenerationRequest(global::ElevenLabs.GPTImage26FlareRequest? value)
+        {
+            GptImage26Flare = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ImageGenerationRequest FromGptImage26Flare(global::ElevenLabs.GPTImage26FlareRequest? value) => new ImageGenerationRequest(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator ImageGenerationRequest(global::ElevenLabs.Gemini25FlashImageRequest value) => new ImageGenerationRequest((global::ElevenLabs.Gemini25FlashImageRequest?)value);
 
         /// <summary>
@@ -687,6 +811,8 @@ namespace ElevenLabs
             global::ElevenLabs.GPTImage2Request? gptImage2,
             global::ElevenLabs.GPTImage25SunburstRequest? gptImage25Sunburst,
             global::ElevenLabs.GPTImage25FlareRequest? gptImage25Flare,
+            global::ElevenLabs.GPTImage26SunburstRequest? gptImage26Sunburst,
+            global::ElevenLabs.GPTImage26FlareRequest? gptImage26Flare,
             global::ElevenLabs.Gemini25FlashImageRequest? gemini25FlashImage,
             global::ElevenLabs.Gemini3ProImageRequest? gemini3ProImage,
             global::ElevenLabs.Gemini31FlashImageRequest? gemini31FlashImage,
@@ -702,6 +828,8 @@ namespace ElevenLabs
             GptImage2 = gptImage2;
             GptImage25Sunburst = gptImage25Sunburst;
             GptImage25Flare = gptImage25Flare;
+            GptImage26Sunburst = gptImage26Sunburst;
+            GptImage26Flare = gptImage26Flare;
             Gemini25FlashImage = gemini25FlashImage;
             Gemini3ProImage = gemini3ProImage;
             Gemini31FlashImage = gemini31FlashImage;
@@ -720,6 +848,8 @@ namespace ElevenLabs
             Gemini31FlashImage as object ??
             Gemini3ProImage as object ??
             Gemini25FlashImage as object ??
+            GptImage26Flare as object ??
+            GptImage26Sunburst as object ??
             GptImage25Flare as object ??
             GptImage25Sunburst as object ??
             GptImage2 as object ??
@@ -736,6 +866,8 @@ namespace ElevenLabs
             GptImage2?.ToString() ??
             GptImage25Sunburst?.ToString() ??
             GptImage25Flare?.ToString() ??
+            GptImage26Sunburst?.ToString() ??
+            GptImage26Flare?.ToString() ??
             Gemini25FlashImage?.ToString() ??
             Gemini3ProImage?.ToString() ??
             Gemini31FlashImage?.ToString() ??
@@ -749,7 +881,7 @@ namespace ElevenLabs
         /// </summary>
         public bool Validate()
         {
-            return IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && IsGptImage25Sunburst && !IsGptImage25Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && IsGptImage25Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGemini25FlashImage && IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGemini25FlashImage && !IsGemini3ProImage && IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && IsBytedanceSeedream5Pro;
+            return IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGptImage26Sunburst && !IsGptImage26Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGptImage26Sunburst && !IsGptImage26Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGptImage26Sunburst && !IsGptImage26Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && IsGptImage25Sunburst && !IsGptImage25Flare && !IsGptImage26Sunburst && !IsGptImage26Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && IsGptImage25Flare && !IsGptImage26Sunburst && !IsGptImage26Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && IsGptImage26Sunburst && !IsGptImage26Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGptImage26Sunburst && IsGptImage26Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGptImage26Sunburst && !IsGptImage26Flare && IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGptImage26Sunburst && !IsGptImage26Flare && !IsGemini25FlashImage && IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGptImage26Sunburst && !IsGptImage26Flare && !IsGemini25FlashImage && !IsGemini3ProImage && IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGptImage26Sunburst && !IsGptImage26Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGptImage26Sunburst && !IsGptImage26Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && IsBytedanceSeedream5Lite && !IsBytedanceSeedream5Pro || !IsGptImage1 && !IsGptImage15 && !IsGptImage2 && !IsGptImage25Sunburst && !IsGptImage25Flare && !IsGptImage26Sunburst && !IsGptImage26Flare && !IsGemini25FlashImage && !IsGemini3ProImage && !IsGemini31FlashImage && !IsGemini31FlashLiteImage && !IsBytedanceSeedream5Lite && IsBytedanceSeedream5Pro;
         }
 
         /// <summary>
@@ -761,6 +893,8 @@ namespace ElevenLabs
             global::System.Func<global::ElevenLabs.GPTImage2Request, TResult>? gptImage2 = null,
             global::System.Func<global::ElevenLabs.GPTImage25SunburstRequest, TResult>? gptImage25Sunburst = null,
             global::System.Func<global::ElevenLabs.GPTImage25FlareRequest, TResult>? gptImage25Flare = null,
+            global::System.Func<global::ElevenLabs.GPTImage26SunburstRequest, TResult>? gptImage26Sunburst = null,
+            global::System.Func<global::ElevenLabs.GPTImage26FlareRequest, TResult>? gptImage26Flare = null,
             global::System.Func<global::ElevenLabs.Gemini25FlashImageRequest, TResult>? gemini25FlashImage = null,
             global::System.Func<global::ElevenLabs.Gemini3ProImageRequest, TResult>? gemini3ProImage = null,
             global::System.Func<global::ElevenLabs.Gemini31FlashImageRequest, TResult>? gemini31FlashImage = null,
@@ -794,29 +928,37 @@ namespace ElevenLabs
             {
                 return gptImage25Flare(__value4);
             }
-            else if (Gemini25FlashImage is { } __value5 && gemini25FlashImage != null)
+            else if (GptImage26Sunburst is { } __value5 && gptImage26Sunburst != null)
             {
-                return gemini25FlashImage(__value5);
+                return gptImage26Sunburst(__value5);
             }
-            else if (Gemini3ProImage is { } __value6 && gemini3ProImage != null)
+            else if (GptImage26Flare is { } __value6 && gptImage26Flare != null)
             {
-                return gemini3ProImage(__value6);
+                return gptImage26Flare(__value6);
             }
-            else if (Gemini31FlashImage is { } __value7 && gemini31FlashImage != null)
+            else if (Gemini25FlashImage is { } __value7 && gemini25FlashImage != null)
             {
-                return gemini31FlashImage(__value7);
+                return gemini25FlashImage(__value7);
             }
-            else if (Gemini31FlashLiteImage is { } __value8 && gemini31FlashLiteImage != null)
+            else if (Gemini3ProImage is { } __value8 && gemini3ProImage != null)
             {
-                return gemini31FlashLiteImage(__value8);
+                return gemini3ProImage(__value8);
             }
-            else if (BytedanceSeedream5Lite is { } __value9 && bytedanceSeedream5Lite != null)
+            else if (Gemini31FlashImage is { } __value9 && gemini31FlashImage != null)
             {
-                return bytedanceSeedream5Lite(__value9);
+                return gemini31FlashImage(__value9);
             }
-            else if (BytedanceSeedream5Pro is { } __value10 && bytedanceSeedream5Pro != null)
+            else if (Gemini31FlashLiteImage is { } __value10 && gemini31FlashLiteImage != null)
             {
-                return bytedanceSeedream5Pro(__value10);
+                return gemini31FlashLiteImage(__value10);
+            }
+            else if (BytedanceSeedream5Lite is { } __value11 && bytedanceSeedream5Lite != null)
+            {
+                return bytedanceSeedream5Lite(__value11);
+            }
+            else if (BytedanceSeedream5Pro is { } __value12 && bytedanceSeedream5Pro != null)
+            {
+                return bytedanceSeedream5Pro(__value12);
             }
 
             return default(TResult);
@@ -836,6 +978,10 @@ namespace ElevenLabs
 
             global::System.Action<global::ElevenLabs.GPTImage25FlareRequest>? gptImage25Flare = null,
 
+            global::System.Action<global::ElevenLabs.GPTImage26SunburstRequest>? gptImage26Sunburst = null,
+
+            global::System.Action<global::ElevenLabs.GPTImage26FlareRequest>? gptImage26Flare = null,
+
             global::System.Action<global::ElevenLabs.Gemini25FlashImageRequest>? gemini25FlashImage = null,
 
             global::System.Action<global::ElevenLabs.Gemini3ProImageRequest>? gemini3ProImage = null,
@@ -874,29 +1020,37 @@ namespace ElevenLabs
             {
                 gptImage25Flare?.Invoke(__value4);
             }
-            else if (Gemini25FlashImage is { } __value5)
+            else if (GptImage26Sunburst is { } __value5)
             {
-                gemini25FlashImage?.Invoke(__value5);
+                gptImage26Sunburst?.Invoke(__value5);
             }
-            else if (Gemini3ProImage is { } __value6)
+            else if (GptImage26Flare is { } __value6)
             {
-                gemini3ProImage?.Invoke(__value6);
+                gptImage26Flare?.Invoke(__value6);
             }
-            else if (Gemini31FlashImage is { } __value7)
+            else if (Gemini25FlashImage is { } __value7)
             {
-                gemini31FlashImage?.Invoke(__value7);
+                gemini25FlashImage?.Invoke(__value7);
             }
-            else if (Gemini31FlashLiteImage is { } __value8)
+            else if (Gemini3ProImage is { } __value8)
             {
-                gemini31FlashLiteImage?.Invoke(__value8);
+                gemini3ProImage?.Invoke(__value8);
             }
-            else if (BytedanceSeedream5Lite is { } __value9)
+            else if (Gemini31FlashImage is { } __value9)
             {
-                bytedanceSeedream5Lite?.Invoke(__value9);
+                gemini31FlashImage?.Invoke(__value9);
             }
-            else if (BytedanceSeedream5Pro is { } __value10)
+            else if (Gemini31FlashLiteImage is { } __value10)
             {
-                bytedanceSeedream5Pro?.Invoke(__value10);
+                gemini31FlashLiteImage?.Invoke(__value10);
+            }
+            else if (BytedanceSeedream5Lite is { } __value11)
+            {
+                bytedanceSeedream5Lite?.Invoke(__value11);
+            }
+            else if (BytedanceSeedream5Pro is { } __value12)
+            {
+                bytedanceSeedream5Pro?.Invoke(__value12);
             }
         }
 
@@ -909,6 +1063,8 @@ namespace ElevenLabs
             global::System.Action<global::ElevenLabs.GPTImage2Request>? gptImage2 = null,
             global::System.Action<global::ElevenLabs.GPTImage25SunburstRequest>? gptImage25Sunburst = null,
             global::System.Action<global::ElevenLabs.GPTImage25FlareRequest>? gptImage25Flare = null,
+            global::System.Action<global::ElevenLabs.GPTImage26SunburstRequest>? gptImage26Sunburst = null,
+            global::System.Action<global::ElevenLabs.GPTImage26FlareRequest>? gptImage26Flare = null,
             global::System.Action<global::ElevenLabs.Gemini25FlashImageRequest>? gemini25FlashImage = null,
             global::System.Action<global::ElevenLabs.Gemini3ProImageRequest>? gemini3ProImage = null,
             global::System.Action<global::ElevenLabs.Gemini31FlashImageRequest>? gemini31FlashImage = null,
@@ -942,29 +1098,37 @@ namespace ElevenLabs
             {
                 gptImage25Flare?.Invoke(__value4);
             }
-            else if (Gemini25FlashImage is { } __value5)
+            else if (GptImage26Sunburst is { } __value5)
             {
-                gemini25FlashImage?.Invoke(__value5);
+                gptImage26Sunburst?.Invoke(__value5);
             }
-            else if (Gemini3ProImage is { } __value6)
+            else if (GptImage26Flare is { } __value6)
             {
-                gemini3ProImage?.Invoke(__value6);
+                gptImage26Flare?.Invoke(__value6);
             }
-            else if (Gemini31FlashImage is { } __value7)
+            else if (Gemini25FlashImage is { } __value7)
             {
-                gemini31FlashImage?.Invoke(__value7);
+                gemini25FlashImage?.Invoke(__value7);
             }
-            else if (Gemini31FlashLiteImage is { } __value8)
+            else if (Gemini3ProImage is { } __value8)
             {
-                gemini31FlashLiteImage?.Invoke(__value8);
+                gemini3ProImage?.Invoke(__value8);
             }
-            else if (BytedanceSeedream5Lite is { } __value9)
+            else if (Gemini31FlashImage is { } __value9)
             {
-                bytedanceSeedream5Lite?.Invoke(__value9);
+                gemini31FlashImage?.Invoke(__value9);
             }
-            else if (BytedanceSeedream5Pro is { } __value10)
+            else if (Gemini31FlashLiteImage is { } __value10)
             {
-                bytedanceSeedream5Pro?.Invoke(__value10);
+                gemini31FlashLiteImage?.Invoke(__value10);
+            }
+            else if (BytedanceSeedream5Lite is { } __value11)
+            {
+                bytedanceSeedream5Lite?.Invoke(__value11);
+            }
+            else if (BytedanceSeedream5Pro is { } __value12)
+            {
+                bytedanceSeedream5Pro?.Invoke(__value12);
             }
         }
 
@@ -985,6 +1149,10 @@ namespace ElevenLabs
                 typeof(global::ElevenLabs.GPTImage25SunburstRequest),
                 GptImage25Flare,
                 typeof(global::ElevenLabs.GPTImage25FlareRequest),
+                GptImage26Sunburst,
+                typeof(global::ElevenLabs.GPTImage26SunburstRequest),
+                GptImage26Flare,
+                typeof(global::ElevenLabs.GPTImage26FlareRequest),
                 Gemini25FlashImage,
                 typeof(global::ElevenLabs.Gemini25FlashImageRequest),
                 Gemini3ProImage,
@@ -1018,6 +1186,8 @@ namespace ElevenLabs
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.GPTImage2Request?>.Default.Equals(GptImage2, other.GptImage2) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.GPTImage25SunburstRequest?>.Default.Equals(GptImage25Sunburst, other.GptImage25Sunburst) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.GPTImage25FlareRequest?>.Default.Equals(GptImage25Flare, other.GptImage25Flare) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.GPTImage26SunburstRequest?>.Default.Equals(GptImage26Sunburst, other.GptImage26Sunburst) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.GPTImage26FlareRequest?>.Default.Equals(GptImage26Flare, other.GptImage26Flare) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.Gemini25FlashImageRequest?>.Default.Equals(Gemini25FlashImage, other.Gemini25FlashImage) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.Gemini3ProImageRequest?>.Default.Equals(Gemini3ProImage, other.Gemini3ProImage) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.Gemini31FlashImageRequest?>.Default.Equals(Gemini31FlashImage, other.Gemini31FlashImage) &&

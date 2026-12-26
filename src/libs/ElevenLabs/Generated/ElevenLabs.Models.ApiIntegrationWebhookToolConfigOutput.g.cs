@@ -109,6 +109,12 @@ namespace ElevenLabs
         public required global::ElevenLabs.ToolErrorHandlingMode ToolErrorHandlingMode { get; set; } = global::ElevenLabs.ToolErrorHandlingMode.Auto;
 
         /// <summary>
+        /// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("large_result_handling")]
+        public global::ElevenLabs.LargeResultHandling? LargeResultHandling { get; set; }
+
+        /// <summary>
         /// Configuration for dynamic variables<br/>
         /// Example: {"dynamic_variable_placeholders":{"user_name":"John Doe"}}
         /// </summary>
@@ -217,6 +223,9 @@ namespace ElevenLabs
         /// <param name="toolCallSound">
         /// Predefined tool call sound type to play during tool execution. If not specified, no tool call sound will be played.
         /// </param>
+        /// <param name="largeResultHandling">
+        /// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+        /// </param>
         /// <param name="apiSchemaOverrides">
         /// User overrides applied on top of the base api_schema
         /// </param>
@@ -243,6 +252,7 @@ namespace ElevenLabs
             string apiIntegrationId,
             string apiIntegrationConnectionId,
             global::ElevenLabs.ToolCallSoundType? toolCallSound,
+            global::ElevenLabs.LargeResultHandling? largeResultHandling,
             global::ElevenLabs.ApiIntegrationWebhookOverrides? apiSchemaOverrides,
             string type = "api_integration_webhook")
         {
@@ -258,6 +268,7 @@ namespace ElevenLabs
             this.ToolCallSound = toolCallSound;
             this.ToolCallSoundBehavior = toolCallSoundBehavior;
             this.ToolErrorHandlingMode = toolErrorHandlingMode;
+            this.LargeResultHandling = largeResultHandling;
             this.DynamicVariables = dynamicVariables ?? throw new global::System.ArgumentNullException(nameof(dynamicVariables));
             this.ExecutionMode = executionMode;
             this.ToolVersion = toolVersion ?? throw new global::System.ArgumentNullException(nameof(toolVersion));

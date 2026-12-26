@@ -130,8 +130,8 @@ namespace ElevenLabs
         /// Default Value: gemini-2.5-flash
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("analysis_llm")]
-        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.LlmJsonConverter))]
-        public global::ElevenLabs.Llm? AnalysisLlm { get; set; }
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.AnalysisLLMJsonConverter))]
+        public global::ElevenLabs.AnalysisLLM? AnalysisLlm { get; set; }
 
         /// <summary>
         /// Per-agent topic discovery configuration
@@ -260,7 +260,7 @@ namespace ElevenLabs
             global::ElevenLabs.AgentQueueingConfig? queueingConfig,
             global::ElevenLabs.PrivacyConfigOutput? privacy,
             global::ElevenLabs.AgentTrustContext? trustContext,
-            global::ElevenLabs.Llm? analysisLlm,
+            global::ElevenLabs.AnalysisLLM? analysisLlm,
             global::ElevenLabs.TopicDiscoverySettings? topicDiscovery,
             global::ElevenLabs.SentimentAnalysisSettings? sentimentAnalysis,
             global::ElevenLabs.AlertingSettingsResponse? alerting,

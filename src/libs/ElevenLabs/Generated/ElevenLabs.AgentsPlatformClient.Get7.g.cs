@@ -27,32 +27,45 @@ namespace ElevenLabs
             };
         partial void PrepareGet7Arguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref string conversationId);
+            ref string conversationId,
+            ref global::ElevenLabs.GetConversationHistoryRouteFormat? format);
         partial void PrepareGet7Request(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            string conversationId);
+            string conversationId,
+            global::ElevenLabs.GetConversationHistoryRouteFormat? format);
         partial void ProcessGet7Response(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
 
+        partial void ProcessGet7ResponseContent(
+            global::System.Net.Http.HttpClient httpClient,
+            global::System.Net.Http.HttpResponseMessage httpResponseMessage,
+            ref string content);
+
         /// <summary>
-        /// Get Conversation Audio<br/>
-        /// Get the audio recording of a particular conversation
+        /// Get Conversation Details<br/>
+        /// Get the details of a particular conversation
         /// </summary>
         /// <param name="conversationId">
         /// The id of the conversation you're taking the action on.
         /// </param>
+        /// <param name="format">
+        /// Response format. Defaults to 'json'. Set to 'opentelemetry' for an OTLP-compatible trace payload using the same structure as the post-call webhook.<br/>
+        /// Default Value: json
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::System.IO.Stream> Get7Async(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetConversationResponseModel> Get7Async(
             string conversationId,
+            global::ElevenLabs.GetConversationHistoryRouteFormat? format = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await Get7AsResponseAsync(
                 conversationId: conversationId,
+                format: format,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -60,17 +73,22 @@ namespace ElevenLabs
             return __response.Body;
         }
         /// <summary>
-        /// Get Conversation Audio<br/>
-        /// Get the audio recording of a particular conversation
+        /// Get Conversation Details<br/>
+        /// Get the details of a particular conversation
         /// </summary>
         /// <param name="conversationId">
         /// The id of the conversation you're taking the action on.
         /// </param>
+        /// <param name="format">
+        /// Response format. Defaults to 'json'. Set to 'opentelemetry' for an OTLP-compatible trace payload using the same structure as the post-call webhook.<br/>
+        /// Default Value: json
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::System.IO.Stream>> Get7AsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConversationResponseModel>> Get7AsResponseAsync(
             string conversationId,
+            global::ElevenLabs.GetConversationHistoryRouteFormat? format = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -80,7 +98,8 @@ namespace ElevenLabs
                 client: HttpClient);
             PrepareGet7Arguments(
                 httpClient: HttpClient,
-                conversationId: ref conversationId);
+                conversationId: ref conversationId,
+                format: ref format);
 
 
             var __authorizations = global::ElevenLabs.EndPointSecurityResolver.ResolveAuthorizations(
@@ -106,8 +125,11 @@ namespace ElevenLabs
             {
 
                             var __pathBuilder = new global::ElevenLabs.PathBuilder(
-                                path: $"/v1/convai/conversations/{conversationId}/audio",
+                                path: $"/v1/convai/conversations/{conversationId}",
                                 baseUri: HttpClient.BaseAddress);
+                            __pathBuilder
+                                .AddOptionalParameter("format", format?.ToValueString())
+                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::ElevenLabs.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
@@ -148,7 +170,8 @@ namespace ElevenLabs
                 PrepareGet7Request(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    conversationId: conversationId);
+                    conversationId: conversationId,
+                    format: format);
 
                 return __httpRequest;
             }
@@ -167,7 +190,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Get7",
                                 methodName: "Get7Async",
-                                pathTemplate: "$\"/v1/convai/conversations/{conversationId}/audio\"",
+                                pathTemplate: "$\"/v1/convai/conversations/{conversationId}\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -185,7 +208,7 @@ namespace ElevenLabs
                     {
                         __response = await HttpClient.SendAsync(
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseHeadersRead,
+                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                     }
                     catch (global::System.Net.Http.HttpRequestException __exception)
@@ -201,7 +224,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Get7",
                                 methodName: "Get7Async",
-                                pathTemplate: "$\"/v1/convai/conversations/{conversationId}/audio\"",
+                                pathTemplate: "$\"/v1/convai/conversations/{conversationId}\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -242,7 +265,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Get7",
                                 methodName: "Get7Async",
-                                pathTemplate: "$\"/v1/convai/conversations/{conversationId}/audio\"",
+                                pathTemplate: "$\"/v1/convai/conversations/{conversationId}\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -274,7 +297,7 @@ namespace ElevenLabs
                     throw new global::System.InvalidOperationException("No response received.");
                 }
 
-                try
+                using (__response)
                 {
 
                 ProcessResponse(
@@ -290,7 +313,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Get7",
                                 methodName: "Get7Async",
-                                pathTemplate: "$\"/v1/convai/conversations/{conversationId}/audio\"",
+                                pathTemplate: "$\"/v1/convai/conversations/{conversationId}\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -312,7 +335,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Get7",
                                 methodName: "Get7Async",
-                                pathTemplate: "$\"/v1/convai/conversations/{conversationId}/audio\"",
+                                pathTemplate: "$\"/v1/convai/conversations/{conversationId}\"",
                                 httpMethod: "GET",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -338,13 +361,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -355,7 +378,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -365,57 +388,94 @@ namespace ElevenLabs
                                         h => h.Value));
                             }
 
-                            try
+                            if (__effectiveReadResponseAsString)
                             {
-                                __response.EnsureSuccessStatusCode();
-
-                                var __content = await __response.Content.ReadAsStreamAsync(
+                                var __content = await __response.Content.ReadAsStringAsync(
                 #if NET5_0_OR_GREATER
                                     __effectiveCancellationToken
                 #endif
                                 ).ConfigureAwait(false);
 
-                                return new global::ElevenLabs.AutoSDKHttpResponse<global::System.IO.Stream>(
-                                    statusCode: __response.StatusCode,
-                                    headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
-                                    requestUri: __response.RequestMessage?.RequestUri,
-                                    body: new global::ElevenLabs.ResponseStream(__response, __content));
-                            }
-                            catch (global::System.OperationCanceledException)
-                            {
-                                throw;
-                            }
-                            catch (global::System.Exception __ex)
-                            {
-                                string? __content = null;
+                                ProcessResponseContent(
+                                    client: HttpClient,
+                                    response: __response,
+                                    content: ref __content);
+                                ProcessGet7ResponseContent(
+                                    httpClient: HttpClient,
+                                    httpResponseMessage: __response,
+                                    content: ref __content);
+
                                 try
                                 {
-                                    __content = await __response.Content.ReadAsStringAsync(
+                                    __response.EnsureSuccessStatusCode();
+
+                                    var __value = global::ElevenLabs.GetConversationResponseModel.FromJson(__content, JsonSerializerContext) ??
+                                        throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConversationResponseModel>(
+                                        statusCode: __response.StatusCode,
+                                        headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
+                                        requestUri: __response.RequestMessage?.RequestUri,
+                                        body: __value);
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    throw global::ElevenLabs.ApiException.Create(
+                                        statusCode: __response.StatusCode,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
+                                        innerException: __ex,
+                                        responseBody: __content,
+                                        responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                            __response.Headers,
+                                            h => h.Key,
+                                            h => h.Value));
+                                }
+                            }
+                            else
+                            {
+                                try
+                                {
+                                    __response.EnsureSuccessStatusCode();
+                                    using var __content = await __response.Content.ReadAsStreamAsync(
                 #if NET5_0_OR_GREATER
                                         __effectiveCancellationToken
                 #endif
                                     ).ConfigureAwait(false);
-                                }
-                                catch (global::System.Exception)
-                                {
-                                }
 
-                                throw global::ElevenLabs.ApiException.Create(
-                                    statusCode: __response.StatusCode,
-                                    message: __content ?? __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __ex,
-                                    responseBody: __content,
-                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
-                                        __response.Headers,
-                                        h => h.Key,
-                                        h => h.Value));
+                                    var __value = await global::ElevenLabs.GetConversationResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                        throw new global::System.InvalidOperationException("Response deserialization failed.");
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConversationResponseModel>(
+                                        statusCode: __response.StatusCode,
+                                        headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
+                                        requestUri: __response.RequestMessage?.RequestUri,
+                                        body: __value);
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    string? __content = null;
+                                    try
+                                    {
+                                        __content = await __response.Content.ReadAsStringAsync(
+                #if NET5_0_OR_GREATER
+                                            __effectiveCancellationToken
+                #endif
+                                        ).ConfigureAwait(false);
+                                    }
+                                    catch (global::System.Exception)
+                                    {
+                                    }
+
+                                    throw global::ElevenLabs.ApiException.Create(
+                                        statusCode: __response.StatusCode,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
+                                        innerException: __ex,
+                                        responseBody: __content,
+                                        responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                            __response.Headers,
+                                            h => h.Key,
+                                            h => h.Value));
+                                }
                             }
 
-                }
-                catch
-                {
-                    __response.Dispose();
-                    throw;
                 }
             }
             finally

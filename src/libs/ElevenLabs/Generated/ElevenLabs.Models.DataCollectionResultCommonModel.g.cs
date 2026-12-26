@@ -31,7 +31,7 @@ namespace ElevenLabs
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("json_schema")]
-        public global::ElevenLabs.LiteralJsonSchemaProperty? JsonSchema { get; set; }
+        public global::ElevenLabs.DataCollectionJsonSchemaProperty? JsonSchema { get; set; }
 
         /// <summary>
         ///
@@ -62,7 +62,7 @@ namespace ElevenLabs
             string rationale,
             string? name,
             object? value,
-            global::ElevenLabs.LiteralJsonSchemaProperty? jsonSchema)
+            global::ElevenLabs.DataCollectionJsonSchemaProperty? jsonSchema)
         {
             this.DataCollectionId = dataCollectionId ?? throw new global::System.ArgumentNullException(nameof(dataCollectionId));
             this.Name = name;

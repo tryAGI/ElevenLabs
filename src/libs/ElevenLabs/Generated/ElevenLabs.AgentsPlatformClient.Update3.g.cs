@@ -27,13 +27,13 @@ namespace ElevenLabs
             };
         partial void PrepareUpdate3Arguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref string tagId,
-            global::ElevenLabs.PatchConversationTagRequestModel request);
+            ref string folderId,
+            global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch request);
         partial void PrepareUpdate3Request(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            string tagId,
-            global::ElevenLabs.PatchConversationTagRequestModel request);
+            string folderId,
+            global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch request);
         partial void ProcessUpdate3Response(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -44,23 +44,25 @@ namespace ElevenLabs
             ref string content);
 
         /// <summary>
-        /// Update Conversation Tag<br/>
-        /// Update a conversation tag's title and/or description. Restricted to the tag owner or a workspace admin.
+        /// Update Agent Test Folder<br/>
+        /// Updates an agent test folder. Currently only supports updating the folder name.
         /// </summary>
-        /// <param name="tagId"></param>
+        /// <param name="folderId">
+        /// The folder ID.
+        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationTagResponseModel> Update3Async(
-            string tagId,
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentTestFolderResponseModel> Update3Async(
+            string folderId,
 
-            global::ElevenLabs.PatchConversationTagRequestModel request,
+            global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await Update3AsResponseAsync(
-                tagId: tagId,
+                folderId: folderId,
 
                 request: request,
                 requestOptions: requestOptions,
@@ -70,18 +72,20 @@ namespace ElevenLabs
             return __response.Body;
         }
         /// <summary>
-        /// Update Conversation Tag<br/>
-        /// Update a conversation tag's title and/or description. Restricted to the tag owner or a workspace admin.
+        /// Update Agent Test Folder<br/>
+        /// Updates an agent test folder. Currently only supports updating the folder name.
         /// </summary>
-        /// <param name="tagId"></param>
+        /// <param name="folderId">
+        /// The folder ID.
+        /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ConversationTagResponseModel>> Update3AsResponseAsync(
-            string tagId,
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentTestFolderResponseModel>> Update3AsResponseAsync(
+            string folderId,
 
-            global::ElevenLabs.PatchConversationTagRequestModel request,
+            global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -93,7 +97,7 @@ namespace ElevenLabs
                 client: HttpClient);
             PrepareUpdate3Arguments(
                 httpClient: HttpClient,
-                tagId: ref tagId,
+                folderId: ref folderId,
                 request: request);
 
 
@@ -120,7 +124,7 @@ namespace ElevenLabs
             {
 
                             var __pathBuilder = new global::ElevenLabs.PathBuilder(
-                                path: $"/v1/convai/tags/{tagId}",
+                                path: $"/v1/convai/agent-testing/folders/{folderId}",
                                 baseUri: HttpClient.BaseAddress);
                             var __path = __pathBuilder.ToString();
                 __path = global::ElevenLabs.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -168,7 +172,7 @@ namespace ElevenLabs
                 PrepareUpdate3Request(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    tagId: tagId,
+                    folderId: folderId,
                     request: request);
 
                 return __httpRequest;
@@ -188,7 +192,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update3",
                                 methodName: "Update3Async",
-                                pathTemplate: "$\"/v1/convai/tags/{tagId}\"",
+                                pathTemplate: "$\"/v1/convai/agent-testing/folders/{folderId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -222,7 +226,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update3",
                                 methodName: "Update3Async",
-                                pathTemplate: "$\"/v1/convai/tags/{tagId}\"",
+                                pathTemplate: "$\"/v1/convai/agent-testing/folders/{folderId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -263,7 +267,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update3",
                                 methodName: "Update3Async",
-                                pathTemplate: "$\"/v1/convai/tags/{tagId}\"",
+                                pathTemplate: "$\"/v1/convai/agent-testing/folders/{folderId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -311,7 +315,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update3",
                                 methodName: "Update3Async",
-                                pathTemplate: "$\"/v1/convai/tags/{tagId}\"",
+                                pathTemplate: "$\"/v1/convai/agent-testing/folders/{folderId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -333,7 +337,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update3",
                                 methodName: "Update3Async",
-                                pathTemplate: "$\"/v1/convai/tags/{tagId}\"",
+                                pathTemplate: "$\"/v1/convai/agent-testing/folders/{folderId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -359,13 +363,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -376,7 +380,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -407,9 +411,9 @@ namespace ElevenLabs
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::ElevenLabs.ConversationTagResponseModel.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::ElevenLabs.GetAgentTestFolderResponseModel.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ConversationTagResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentTestFolderResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -419,7 +423,7 @@ namespace ElevenLabs
                                 {
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -439,9 +443,9 @@ namespace ElevenLabs
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::ElevenLabs.ConversationTagResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::ElevenLabs.GetAgentTestFolderResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ConversationTagResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentTestFolderResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -464,7 +468,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -482,34 +486,31 @@ namespace ElevenLabs
             }
         }
         /// <summary>
-        /// Update Conversation Tag<br/>
-        /// Update a conversation tag's title and/or description. Restricted to the tag owner or a workspace admin.
+        /// Update Agent Test Folder<br/>
+        /// Updates an agent test folder. Currently only supports updating the folder name.
         /// </summary>
-        /// <param name="tagId"></param>
-        /// <param name="title">
-        /// If provided, replaces the tag title. Omit to leave unchanged.
+        /// <param name="folderId">
+        /// The folder ID.
         /// </param>
-        /// <param name="description">
-        /// If provided, replaces the tag description. Omit to leave unchanged.
+        /// <param name="name">
+        /// The new name for the folder
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationTagResponseModel> Update3Async(
-            string tagId,
-            string? title = default,
-            string? description = default,
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentTestFolderResponseModel> Update3Async(
+            string folderId,
+            string name,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            var __request = new global::ElevenLabs.PatchConversationTagRequestModel
+            var __request = new global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch
             {
-                Title = title,
-                Description = description,
+                Name = name,
             };
 
             return await Update3Async(
-                tagId: tagId,
+                folderId: folderId,
                 request: __request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken).ConfigureAwait(false);

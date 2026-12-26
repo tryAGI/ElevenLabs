@@ -59,6 +59,13 @@ namespace ElevenLabs
         public global::ElevenLabs.WhatsAppOpeningMessage? OpeningMessage { get; set; }
 
         /// <summary>
+        /// The customer's phone number in E.164. Null when WhatsApp identifies them only by a business-scoped user ID (username), or when the conversation is redacted.<br/>
+        /// Included only in responses
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("customer_phone_number")]
+        public string? CustomerPhoneNumber { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -77,6 +84,10 @@ namespace ElevenLabs
         /// <param name="callPermissionRequest"></param>
         /// <param name="callResult"></param>
         /// <param name="openingMessage"></param>
+        /// <param name="customerPhoneNumber">
+        /// The customer's phone number in E.164. Null when WhatsApp identifies them only by a business-scoped user ID (username), or when the conversation is redacted.<br/>
+        /// Included only in responses
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -88,7 +99,8 @@ namespace ElevenLabs
             global::ElevenLabs.WhatsAppRecipient? recipient,
             global::ElevenLabs.WhatsAppCallPermissionRequest? callPermissionRequest,
             global::ElevenLabs.CallResult? callResult,
-            global::ElevenLabs.WhatsAppOpeningMessage? openingMessage)
+            global::ElevenLabs.WhatsAppOpeningMessage? openingMessage,
+            string? customerPhoneNumber)
         {
             this.Direction = direction;
             this.WhatsappPhoneNumberId = whatsappPhoneNumberId;
@@ -98,6 +110,7 @@ namespace ElevenLabs
             this.CallPermissionRequest = callPermissionRequest;
             this.CallResult = callResult;
             this.OpeningMessage = openingMessage;
+            this.CustomerPhoneNumber = customerPhoneNumber;
         }
 
         /// <summary>

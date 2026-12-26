@@ -9,7 +9,7 @@ namespace ElevenLabs
     public sealed partial class DubbingRegenerateResponse
     {
         /// <summary>
-        /// The segments this re-dub re-synthesizes: those with edits to apply.
+        /// The segments this re-dub re-synthesizes: those with edits to apply and those named in `segment_ids`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("regenerated_segment_ids")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -46,7 +46,7 @@ namespace ElevenLabs
         /// Initializes a new instance of the <see cref="DubbingRegenerateResponse" /> class.
         /// </summary>
         /// <param name="regeneratedSegmentIds">
-        /// The segments this re-dub re-synthesizes: those with edits to apply.
+        /// The segments this re-dub re-synthesizes: those with edits to apply and those named in `segment_ids`.
         /// </param>
         /// <param name="regeneratedSeconds">
         /// Seconds of audio this re-dub covers — the edited regions only, never the whole target. `charged_seconds` is the part of it that was billed.

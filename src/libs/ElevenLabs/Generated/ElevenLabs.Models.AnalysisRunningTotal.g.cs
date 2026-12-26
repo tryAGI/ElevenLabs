@@ -9,6 +9,7 @@ namespace ElevenLabs
     public sealed partial class AnalysisRunningTotal
     {
         /// <summary>
+        /// USD price of the LLM usage, whether or not it was charged.<br/>
         /// Default Value: 0F
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("price")]
@@ -48,6 +49,7 @@ namespace ElevenLabs
         /// Initializes a new instance of the <see cref="AnalysisRunningTotal" /> class.
         /// </summary>
         /// <param name="price">
+        /// USD price of the LLM usage, whether or not it was charged.<br/>
         /// Default Value: 0F
         /// </param>
         /// <param name="charge">

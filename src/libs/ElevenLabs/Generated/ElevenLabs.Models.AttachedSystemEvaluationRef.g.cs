@@ -32,7 +32,7 @@ namespace ElevenLabs
         public global::ElevenLabs.AnalysisScope? Scope { get; set; }
 
         /// <summary>
-        /// Optional relative weight for aggregate scoring.
+        /// Relative weight of this evaluation in the conversation's success score: its share is the weight divided by the sum of the weights. Unset counts as the average of the weights that are set; 0 leaves it out of the success result and score.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("weight")]
         public double? Weight { get; set; }
@@ -54,7 +54,7 @@ namespace ElevenLabs
         /// Default Value: conversation
         /// </param>
         /// <param name="weight">
-        /// Optional relative weight for aggregate scoring.
+        /// Relative weight of this evaluation in the conversation's success score: its share is the weight divided by the sum of the weights. Unset counts as the average of the weights that are set; 0 leaves it out of the success result and score.
         /// </param>
         /// <param name="source"></param>
 #if NET7_0_OR_GREATER

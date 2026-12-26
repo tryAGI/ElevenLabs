@@ -236,6 +236,13 @@ namespace ElevenLabs
         public bool? TextInputEnabled { get; set; }
 
         /// <summary>
+        /// Whether the user can dictate text messages with the microphone. Dictation is billed as realtime speech to text to the agent's workspace<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("dictation_enabled")]
+        public bool? DictationEnabled { get; set; }
+
+        /// <summary>
         /// Whether to enable the conversation mode toggle in the widget<br/>
         /// Default Value: false
         /// </summary>
@@ -262,6 +269,14 @@ namespace ElevenLabs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("dismissible")]
         public bool? Dismissible { get; set; }
+
+        /// <summary>
+        /// Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always<br/>
+        /// Default Value: never
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("start_collapsed")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.WidgetStartCollapsedJsonConverter))]
+        public global::ElevenLabs.WidgetStartCollapsed? StartCollapsed { get; set; }
 
         /// <summary>
         /// Whether to show agent working/done/error status during tool use<br/>
@@ -329,6 +344,14 @@ namespace ElevenLabs
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("transcript_speech_sync_enabled")]
         public bool? TranscriptSpeechSyncEnabled { get; set; }
+
+        /// <summary>
+        /// Whether the widget floats over a corner of the page or opens as a full-height side panel<br/>
+        /// Default Value: default
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("layout")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.WidgetLayoutJsonConverter))]
+        public global::ElevenLabs.WidgetLayout? Layout { get; set; }
 
         /// <summary>
         /// Whether to show the language selector<br/>
@@ -485,6 +508,10 @@ namespace ElevenLabs
         /// Whether the user should be able to send text messages<br/>
         /// Default Value: true
         /// </param>
+        /// <param name="dictationEnabled">
+        /// Whether the user can dictate text messages with the microphone. Dictation is billed as realtime speech to text to the agent's workspace<br/>
+        /// Default Value: false
+        /// </param>
         /// <param name="conversationModeToggleEnabled">
         /// Whether to enable the conversation mode toggle in the widget<br/>
         /// Default Value: false
@@ -500,6 +527,10 @@ namespace ElevenLabs
         /// <param name="dismissible">
         /// Whether the widget can be dismissed by the user<br/>
         /// Default Value: false
+        /// </param>
+        /// <param name="startCollapsed">
+        /// Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always<br/>
+        /// Default Value: never
         /// </param>
         /// <param name="showAgentStatus">
         /// Whether to show agent working/done/error status during tool use<br/>
@@ -537,6 +568,10 @@ namespace ElevenLabs
         /// <param name="transcriptSpeechSyncEnabled">
         /// Whether voice call transcripts are revealed as the agent speaks<br/>
         /// Default Value: true
+        /// </param>
+        /// <param name="layout">
+        /// Whether the widget floats over a corner of the page or opens as a full-height side panel<br/>
+        /// Default Value: default
         /// </param>
         /// <param name="languageSelector">
         /// Whether to show the language selector<br/>
@@ -590,10 +625,12 @@ namespace ElevenLabs
             bool? micMutingEnabled,
             bool? transcriptEnabled,
             bool? textInputEnabled,
+            bool? dictationEnabled,
             bool? conversationModeToggleEnabled,
             bool? defaultExpanded,
             bool? alwaysExpanded,
             bool? dismissible,
+            global::ElevenLabs.WidgetStartCollapsed? startCollapsed,
             bool? showAgentStatus,
             bool? showConversationId,
             bool? stripAudioTags,
@@ -604,6 +641,7 @@ namespace ElevenLabs
             bool? endConfirmationEnabled,
             bool? mobileFullscreen,
             bool? transcriptSpeechSyncEnabled,
+            global::ElevenLabs.WidgetLayout? layout,
             bool? languageSelector,
             bool? supportsTextOnly,
             string? customAvatarPath,
@@ -643,10 +681,12 @@ namespace ElevenLabs
             this.MicMutingEnabled = micMutingEnabled;
             this.TranscriptEnabled = transcriptEnabled;
             this.TextInputEnabled = textInputEnabled;
+            this.DictationEnabled = dictationEnabled;
             this.ConversationModeToggleEnabled = conversationModeToggleEnabled;
             this.DefaultExpanded = defaultExpanded;
             this.AlwaysExpanded = alwaysExpanded;
             this.Dismissible = dismissible;
+            this.StartCollapsed = startCollapsed;
             this.ShowAgentStatus = showAgentStatus;
             this.ShowConversationId = showConversationId;
             this.StripAudioTags = stripAudioTags;
@@ -657,6 +697,7 @@ namespace ElevenLabs
             this.EndConfirmationEnabled = endConfirmationEnabled;
             this.MobileFullscreen = mobileFullscreen;
             this.TranscriptSpeechSyncEnabled = transcriptSpeechSyncEnabled;
+            this.Layout = layout;
             this.LanguageSelector = languageSelector;
             this.SupportsTextOnly = supportsTextOnly;
             this.CustomAvatarPath = customAvatarPath;

@@ -27,13 +27,17 @@ namespace ElevenLabs
             };
         partial void PrepareUpdate2Arguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref string folderId,
-            global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch request);
+            ref string agentId,
+            ref string? branchId,
+            ref bool? includeProcedureGeneratedWorkflowElements,
+            global::ElevenLabs.BodyPatchAgentScopedRoute request);
         partial void PrepareUpdate2Request(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            string folderId,
-            global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch request);
+            string agentId,
+            string? branchId,
+            bool? includeProcedureGeneratedWorkflowElements,
+            global::ElevenLabs.BodyPatchAgentScopedRoute request);
         partial void ProcessUpdate2Response(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -44,27 +48,38 @@ namespace ElevenLabs
             ref string content);
 
         /// <summary>
-        /// Update Agent Test Folder<br/>
-        /// Updates an agent test folder. Currently only supports updating the folder name.
+        /// Update Scoped Agent<br/>
+        /// Patch an agent while retaining values represented by withheld markers
         /// </summary>
-        /// <param name="folderId">
-        /// The folder ID.
+        /// <param name="agentId">
+        /// The id of an agent. This is returned on agent creation.
+        /// </param>
+        /// <param name="branchId">
+        /// The ID of the branch to use
+        /// </param>
+        /// <param name="includeProcedureGeneratedWorkflowElements">
+        /// Whether to include the workflow nodes and edges generated from structured procedures. When false, the workflow contains only authored elements.<br/>
+        /// Default Value: true
         /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentTestFolderResponseModel> Update2Async(
-            string folderId,
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.PermittedGetAgentResponseModel> Update2Async(
+            string agentId,
 
-            global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch request,
+            global::ElevenLabs.BodyPatchAgentScopedRoute request,
+            string? branchId = default,
+            bool? includeProcedureGeneratedWorkflowElements = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await Update2AsResponseAsync(
-                folderId: folderId,
+                agentId: agentId,
 
                 request: request,
+                branchId: branchId,
+                includeProcedureGeneratedWorkflowElements: includeProcedureGeneratedWorkflowElements,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -72,20 +87,29 @@ namespace ElevenLabs
             return __response.Body;
         }
         /// <summary>
-        /// Update Agent Test Folder<br/>
-        /// Updates an agent test folder. Currently only supports updating the folder name.
+        /// Update Scoped Agent<br/>
+        /// Patch an agent while retaining values represented by withheld markers
         /// </summary>
-        /// <param name="folderId">
-        /// The folder ID.
+        /// <param name="agentId">
+        /// The id of an agent. This is returned on agent creation.
+        /// </param>
+        /// <param name="branchId">
+        /// The ID of the branch to use
+        /// </param>
+        /// <param name="includeProcedureGeneratedWorkflowElements">
+        /// Whether to include the workflow nodes and edges generated from structured procedures. When false, the workflow contains only authored elements.<br/>
+        /// Default Value: true
         /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentTestFolderResponseModel>> Update2AsResponseAsync(
-            string folderId,
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.PermittedGetAgentResponseModel>> Update2AsResponseAsync(
+            string agentId,
 
-            global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch request,
+            global::ElevenLabs.BodyPatchAgentScopedRoute request,
+            string? branchId = default,
+            bool? includeProcedureGeneratedWorkflowElements = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -97,7 +121,9 @@ namespace ElevenLabs
                 client: HttpClient);
             PrepareUpdate2Arguments(
                 httpClient: HttpClient,
-                folderId: ref folderId,
+                agentId: ref agentId,
+                branchId: ref branchId,
+                includeProcedureGeneratedWorkflowElements: ref includeProcedureGeneratedWorkflowElements,
                 request: request);
 
 
@@ -124,8 +150,12 @@ namespace ElevenLabs
             {
 
                             var __pathBuilder = new global::ElevenLabs.PathBuilder(
-                                path: $"/v1/convai/agent-testing/folders/{folderId}",
+                                path: $"/v1/convai/scoped/agents/{agentId}",
                                 baseUri: HttpClient.BaseAddress);
+                            __pathBuilder
+                                .AddOptionalParameter("branch_id", branchId)
+                                .AddOptionalParameter("include_procedure_generated_workflow_elements", includeProcedureGeneratedWorkflowElements?.ToString().ToLowerInvariant())
+                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::ElevenLabs.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
@@ -172,7 +202,9 @@ namespace ElevenLabs
                 PrepareUpdate2Request(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    folderId: folderId,
+                    agentId: agentId,
+                    branchId: branchId,
+                    includeProcedureGeneratedWorkflowElements: includeProcedureGeneratedWorkflowElements,
                     request: request);
 
                 return __httpRequest;
@@ -192,7 +224,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update2",
                                 methodName: "Update2Async",
-                                pathTemplate: "$\"/v1/convai/agent-testing/folders/{folderId}\"",
+                                pathTemplate: "$\"/v1/convai/scoped/agents/{agentId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -226,7 +258,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update2",
                                 methodName: "Update2Async",
-                                pathTemplate: "$\"/v1/convai/agent-testing/folders/{folderId}\"",
+                                pathTemplate: "$\"/v1/convai/scoped/agents/{agentId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -267,7 +299,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update2",
                                 methodName: "Update2Async",
-                                pathTemplate: "$\"/v1/convai/agent-testing/folders/{folderId}\"",
+                                pathTemplate: "$\"/v1/convai/scoped/agents/{agentId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -315,7 +347,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update2",
                                 methodName: "Update2Async",
-                                pathTemplate: "$\"/v1/convai/agent-testing/folders/{folderId}\"",
+                                pathTemplate: "$\"/v1/convai/scoped/agents/{agentId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -337,7 +369,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update2",
                                 methodName: "Update2Async",
-                                pathTemplate: "$\"/v1/convai/agent-testing/folders/{folderId}\"",
+                                pathTemplate: "$\"/v1/convai/scoped/agents/{agentId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -363,13 +395,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -380,7 +412,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -411,9 +443,9 @@ namespace ElevenLabs
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::ElevenLabs.GetAgentTestFolderResponseModel.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::ElevenLabs.PermittedGetAgentResponseModel.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentTestFolderResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.PermittedGetAgentResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -423,7 +455,7 @@ namespace ElevenLabs
                                 {
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -443,9 +475,9 @@ namespace ElevenLabs
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::ElevenLabs.GetAgentTestFolderResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::ElevenLabs.PermittedGetAgentResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentTestFolderResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.PermittedGetAgentResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -468,7 +500,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -486,31 +518,72 @@ namespace ElevenLabs
             }
         }
         /// <summary>
-        /// Update Agent Test Folder<br/>
-        /// Updates an agent test folder. Currently only supports updating the folder name.
+        /// Update Scoped Agent<br/>
+        /// Patch an agent while retaining values represented by withheld markers
         /// </summary>
-        /// <param name="folderId">
-        /// The folder ID.
+        /// <param name="agentId">
+        /// The id of an agent. This is returned on agent creation.
+        /// </param>
+        /// <param name="branchId">
+        /// The ID of the branch to use
+        /// </param>
+        /// <param name="includeProcedureGeneratedWorkflowElements">
+        /// Whether to include the workflow nodes and edges generated from structured procedures. When false, the workflow contains only authored elements.<br/>
+        /// Default Value: true
+        /// </param>
+        /// <param name="conversationConfig">
+        /// Conversation configuration for an agent
+        /// </param>
+        /// <param name="platformSettings">
+        /// Platform settings for the agent are all settings that aren't related to the conversation orchestration and content.
+        /// </param>
+        /// <param name="workflow">
+        /// Workflow for the agent. This is used to define the flow of the conversation and how the agent interacts with tools.
         /// </param>
         /// <param name="name">
-        /// The new name for the folder
+        /// A name to make the agent easier to find
+        /// </param>
+        /// <param name="tags">
+        /// Tags to help classify and filter the agent
+        /// </param>
+        /// <param name="versionDescription">
+        /// Description for this version when publishing changes (only applicable for versioned agents)
+        /// </param>
+        /// <param name="procedures">
+        /// Procedure versions to publish, keyed by procedure_id. When provided, this map replaces the procedures from the current draft or branch tip. When omitted or null, unpublished procedure edits are used if present; otherwise, the branch tip's procedures are retained. Pass an empty object to remove all procedures. A withheld marker keeps the branch tip's procedures and ignores unpublished procedure edits.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentTestFolderResponseModel> Update2Async(
-            string folderId,
-            string name,
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.PermittedGetAgentResponseModel> Update2Async(
+            string agentId,
+            string? branchId = default,
+            bool? includeProcedureGeneratedWorkflowElements = default,
+            object? conversationConfig = default,
+            object? platformSettings = default,
+            object? workflow = default,
+            string? name = default,
+            global::System.Collections.Generic.IList<string>? tags = default,
+            string? versionDescription = default,
+            global::ElevenLabs.AnyOf<global::System.Collections.Generic.Dictionary<string, global::ElevenLabs.ProcedureVersionRef>, global::ElevenLabs.Withheld>? procedures = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            var __request = new global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch
+            var __request = new global::ElevenLabs.BodyPatchAgentScopedRoute
             {
+                ConversationConfig = conversationConfig,
+                PlatformSettings = platformSettings,
+                Workflow = workflow,
                 Name = name,
+                Tags = tags,
+                VersionDescription = versionDescription,
+                Procedures = procedures,
             };
 
             return await Update2Async(
-                folderId: folderId,
+                agentId: agentId,
+                branchId: branchId,
+                includeProcedureGeneratedWorkflowElements: includeProcedureGeneratedWorkflowElements,
                 request: __request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken).ConfigureAwait(false);

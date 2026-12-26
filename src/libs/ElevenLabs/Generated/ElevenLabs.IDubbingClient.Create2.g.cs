@@ -60,6 +60,10 @@ namespace ElevenLabs
         /// <param name="translations">
         /// Enterprise only. Optional translations to use instead of machine translation. A map from each source segment's `external_id` (or its `id`, if you supplied none) to the translated text; every source segment must be covered exactly once. At most 20,000 entries, totaling at most 4 MiB of text. See [Bring your own transcript](https://elevenlabs.io/docs/eleven-api/guides/how-to/dubbing/bring-your-own-transcript).
         /// </param>
+        /// <param name="lipsync">
+        /// Lipsync this language's first dub once it lands, billed per minute of video. Needs the project's stored video.<br/>
+        /// Default Value: false
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -68,6 +72,7 @@ namespace ElevenLabs
             string targetLanguage,
             global::ElevenLabs.VoiceSettings? voiceSettings = default,
             global::System.Collections.Generic.Dictionary<string, string>? translations = default,
+            bool? lipsync = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

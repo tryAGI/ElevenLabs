@@ -120,6 +120,15 @@ namespace ElevenLabs
         };
 
         /// <summary>
+        ///
+        /// </summary>
+        public ContentProvenanceClient ContentProvenance => new ContentProvenanceClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
+        {
+            ReadResponseAsString = ReadResponseAsString,
+            JsonSerializerContextProvider = JsonSerializerContextProvider,
+        };
+
+        /// <summary>
         /// Build and manage conversational AI agents (legacy tag — see also Agents Platform).
         /// </summary>
         public ConversationalAiClient ConversationalAi => new ConversationalAiClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
@@ -132,6 +141,15 @@ namespace ElevenLabs
         ///
         /// </summary>
         public ConversationalAi2Client ConversationalAi2 => new ConversationalAi2Client(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
+        {
+            ReadResponseAsString = ReadResponseAsString,
+            JsonSerializerContextProvider = JsonSerializerContextProvider,
+        };
+
+        /// <summary>
+        ///
+        /// </summary>
+        public CustomerSupportClient CustomerSupport => new CustomerSupportClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
         {
             ReadResponseAsString = ReadResponseAsString,
             JsonSerializerContextProvider = JsonSerializerContextProvider,
@@ -186,6 +204,15 @@ namespace ElevenLabs
         ///
         /// </summary>
         public HistoryClient History => new HistoryClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
+        {
+            ReadResponseAsString = ReadResponseAsString,
+            JsonSerializerContextProvider = JsonSerializerContextProvider,
+        };
+
+        /// <summary>
+        /// Create and manage lipsync jobs, which re-render the speakers' lip movements in a video to match an audio track.
+        /// </summary>
+        public LipsyncClient Lipsync => new LipsyncClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
         {
             ReadResponseAsString = ReadResponseAsString,
             JsonSerializerContextProvider = JsonSerializerContextProvider,
