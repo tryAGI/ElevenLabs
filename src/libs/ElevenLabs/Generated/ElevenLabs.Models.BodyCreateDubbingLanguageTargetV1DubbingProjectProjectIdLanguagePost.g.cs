@@ -28,6 +28,13 @@ namespace ElevenLabs
         public global::System.Collections.Generic.Dictionary<string, string>? Translations { get; set; }
 
         /// <summary>
+        /// Lipsync this language's first dub once it lands, billed per minute of video. Needs the project's stored video.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("lipsync")]
+        public bool? Lipsync { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -45,17 +52,23 @@ namespace ElevenLabs
         /// <param name="translations">
         /// Enterprise only. Optional translations to use instead of machine translation. A map from each source segment's `external_id` (or its `id`, if you supplied none) to the translated text; every source segment must be covered exactly once. At most 20,000 entries, totaling at most 4 MiB of text. See [Bring your own transcript](https://elevenlabs.io/docs/eleven-api/guides/how-to/dubbing/bring-your-own-transcript).
         /// </param>
+        /// <param name="lipsync">
+        /// Lipsync this language's first dub once it lands, billed per minute of video. Needs the project's stored video.<br/>
+        /// Default Value: false
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePost(
             string targetLanguage,
             global::ElevenLabs.VoiceSettings? voiceSettings,
-            global::System.Collections.Generic.Dictionary<string, string>? translations)
+            global::System.Collections.Generic.Dictionary<string, string>? translations,
+            bool? lipsync)
         {
             this.TargetLanguage = targetLanguage ?? throw new global::System.ArgumentNullException(nameof(targetLanguage));
             this.VoiceSettings = voiceSettings;
             this.Translations = translations;
+            this.Lipsync = lipsync;
         }
 
         /// <summary>

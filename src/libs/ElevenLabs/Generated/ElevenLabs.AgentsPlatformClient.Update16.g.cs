@@ -28,14 +28,14 @@ namespace ElevenLabs
         partial void PrepareUpdate16Arguments(
             global::System.Net.Http.HttpClient httpClient,
             ref string agentId,
-            ref string mergeProposalId,
-            global::ElevenLabs.BodyUpdateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdPatch request);
+            ref string branchId,
+            global::ElevenLabs.BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch request);
         partial void PrepareUpdate16Request(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             string agentId,
-            string mergeProposalId,
-            global::ElevenLabs.BodyUpdateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdPatch request);
+            string branchId,
+            global::ElevenLabs.BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch request);
         partial void ProcessUpdate16Response(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -46,30 +46,30 @@ namespace ElevenLabs
             ref string content);
 
         /// <summary>
-        /// Update A Merge Proposal<br/>
-        /// Edit an open merge_proposal's title or description, or close it. The author closing it is recorded as withdrawn; anyone else as rejected.
+        /// Update Agent Branch<br/>
+        /// Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
         /// </summary>
         /// <param name="agentId">
         /// The id of an agent. This is returned on agent creation.
         /// </param>
-        /// <param name="mergeProposalId">
-        /// Unique identifier for the merge_proposal.
+        /// <param name="branchId">
+        /// Unique identifier for the branch.
         /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentMergeProposalResponse> Update16Async(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentBranchResponse> Update16Async(
             string agentId,
-            string mergeProposalId,
+            string branchId,
 
-            global::ElevenLabs.BodyUpdateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdPatch request,
+            global::ElevenLabs.BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await Update16AsResponseAsync(
                 agentId: agentId,
-                mergeProposalId: mergeProposalId,
+                branchId: branchId,
 
                 request: request,
                 requestOptions: requestOptions,
@@ -79,24 +79,24 @@ namespace ElevenLabs
             return __response.Body;
         }
         /// <summary>
-        /// Update A Merge Proposal<br/>
-        /// Edit an open merge_proposal's title or description, or close it. The author closing it is recorded as withdrawn; anyone else as rejected.
+        /// Update Agent Branch<br/>
+        /// Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
         /// </summary>
         /// <param name="agentId">
         /// The id of an agent. This is returned on agent creation.
         /// </param>
-        /// <param name="mergeProposalId">
-        /// Unique identifier for the merge_proposal.
+        /// <param name="branchId">
+        /// Unique identifier for the branch.
         /// </param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentMergeProposalResponse>> Update16AsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentBranchResponse>> Update16AsResponseAsync(
             string agentId,
-            string mergeProposalId,
+            string branchId,
 
-            global::ElevenLabs.BodyUpdateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdPatch request,
+            global::ElevenLabs.BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -109,7 +109,7 @@ namespace ElevenLabs
             PrepareUpdate16Arguments(
                 httpClient: HttpClient,
                 agentId: ref agentId,
-                mergeProposalId: ref mergeProposalId,
+                branchId: ref branchId,
                 request: request);
 
 
@@ -136,7 +136,7 @@ namespace ElevenLabs
             {
 
                             var __pathBuilder = new global::ElevenLabs.PathBuilder(
-                                path: $"/v1/convai/agents/{agentId}/merge-proposals/{mergeProposalId}",
+                                path: $"/v1/convai/agents/{agentId}/branches/{branchId}",
                                 baseUri: HttpClient.BaseAddress);
                             var __path = __pathBuilder.ToString();
                 __path = global::ElevenLabs.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -185,7 +185,7 @@ namespace ElevenLabs
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
                     agentId: agentId,
-                    mergeProposalId: mergeProposalId,
+                    branchId: branchId,
                     request: request);
 
                 return __httpRequest;
@@ -205,7 +205,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update16",
                                 methodName: "Update16Async",
-                                pathTemplate: "$\"/v1/convai/agents/{agentId}/merge-proposals/{mergeProposalId}\"",
+                                pathTemplate: "$\"/v1/convai/agents/{agentId}/branches/{branchId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -239,7 +239,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update16",
                                 methodName: "Update16Async",
-                                pathTemplate: "$\"/v1/convai/agents/{agentId}/merge-proposals/{mergeProposalId}\"",
+                                pathTemplate: "$\"/v1/convai/agents/{agentId}/branches/{branchId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -280,7 +280,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update16",
                                 methodName: "Update16Async",
-                                pathTemplate: "$\"/v1/convai/agents/{agentId}/merge-proposals/{mergeProposalId}\"",
+                                pathTemplate: "$\"/v1/convai/agents/{agentId}/branches/{branchId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -328,7 +328,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update16",
                                 methodName: "Update16Async",
-                                pathTemplate: "$\"/v1/convai/agents/{agentId}/merge-proposals/{mergeProposalId}\"",
+                                pathTemplate: "$\"/v1/convai/agents/{agentId}/branches/{branchId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -350,7 +350,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Update16",
                                 methodName: "Update16Async",
-                                pathTemplate: "$\"/v1/convai/agents/{agentId}/merge-proposals/{mergeProposalId}\"",
+                                pathTemplate: "$\"/v1/convai/agents/{agentId}/branches/{branchId}\"",
                                 httpMethod: "PATCH",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -376,13 +376,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -393,7 +393,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -424,9 +424,9 @@ namespace ElevenLabs
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::ElevenLabs.AgentMergeProposalResponse.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::ElevenLabs.AgentBranchResponse.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentMergeProposalResponse>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentBranchResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -436,7 +436,7 @@ namespace ElevenLabs
                                 {
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -456,9 +456,9 @@ namespace ElevenLabs
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::ElevenLabs.AgentMergeProposalResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::ElevenLabs.AgentBranchResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentMergeProposalResponse>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentBranchResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -481,7 +481,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -499,52 +499,61 @@ namespace ElevenLabs
             }
         }
         /// <summary>
-        /// Update A Merge Proposal<br/>
-        /// Edit an open merge_proposal's title or description, or close it. The author closing it is recorded as withdrawn; anyone else as rejected.
+        /// Update Agent Branch<br/>
+        /// Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
         /// </summary>
         /// <param name="agentId">
         /// The id of an agent. This is returned on agent creation.
         /// </param>
-        /// <param name="mergeProposalId">
-        /// Unique identifier for the merge_proposal.
+        /// <param name="branchId">
+        /// Unique identifier for the branch.
         /// </param>
-        /// <param name="title">
-        /// New title for the merge_proposal.
+        /// <param name="name">
+        /// New name for the branch. Must be unique within the agent.
         /// </param>
         /// <param name="description">
-        /// New description for the merge_proposal.
+        /// New description for the branch. Pass an empty string to clear it.
         /// </param>
-        /// <param name="requestedReviewerUserIds">
-        /// Replacement list of user IDs to request a review from.
+        /// <param name="isArchived">
+        /// Whether the branch should be archived
         /// </param>
-        /// <param name="close">
-        /// When true, close the merge_proposal without merging.<br/>
-        /// Default Value: false
+        /// <param name="protectionStatus">
+        /// The protection level for the branch
+        /// </param>
+        /// <param name="autoRebase">
+        /// When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.
+        /// </param>
+        /// <param name="syncBranchId">
+        /// ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentMergeProposalResponse> Update16Async(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentBranchResponse> Update16Async(
             string agentId,
-            string mergeProposalId,
-            string? title = default,
+            string branchId,
+            string? name = default,
             string? description = default,
-            global::System.Collections.Generic.IList<string>? requestedReviewerUserIds = default,
-            bool? close = default,
+            bool? isArchived = default,
+            global::ElevenLabs.BranchProtectionStatus? protectionStatus = default,
+            bool? autoRebase = default,
+            string? syncBranchId = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            var __request = new global::ElevenLabs.BodyUpdateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdPatch
+            var __request = new global::ElevenLabs.BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch
             {
-                Title = title,
+                Name = name,
                 Description = description,
-                RequestedReviewerUserIds = requestedReviewerUserIds,
-                Close = close,
+                IsArchived = isArchived,
+                ProtectionStatus = protectionStatus,
+                AutoRebase = autoRebase,
+                SyncBranchId = syncBranchId,
             };
 
             return await Update16Async(
                 agentId: agentId,
-                mergeProposalId: mergeProposalId,
+                branchId: branchId,
                 request: __request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken).ConfigureAwait(false);

@@ -5,39 +5,39 @@ namespace ElevenLabs
     public partial interface IAgentsPlatformClient
     {
         /// <summary>
-        /// Get Agent Version Metadata<br/>
-        /// Get metadata for a specific agent version
+        /// Get Mcp Tool Configuration Override<br/>
+        /// Retrieve configuration overrides for a specific MCP tool.
         /// </summary>
-        /// <param name="agentId">
-        /// The id of an agent. This is returned on agent creation.
+        /// <param name="mcpServerId">
+        /// ID of the MCP Server.
         /// </param>
-        /// <param name="versionId">
-        /// Unique identifier for the version.
+        /// <param name="toolName">
+        /// Name of the MCP tool to retrieve config overrides for.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AgentVersionMetadata> Get26Async(
-            string agentId,
-            string versionId,
+        global::System.Threading.Tasks.Task<global::ElevenLabs.MCPToolConfigOverrideOutput> Get26Async(
+            string mcpServerId,
+            string toolName,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Get Agent Version Metadata<br/>
-        /// Get metadata for a specific agent version
+        /// Get Mcp Tool Configuration Override<br/>
+        /// Retrieve configuration overrides for a specific MCP tool.
         /// </summary>
-        /// <param name="agentId">
-        /// The id of an agent. This is returned on agent creation.
+        /// <param name="mcpServerId">
+        /// ID of the MCP Server.
         /// </param>
-        /// <param name="versionId">
-        /// Unique identifier for the version.
+        /// <param name="toolName">
+        /// Name of the MCP tool to retrieve config overrides for.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.AgentVersionMetadata>> Get26AsResponseAsync(
-            string agentId,
-            string versionId,
+        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.MCPToolConfigOverrideOutput>> Get26AsResponseAsync(
+            string mcpServerId,
+            string toolName,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

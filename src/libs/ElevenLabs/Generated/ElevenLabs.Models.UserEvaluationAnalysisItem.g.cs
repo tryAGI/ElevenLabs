@@ -25,7 +25,7 @@ namespace ElevenLabs
         /// LLM to use for this item. If unset, the attaching agent's analysis_llm default is used.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("llm")]
-        public global::ElevenLabs.Llm? Llm { get; set; }
+        public global::ElevenLabs.AnalysisLLM? Llm { get; set; }
 
         /// <summary>
         /// Default Value: evaluation
@@ -90,7 +90,7 @@ namespace ElevenLabs
             string name,
             string conversationGoalPrompt,
             string? source,
-            global::ElevenLabs.Llm? llm,
+            global::ElevenLabs.AnalysisLLM? llm,
             string? kind,
             bool? useKnowledgeBase,
             global::ElevenLabs.Scoring? scoring)

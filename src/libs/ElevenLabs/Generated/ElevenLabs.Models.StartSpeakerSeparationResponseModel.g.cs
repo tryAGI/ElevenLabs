@@ -9,7 +9,7 @@ namespace ElevenLabs
     public sealed partial class StartSpeakerSeparationResponseModel
     {
         /// <summary>
-        /// The status of the start speaker seperation request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.
+        /// The status of the start speaker separation request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -25,7 +25,7 @@ namespace ElevenLabs
         /// Initializes a new instance of the <see cref="StartSpeakerSeparationResponseModel" /> class.
         /// </summary>
         /// <param name="status">
-        /// The status of the start speaker seperation request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.
+        /// The status of the start speaker separation request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

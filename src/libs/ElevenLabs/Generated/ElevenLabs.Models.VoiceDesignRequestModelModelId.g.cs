@@ -4,19 +4,23 @@
 namespace ElevenLabs
 {
     /// <summary>
-    /// Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.<br/>
+    /// Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.<br/>
     /// Default Value: eleven_multilingual_ttv_v2
     /// </summary>
     public enum VoiceDesignRequestModelModelId
     {
         /// <summary>
-        /// eleven_multilingual_ttv_v2, eleven_ttv_v3.
+        /// eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
         /// </summary>
         ElevenMultilingualTtvV2,
         /// <summary>
-        /// eleven_multilingual_ttv_v2, eleven_ttv_v3.
+        /// eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
         /// </summary>
         ElevenTtvV3,
+        /// <summary>
+        /// eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
+        /// </summary>
+        ElevenTtvV4,
     }
 
     /// <summary>
@@ -33,6 +37,7 @@ namespace ElevenLabs
             {
                 VoiceDesignRequestModelModelId.ElevenMultilingualTtvV2 => "eleven_multilingual_ttv_v2",
                 VoiceDesignRequestModelModelId.ElevenTtvV3 => "eleven_ttv_v3",
+                VoiceDesignRequestModelModelId.ElevenTtvV4 => "eleven_ttv_v4",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -45,6 +50,7 @@ namespace ElevenLabs
             {
                 "eleven_multilingual_ttv_v2" => VoiceDesignRequestModelModelId.ElevenMultilingualTtvV2,
                 "eleven_ttv_v3" => VoiceDesignRequestModelModelId.ElevenTtvV3,
+                "eleven_ttv_v4" => VoiceDesignRequestModelModelId.ElevenTtvV4,
                 _ => null,
             };
         }

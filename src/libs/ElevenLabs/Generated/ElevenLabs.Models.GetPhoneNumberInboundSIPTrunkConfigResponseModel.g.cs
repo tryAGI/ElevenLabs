@@ -56,6 +56,13 @@ namespace ElevenLabs
         public global::System.Collections.Generic.Dictionary<string, string>? AttributesToHeaders { get; set; }
 
         /// <summary>
+        /// Whether a call starts only once the caller has confirmed the answer with a SIP ACK.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("wait_for_ack")]
+        public bool? WaitForAck { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -85,6 +92,10 @@ namespace ElevenLabs
         /// <param name="attributesToHeaders">
         /// Map of dynamic variable name to header name for attributes_to_headers
         /// </param>
+        /// <param name="waitForAck">
+        /// Whether a call starts only once the caller has confirmed the answer with a SIP ACK.<br/>
+        /// Default Value: false
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -95,7 +106,8 @@ namespace ElevenLabs
             global::System.Collections.Generic.IList<string>? allowedNumbers,
             string? username,
             global::System.Collections.Generic.IList<string>? remoteDomains,
-            global::System.Collections.Generic.Dictionary<string, string>? attributesToHeaders)
+            global::System.Collections.Generic.Dictionary<string, string>? attributesToHeaders,
+            bool? waitForAck)
         {
             this.AllowedAddresses = allowedAddresses ?? throw new global::System.ArgumentNullException(nameof(allowedAddresses));
             this.AllowedNumbers = allowedNumbers;
@@ -104,6 +116,7 @@ namespace ElevenLabs
             this.Username = username;
             this.RemoteDomains = remoteDomains;
             this.AttributesToHeaders = attributesToHeaders;
+            this.WaitForAck = waitForAck;
         }
 
         /// <summary>

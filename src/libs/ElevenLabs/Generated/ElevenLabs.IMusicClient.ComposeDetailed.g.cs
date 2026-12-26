@@ -85,6 +85,31 @@ namespace ElevenLabs
         /// Default Value: true
         /// </param>
         /// <param name="request"></param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::ElevenLabs.ApiException"></exception>
+        global::System.Threading.Tasks.Task<long> ComposeDetailedWriteToAsync(
+
+            global::ElevenLabs.BodyComposeMusicWithADetailedResponseV1MusicDetailedPost request,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::ElevenLabs.ComposeDetailedOutputFormat? outputFormat = default,
+            bool? enableLogging = default,
+            global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Compose Music With A Detailed Response<br/>
+        /// Compose a song from a prompt or a composition plan.
+        /// </summary>
+        /// <param name="outputFormat">
+        /// Default Value: auto
+        /// </param>
+        /// <param name="enableLogging">
+        /// When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.<br/>
+        /// Default Value: true
+        /// </param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>

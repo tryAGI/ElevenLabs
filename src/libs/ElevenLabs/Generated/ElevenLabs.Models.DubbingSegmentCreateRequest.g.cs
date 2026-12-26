@@ -37,6 +37,13 @@ namespace ElevenLabs
         public required double EndS { get; set; }
 
         /// <summary>
+        /// Exclude the segment from dubbing, keeping the source audio over its span.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
+        public bool? Disabled { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -57,6 +64,10 @@ namespace ElevenLabs
         /// <param name="endS">
         /// End time of the segment, in seconds.
         /// </param>
+        /// <param name="disabled">
+        /// Exclude the segment from dubbing, keeping the source audio over its span.<br/>
+        /// Default Value: false
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -64,12 +75,14 @@ namespace ElevenLabs
             string text,
             string speakerId,
             double startS,
-            double endS)
+            double endS,
+            bool? disabled)
         {
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));
             this.SpeakerId = speakerId ?? throw new global::System.ArgumentNullException(nameof(speakerId));
             this.StartS = startS;
             this.EndS = endS;
+            this.Disabled = disabled;
         }
 
         /// <summary>

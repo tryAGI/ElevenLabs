@@ -5,27 +5,23 @@ namespace ElevenLabs
     public partial interface IAgentsPlatformClient
     {
         /// <summary>
-        /// Get A Batch Call By Id.<br/>
-        /// Get detailed information about a batch call including all recipients.
+        /// Get Convai Settings<br/>
+        /// Retrieve Convai settings for the workspace
         /// </summary>
-        /// <param name="batchId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.BatchCallDetailedResponse> Get21Async(
-            string batchId,
+        global::System.Threading.Tasks.Task<global::ElevenLabs.GetConvAISettingsResponseModel> Get21Async(
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Get A Batch Call By Id.<br/>
-        /// Get detailed information about a batch call including all recipients.
+        /// Get Convai Settings<br/>
+        /// Retrieve Convai settings for the workspace
         /// </summary>
-        /// <param name="batchId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.BatchCallDetailedResponse>> Get21AsResponseAsync(
-            string batchId,
+        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetConvAISettingsResponseModel>> Get21AsResponseAsync(
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

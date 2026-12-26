@@ -5,53 +5,55 @@ namespace ElevenLabs
     public partial interface IAgentsPlatformClient
     {
         /// <summary>
-        /// Update Conversation Tag<br/>
-        /// Update a conversation tag's title and/or description. Restricted to the tag owner or a workspace admin.
+        /// Update Agent Test Folder<br/>
+        /// Updates an agent test folder. Currently only supports updating the folder name.
         /// </summary>
-        /// <param name="tagId"></param>
-        /// <param name="request"></param>
-        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
-        /// <param name="cancellationToken">The token to cancel the operation with</param>
-        /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationTagResponseModel> Update3Async(
-            string tagId,
-
-            global::ElevenLabs.PatchConversationTagRequestModel request,
-            global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
-            global::System.Threading.CancellationToken cancellationToken = default);
-        /// <summary>
-        /// Update Conversation Tag<br/>
-        /// Update a conversation tag's title and/or description. Restricted to the tag owner or a workspace admin.
-        /// </summary>
-        /// <param name="tagId"></param>
-        /// <param name="request"></param>
-        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
-        /// <param name="cancellationToken">The token to cancel the operation with</param>
-        /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ConversationTagResponseModel>> Update3AsResponseAsync(
-            string tagId,
-
-            global::ElevenLabs.PatchConversationTagRequestModel request,
-            global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
-            global::System.Threading.CancellationToken cancellationToken = default);
-        /// <summary>
-        /// Update Conversation Tag<br/>
-        /// Update a conversation tag's title and/or description. Restricted to the tag owner or a workspace admin.
-        /// </summary>
-        /// <param name="tagId"></param>
-        /// <param name="title">
-        /// If provided, replaces the tag title. Omit to leave unchanged.
+        /// <param name="folderId">
+        /// The folder ID.
         /// </param>
-        /// <param name="description">
-        /// If provided, replaces the tag description. Omit to leave unchanged.
+        /// <param name="request"></param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::ElevenLabs.ApiException"></exception>
+        global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentTestFolderResponseModel> Update3Async(
+            string folderId,
+
+            global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch request,
+            global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Update Agent Test Folder<br/>
+        /// Updates an agent test folder. Currently only supports updating the folder name.
+        /// </summary>
+        /// <param name="folderId">
+        /// The folder ID.
+        /// </param>
+        /// <param name="request"></param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <exception cref="global::ElevenLabs.ApiException"></exception>
+        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetAgentTestFolderResponseModel>> Update3AsResponseAsync(
+            string folderId,
+
+            global::ElevenLabs.BodyUpdateAgentTestFolderV1ConvaiAgentTestingFoldersFolderIdPatch request,
+            global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Update Agent Test Folder<br/>
+        /// Updates an agent test folder. Currently only supports updating the folder name.
+        /// </summary>
+        /// <param name="folderId">
+        /// The folder ID.
+        /// </param>
+        /// <param name="name">
+        /// The new name for the folder
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationTagResponseModel> Update3Async(
-            string tagId,
-            string? title = default,
-            string? description = default,
+        global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentTestFolderResponseModel> Update3Async(
+            string folderId,
+            string name,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

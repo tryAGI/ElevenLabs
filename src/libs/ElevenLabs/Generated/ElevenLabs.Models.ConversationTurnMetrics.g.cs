@@ -39,6 +39,12 @@ namespace ElevenLabs
         public string? VoiceId { get; set; }
 
         /// <summary>
+        /// Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("language")]
+        public string? Language { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -52,6 +58,9 @@ namespace ElevenLabs
         /// <param name="convaiTtsModel"></param>
         /// <param name="convaiTtsCascade"></param>
         /// <param name="voiceId"></param>
+        /// <param name="language">
+        /// Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -60,13 +69,15 @@ namespace ElevenLabs
             string? convaiAsrProvider,
             string? convaiTtsModel,
             string? convaiTtsCascade,
-            string? voiceId)
+            string? voiceId,
+            string? language)
         {
             this.Metrics = metrics;
             this.ConvaiAsrProvider = convaiAsrProvider;
             this.ConvaiTtsModel = convaiTtsModel;
             this.ConvaiTtsCascade = convaiTtsCascade;
             this.VoiceId = voiceId;
+            this.Language = language;
         }
 
         /// <summary>

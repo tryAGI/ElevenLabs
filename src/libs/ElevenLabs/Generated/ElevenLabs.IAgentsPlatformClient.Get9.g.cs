@@ -5,31 +5,31 @@ namespace ElevenLabs
     public partial interface IAgentsPlatformClient
     {
         /// <summary>
-        /// Get Phone Number<br/>
-        /// Retrieve Phone Number details by ID
+        /// Get Conversation Audio<br/>
+        /// Get the audio recording of a particular conversation
         /// </summary>
-        /// <param name="phoneNumberId">
-        /// The phone number ID. This is returned when a phone number is imported.
+        /// <param name="conversationId">
+        /// The id of the conversation you're taking the action on.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.GetPhoneNumberRouteResponse> Get9Async(
-            string phoneNumberId,
+        global::System.Threading.Tasks.Task<global::System.IO.Stream> Get9Async(
+            string conversationId,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Get Phone Number<br/>
-        /// Retrieve Phone Number details by ID
+        /// Get Conversation Audio<br/>
+        /// Get the audio recording of a particular conversation
         /// </summary>
-        /// <param name="phoneNumberId">
-        /// The phone number ID. This is returned when a phone number is imported.
+        /// <param name="conversationId">
+        /// The id of the conversation you're taking the action on.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.GetPhoneNumberRouteResponse>> Get9AsResponseAsync(
-            string phoneNumberId,
+        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::System.IO.Stream>> Get9AsResponseAsync(
+            string conversationId,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

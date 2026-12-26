@@ -44,7 +44,7 @@ namespace ElevenLabs
         public string? ModelId { get; set; }
 
         /// <summary>
-        /// Voice settings applied to every speaker in this language, or null if the defaults apply.
+        /// Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("voice_settings")]
         public global::ElevenLabs.VoiceSettings? VoiceSettings { get; set; }
@@ -78,7 +78,13 @@ namespace ElevenLabs
         /// Non-fatal conditions raised while dubbing this language, empty when there are none. Reflects the latest generation. Conditions raised while preparing the source are reported on the project instead.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("warnings")]
-        public global::System.Collections.Generic.IList<global::ElevenLabs.VoicesNotPermittedWarning>? Warnings { get; set; }
+        public global::System.Collections.Generic.IList<global::ElevenLabs.WarningsItem2>? Warnings { get; set; }
+
+        /// <summary>
+        /// The lipsync of this language's latest output that asked for one; null if none did.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("lipsync")]
+        public global::ElevenLabs.DubbingLanguageLipsync? Lipsync { get; set; }
 
         /// <summary>
         /// When the language target was created.
@@ -128,7 +134,7 @@ namespace ElevenLabs
         /// Dubbing model this target is dubbed with, inherited from the project and not selectable per language.
         /// </param>
         /// <param name="voiceSettings">
-        /// Voice settings applied to every speaker in this language, or null if the defaults apply.
+        /// Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.
         /// </param>
         /// <param name="outputs">
         /// Signed output URLs; null until the target has produced an output (present once `completed`, and kept while `stale` — compare `output_revision` against `revision` to tell whether the output is up to date).
@@ -141,6 +147,9 @@ namespace ElevenLabs
         /// </param>
         /// <param name="warnings">
         /// Non-fatal conditions raised while dubbing this language, empty when there are none. Reflects the latest generation. Conditions raised while preparing the source are reported on the project instead.
+        /// </param>
+        /// <param name="lipsync">
+        /// The lipsync of this language's latest output that asked for one; null if none did.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -158,7 +167,8 @@ namespace ElevenLabs
             global::ElevenLabs.DubbingLanguageOutputs? outputs,
             int? outputRevision,
             global::ElevenLabs.DubbingError? error,
-            global::System.Collections.Generic.IList<global::ElevenLabs.VoicesNotPermittedWarning>? warnings)
+            global::System.Collections.Generic.IList<global::ElevenLabs.WarningsItem2>? warnings,
+            global::ElevenLabs.DubbingLanguageLipsync? lipsync)
         {
             this.LanguageId = languageId ?? throw new global::System.ArgumentNullException(nameof(languageId));
             this.ProjectId = projectId ?? throw new global::System.ArgumentNullException(nameof(projectId));
@@ -171,6 +181,7 @@ namespace ElevenLabs
             this.OutputRevision = outputRevision;
             this.Error = error;
             this.Warnings = warnings;
+            this.Lipsync = lipsync;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
         }

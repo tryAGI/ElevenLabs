@@ -4,13 +4,13 @@
 namespace ElevenLabs
 {
     /// <summary>
-    /// Example: {"background_voice_detection":false}
+    /// Example: {"background_voice_detection":true}
     /// </summary>
     public sealed partial class VADConfig
     {
         /// <summary>
         /// Whether to use background voice filtering<br/>
-        /// Default Value: false
+        /// Default Value: true
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("background_voice_detection")]
         public bool? BackgroundVoiceDetection { get; set; }
@@ -26,7 +26,7 @@ namespace ElevenLabs
         /// </summary>
         /// <param name="backgroundVoiceDetection">
         /// Whether to use background voice filtering<br/>
-        /// Default Value: false
+        /// Default Value: true
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

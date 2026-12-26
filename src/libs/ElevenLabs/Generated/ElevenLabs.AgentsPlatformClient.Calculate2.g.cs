@@ -27,11 +27,13 @@ namespace ElevenLabs
             };
         partial void PrepareCalculate2Arguments(
             global::System.Net.Http.HttpClient httpClient,
-            global::ElevenLabs.LLMUsageCalculatorPublicRequestModel request);
+            ref string agentId,
+            global::ElevenLabs.LLMUsageCalculatorRequestModel request);
         partial void PrepareCalculate2Request(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            global::ElevenLabs.LLMUsageCalculatorPublicRequestModel request);
+            string agentId,
+            global::ElevenLabs.LLMUsageCalculatorRequestModel request);
         partial void ProcessCalculate2Response(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -42,20 +44,23 @@ namespace ElevenLabs
             ref string content);
 
         /// <summary>
-        /// Calculate Expected Llm Usage<br/>
-        /// Returns a list of LLM models and the expected cost for using them based on the provided values.
+        /// Calculate Scoped Expected Llm Usage<br/>
+        /// Calculates expected number of LLM tokens needed for the specified agent, withholding fields the caller lacks permission to view.
         /// </summary>
+        /// <param name="agentId"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.LLMUsageCalculatorResponseModel> Calculate2Async(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.PermittedLLMUsageCalculatorResponseModel> Calculate2Async(
+            string agentId,
 
-            global::ElevenLabs.LLMUsageCalculatorPublicRequestModel request,
+            global::ElevenLabs.LLMUsageCalculatorRequestModel request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await Calculate2AsResponseAsync(
+                agentId: agentId,
 
                 request: request,
                 requestOptions: requestOptions,
@@ -65,16 +70,18 @@ namespace ElevenLabs
             return __response.Body;
         }
         /// <summary>
-        /// Calculate Expected Llm Usage<br/>
-        /// Returns a list of LLM models and the expected cost for using them based on the provided values.
+        /// Calculate Scoped Expected Llm Usage<br/>
+        /// Calculates expected number of LLM tokens needed for the specified agent, withholding fields the caller lacks permission to view.
         /// </summary>
+        /// <param name="agentId"></param>
         /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.LLMUsageCalculatorResponseModel>> Calculate2AsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.PermittedLLMUsageCalculatorResponseModel>> Calculate2AsResponseAsync(
+            string agentId,
 
-            global::ElevenLabs.LLMUsageCalculatorPublicRequestModel request,
+            global::ElevenLabs.LLMUsageCalculatorRequestModel request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -86,6 +93,7 @@ namespace ElevenLabs
                 client: HttpClient);
             PrepareCalculate2Arguments(
                 httpClient: HttpClient,
+                agentId: ref agentId,
                 request: request);
 
 
@@ -112,7 +120,7 @@ namespace ElevenLabs
             {
 
                             var __pathBuilder = new global::ElevenLabs.PathBuilder(
-                                path: "/v1/convai/llm-usage/calculate",
+                                path: $"/v1/convai/scoped/agent/{agentId}/llm-usage/calculate",
                                 baseUri: HttpClient.BaseAddress);
                             var __path = __pathBuilder.ToString();
                 __path = global::ElevenLabs.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -160,6 +168,7 @@ namespace ElevenLabs
                 PrepareCalculate2Request(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
+                    agentId: agentId,
                     request: request);
 
                 return __httpRequest;
@@ -179,7 +188,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Calculate2",
                                 methodName: "Calculate2Async",
-                                pathTemplate: "\"/v1/convai/llm-usage/calculate\"",
+                                pathTemplate: "$\"/v1/convai/scoped/agent/{agentId}/llm-usage/calculate\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -213,7 +222,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Calculate2",
                                 methodName: "Calculate2Async",
-                                pathTemplate: "\"/v1/convai/llm-usage/calculate\"",
+                                pathTemplate: "$\"/v1/convai/scoped/agent/{agentId}/llm-usage/calculate\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -254,7 +263,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Calculate2",
                                 methodName: "Calculate2Async",
-                                pathTemplate: "\"/v1/convai/llm-usage/calculate\"",
+                                pathTemplate: "$\"/v1/convai/scoped/agent/{agentId}/llm-usage/calculate\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -302,7 +311,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Calculate2",
                                 methodName: "Calculate2Async",
-                                pathTemplate: "\"/v1/convai/llm-usage/calculate\"",
+                                pathTemplate: "$\"/v1/convai/scoped/agent/{agentId}/llm-usage/calculate\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -324,7 +333,7 @@ namespace ElevenLabs
                             context: global::ElevenLabs.AutoSDKRequestOptionsSupport.CreateHookContext(
                                 operationId: "Calculate2",
                                 methodName: "Calculate2Async",
-                                pathTemplate: "\"/v1/convai/llm-usage/calculate\"",
+                                pathTemplate: "$\"/v1/convai/scoped/agent/{agentId}/llm-usage/calculate\"",
                                 httpMethod: "POST",
                                 baseUri: BaseUri,
                                 request: __httpRequest ?? throw new global::System.InvalidOperationException("The HTTP request was not created before invoking a request hook."),
@@ -350,13 +359,13 @@ namespace ElevenLabs
                                     if (__effectiveReadResponseAsString)
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                     else
                                     {
                                         __content_422 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
 
-                                        __value_422 = global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
+                                        __value_422 = __content_422 is not { Length: > 0 } ? null : global::ElevenLabs.HTTPValidationError.FromJson(__content_422, JsonSerializerContext);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
@@ -367,7 +376,7 @@ namespace ElevenLabs
 
                                 throw global::ElevenLabs.ApiException<global::ElevenLabs.HTTPValidationError>.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_422 ?? __response.ReasonPhrase ?? string.Empty,
+                                    message: __content_422 is { Length: > 0 } ? __content_422 : __response.ReasonPhrase ?? string.Empty,
                                     innerException: __exception_422,
                                     responseBody: __content_422,
                                     responseObject: __value_422,
@@ -398,9 +407,9 @@ namespace ElevenLabs
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::ElevenLabs.LLMUsageCalculatorResponseModel.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::ElevenLabs.PermittedLLMUsageCalculatorResponseModel.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.LLMUsageCalculatorResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.PermittedLLMUsageCalculatorResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -410,7 +419,7 @@ namespace ElevenLabs
                                 {
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -430,9 +439,9 @@ namespace ElevenLabs
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::ElevenLabs.LLMUsageCalculatorResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::ElevenLabs.PermittedLLMUsageCalculatorResponseModel.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.LLMUsageCalculatorResponseModel>(
+                                    return new global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.PermittedLLMUsageCalculatorResponseModel>(
                                         statusCode: __response.StatusCode,
                                         headers: global::ElevenLabs.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -455,7 +464,7 @@ namespace ElevenLabs
 
                                     throw global::ElevenLabs.ApiException.Create(
                                         statusCode: __response.StatusCode,
-                                        message: __content ?? __response.ReasonPhrase ?? string.Empty,
+                                        message: __content is { Length: > 0 } ? __content : __response.ReasonPhrase ?? string.Empty,
                                         innerException: __ex,
                                         responseBody: __content,
                                         responseHeaders: global::System.Linq.Enumerable.ToDictionary(
@@ -473,14 +482,15 @@ namespace ElevenLabs
             }
         }
         /// <summary>
-        /// Calculate Expected Llm Usage<br/>
-        /// Returns a list of LLM models and the expected cost for using them based on the provided values.
+        /// Calculate Scoped Expected Llm Usage<br/>
+        /// Calculates expected number of LLM tokens needed for the specified agent, withholding fields the caller lacks permission to view.
         /// </summary>
+        /// <param name="agentId"></param>
         /// <param name="promptLength">
         /// Length of the prompt in characters.
         /// </param>
         /// <param name="numberOfPages">
-        /// Pages of content in PDF documents or URLs in the agent's knowledge base.
+        /// Pages of content in pdf documents OR urls in agent's Knowledge Base.
         /// </param>
         /// <param name="ragEnabled">
         /// Whether RAG is enabled.
@@ -491,15 +501,16 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<global::ElevenLabs.LLMUsageCalculatorResponseModel> Calculate2Async(
-            int promptLength,
-            int numberOfPages,
-            bool ragEnabled,
+        public async global::System.Threading.Tasks.Task<global::ElevenLabs.PermittedLLMUsageCalculatorResponseModel> Calculate2Async(
+            string agentId,
+            int? promptLength = default,
+            int? numberOfPages = default,
+            bool? ragEnabled = default,
             global::ElevenLabs.LLMServiceTier? serviceTier = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
-            var __request = new global::ElevenLabs.LLMUsageCalculatorPublicRequestModel
+            var __request = new global::ElevenLabs.LLMUsageCalculatorRequestModel
             {
                 PromptLength = promptLength,
                 NumberOfPages = numberOfPages,
@@ -508,6 +519,7 @@ namespace ElevenLabs
             };
 
             return await Calculate2Async(
+                agentId: agentId,
                 request: __request,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken).ConfigureAwait(false);
