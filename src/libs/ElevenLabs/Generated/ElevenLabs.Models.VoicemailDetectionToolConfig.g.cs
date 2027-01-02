@@ -4,10 +4,9 @@
 namespace ElevenLabs
 {
     /// <summary>
-    /// Allows the agent to detect when a voicemail system is encountered.<br/>
-    /// This tool should be invoked by the LLM when it detects that the call has been<br/>
-    /// answered by a voicemail system rather than a human. If a voicemail message<br/>
-    /// is configured, it will be played; otherwise the call will end immediately.
+    /// End the call when the agent detects a voicemail greeting instead of a human.<br/>
+    /// The agent can leave a spoken message before hanging up, run a saved tool<br/>
+    /// after the call ends, do both, or do neither.
     /// </summary>
     public sealed partial class VoicemailDetectionToolConfig
     {
@@ -24,6 +23,12 @@ namespace ElevenLabs
         public string? VoicemailMessage { get; set; }
 
         /// <summary>
+        /// ID of an existing workspace webhook, integration webhook, or code tool. Set this on the agent, not a workflow node. When voicemail is detected, the agent collects the tool's inputs and runs it after the call ends, even if no voicemail_message is set. For example, select a tool that sends the recipient a WhatsApp message. Set to null for no follow-up. The tool does not run in simulations or in workspaces that require PCI compliance.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("follow_up_tool_id")]
+        public string? FollowUpToolId { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -38,15 +43,20 @@ namespace ElevenLabs
         /// <param name="voicemailMessage">
         /// Optional message to leave on voicemail when detected. If not provided, the call will end immediately when voicemail is detected. Supports dynamic variables (e.g., {{system__time}}, {{system__call_duration_secs}}, {{custom_variable}}).
         /// </param>
+        /// <param name="followUpToolId">
+        /// ID of an existing workspace webhook, integration webhook, or code tool. Set this on the agent, not a workflow node. When voicemail is detected, the agent collects the tool's inputs and runs it after the call ends, even if no voicemail_message is set. For example, select a tool that sends the recipient a WhatsApp message. Set to null for no follow-up. The tool does not run in simulations or in workspaces that require PCI compliance.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public VoicemailDetectionToolConfig(
             string? systemToolType,
-            string? voicemailMessage)
+            string? voicemailMessage,
+            string? followUpToolId)
         {
             this.SystemToolType = systemToolType;
             this.VoicemailMessage = voicemailMessage;
+            this.FollowUpToolId = followUpToolId;
         }
 
         /// <summary>

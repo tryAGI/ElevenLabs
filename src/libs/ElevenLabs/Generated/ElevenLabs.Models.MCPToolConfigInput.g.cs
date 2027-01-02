@@ -98,6 +98,12 @@ namespace ElevenLabs
         public global::ElevenLabs.ToolErrorHandlingMode? ToolErrorHandlingMode { get; set; }
 
         /// <summary>
+        /// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("large_result_handling")]
+        public global::ElevenLabs.LargeResultHandling? LargeResultHandling { get; set; }
+
+        /// <summary>
         /// The type of MCP tool
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("integration_type")]
@@ -224,6 +230,9 @@ namespace ElevenLabs
         /// Controls how tool errors are processed before being shared with the agent. 'auto' determines handling based on tool type (summarized for native integrations, hide for others), 'summarized' sends an LLM-generated summary, 'passthrough' sends the raw error, 'hide' does not share the error with the agent.<br/>
         /// Default Value: auto
         /// </param>
+        /// <param name="largeResultHandling">
+        /// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+        /// </param>
         /// <param name="parameters">
         /// Schema for any parameters the LLM needs to provide to the MCP tool.
         /// </param>
@@ -260,6 +269,7 @@ namespace ElevenLabs
             global::ElevenLabs.ToolCallSoundType? toolCallSound,
             global::ElevenLabs.ToolCallSoundBehavior? toolCallSoundBehavior,
             global::ElevenLabs.ToolErrorHandlingMode? toolErrorHandlingMode,
+            global::ElevenLabs.LargeResultHandling? largeResultHandling,
             global::ElevenLabs.ObjectJsonSchemaPropertyInput? parameters,
             global::ElevenLabs.MCPApprovalPolicy? approvalPolicy,
             object? mcpInputSchema,
@@ -276,6 +286,7 @@ namespace ElevenLabs
             this.ToolCallSound = toolCallSound;
             this.ToolCallSoundBehavior = toolCallSoundBehavior;
             this.ToolErrorHandlingMode = toolErrorHandlingMode;
+            this.LargeResultHandling = largeResultHandling;
             this.IntegrationType = integrationType;
             this.Parameters = parameters;
             this.ApprovalPolicy = approvalPolicy;

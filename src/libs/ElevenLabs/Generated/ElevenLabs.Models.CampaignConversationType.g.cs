@@ -15,6 +15,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        Inbound,
+        /// <summary>
+        ///
+        /// </summary>
         Initial,
         /// <summary>
         ///
@@ -39,6 +43,7 @@ namespace ElevenLabs
             return value switch
             {
                 CampaignConversationType.Callback => "callback",
+                CampaignConversationType.Inbound => "inbound",
                 CampaignConversationType.Initial => "initial",
                 CampaignConversationType.Redirect => "redirect",
                 CampaignConversationType.Retry => "retry",
@@ -53,6 +58,7 @@ namespace ElevenLabs
             return value switch
             {
                 "callback" => CampaignConversationType.Callback,
+                "inbound" => CampaignConversationType.Inbound,
                 "initial" => CampaignConversationType.Initial,
                 "redirect" => CampaignConversationType.Redirect,
                 "retry" => CampaignConversationType.Retry,

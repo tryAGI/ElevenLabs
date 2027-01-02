@@ -16,6 +16,12 @@ namespace ElevenLabs
         public string Type { get; set; } = "start";
 
         /// <summary>
+        /// Human-readable label for the node used throughout the UI.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("label")]
+        public string? Label { get; set; }
+
+        /// <summary>
         /// Position of the node in the workflow.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("position")]
@@ -44,6 +50,9 @@ namespace ElevenLabs
         /// <param name="edgeOrder">
         /// The ids of outgoing edges in the order they should be evaluated.
         /// </param>
+        /// <param name="label">
+        /// Human-readable label for the node used throughout the UI.
+        /// </param>
         /// <param name="type">
         /// Default Value: start
         /// </param>
@@ -53,9 +62,11 @@ namespace ElevenLabs
         public WorkflowStartNodeModelOutput(
             global::ElevenLabs.PositionOutput position,
             global::System.Collections.Generic.IList<string> edgeOrder,
+            string? label,
             string type = "start")
         {
             this.Type = type;
+            this.Label = label;
             this.Position = position ?? throw new global::System.ArgumentNullException(nameof(position));
             this.EdgeOrder = edgeOrder ?? throw new global::System.ArgumentNullException(nameof(edgeOrder));
         }

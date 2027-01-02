@@ -34,6 +34,12 @@ namespace ElevenLabs
         public object? Parameters { get; set; }
 
         /// <summary>
+        /// ElevenLabs extension: seconds to wait for this function's output before the call times out. Between 1 and 120, or -1 to wait indefinitely. Defaults to 20.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("response_timeout_secs")]
+        public int? ResponseTimeoutSecs { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -48,6 +54,9 @@ namespace ElevenLabs
         /// </param>
         /// <param name="description"></param>
         /// <param name="parameters"></param>
+        /// <param name="responseTimeoutSecs">
+        /// ElevenLabs extension: seconds to wait for this function's output before the call times out. Between 1 and 120, or -1 to wait indefinitely. Defaults to 20.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -55,12 +64,14 @@ namespace ElevenLabs
             string name,
             string? type,
             string? description,
-            object? parameters)
+            object? parameters,
+            int? responseTimeoutSecs)
         {
             this.Type = type;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Description = description;
             this.Parameters = parameters;
+            this.ResponseTimeoutSecs = responseTimeoutSecs;
         }
 
         /// <summary>

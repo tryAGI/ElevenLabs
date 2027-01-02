@@ -89,6 +89,43 @@ namespace ElevenLabs
             : throw new global::System.InvalidOperationException($"Expected union variant 'RefreshTokenAuth' but the value was {ToString()}.");
 
         /// <summary>
+        /// Response model for integration-managed OAuth2 password-grant auth connections
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::ElevenLabs.OAuth2PasswordGrantResponse? Oauth2PasswordGrant { get; init; }
+#else
+        public global::ElevenLabs.OAuth2PasswordGrantResponse? Oauth2PasswordGrant { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Oauth2PasswordGrant))]
+#endif
+        public bool IsOauth2PasswordGrant => Oauth2PasswordGrant != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickOauth2PasswordGrant(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::ElevenLabs.OAuth2PasswordGrantResponse? value)
+        {
+            value = Oauth2PasswordGrant;
+            return IsOauth2PasswordGrant;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ElevenLabs.OAuth2PasswordGrantResponse PickOauth2PasswordGrant() => Oauth2PasswordGrant is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Oauth2PasswordGrant' but the value was {ToString()}.");
+
+        /// <summary>
         /// Response model for basic auth
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -543,6 +580,29 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator AuthConnectionsItem(global::ElevenLabs.OAuth2PasswordGrantResponse value) => new AuthConnectionsItem((global::ElevenLabs.OAuth2PasswordGrantResponse?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::ElevenLabs.OAuth2PasswordGrantResponse?(AuthConnectionsItem @this) => @this.Oauth2PasswordGrant;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public AuthConnectionsItem(global::ElevenLabs.OAuth2PasswordGrantResponse? value)
+        {
+            Oauth2PasswordGrant = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static AuthConnectionsItem FromOauth2PasswordGrant(global::ElevenLabs.OAuth2PasswordGrantResponse? value) => new AuthConnectionsItem(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator AuthConnectionsItem(global::ElevenLabs.BasicAuthResponse value) => new AuthConnectionsItem((global::ElevenLabs.BasicAuthResponse?)value);
 
         /// <summary>
@@ -800,6 +860,7 @@ namespace ElevenLabs
             global::ElevenLabs.ListAuthConnectionsResponseAuthConnectionDiscriminatorAuthType? authType,
             global::ElevenLabs.OAuth2ClientCredsResponse? oauth2ClientCredentials,
             global::ElevenLabs.RefreshTokenAuthResponse? refreshTokenAuth,
+            global::ElevenLabs.OAuth2PasswordGrantResponse? oauth2PasswordGrant,
             global::ElevenLabs.BasicAuthResponse? basicAuth,
             global::ElevenLabs.BearerAuthResponse? bearerAuth,
             global::ElevenLabs.OAuth2JWTResponse? oauth2Jwt,
@@ -817,6 +878,7 @@ namespace ElevenLabs
 
             Oauth2ClientCredentials = oauth2ClientCredentials;
             RefreshTokenAuth = refreshTokenAuth;
+            Oauth2PasswordGrant = oauth2PasswordGrant;
             BasicAuth = basicAuth;
             BearerAuth = bearerAuth;
             Oauth2Jwt = oauth2Jwt;
@@ -845,6 +907,7 @@ namespace ElevenLabs
             Oauth2Jwt as object ??
             BearerAuth as object ??
             BasicAuth as object ??
+            Oauth2PasswordGrant as object ??
             RefreshTokenAuth as object ??
             Oauth2ClientCredentials as object
             ;
@@ -855,6 +918,7 @@ namespace ElevenLabs
         public override string? ToString() =>
             Oauth2ClientCredentials?.ToString() ??
             RefreshTokenAuth?.ToString() ??
+            Oauth2PasswordGrant?.ToString() ??
             BasicAuth?.ToString() ??
             BearerAuth?.ToString() ??
             Oauth2Jwt?.ToString() ??
@@ -873,7 +937,7 @@ namespace ElevenLabs
         /// </summary>
         public bool Validate()
         {
-            return IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && IsRefreshTokenAuth && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsBasicAuth && IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsBasicAuth && !IsBearerAuth && IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && IsUrlSecret;
+            return IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && IsWhatsappAuth && !IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && IsSlackBotAuth && !IsUrlSecret || !IsOauth2ClientCredentials && !IsRefreshTokenAuth && !IsOauth2PasswordGrant && !IsBasicAuth && !IsBearerAuth && !IsOauth2Jwt && !IsPrivateKeyJwt && !IsMtls && !IsCustomHeaderAuth && !IsApiIntegrationOauth2AuthCode && !IsApiIntegrationOauth2CustomApp && !IsWhatsappAuth && !IsSlackBotAuth && IsUrlSecret;
         }
 
         /// <summary>
@@ -882,6 +946,7 @@ namespace ElevenLabs
         public TResult? Match<TResult>(
             global::System.Func<global::ElevenLabs.OAuth2ClientCredsResponse, TResult>? oauth2ClientCredentials = null,
             global::System.Func<global::ElevenLabs.RefreshTokenAuthResponse, TResult>? refreshTokenAuth = null,
+            global::System.Func<global::ElevenLabs.OAuth2PasswordGrantResponse, TResult>? oauth2PasswordGrant = null,
             global::System.Func<global::ElevenLabs.BasicAuthResponse, TResult>? basicAuth = null,
             global::System.Func<global::ElevenLabs.BearerAuthResponse, TResult>? bearerAuth = null,
             global::System.Func<global::ElevenLabs.OAuth2JWTResponse, TResult>? oauth2Jwt = null,
@@ -908,49 +973,53 @@ namespace ElevenLabs
             {
                 return refreshTokenAuth(__value1);
             }
-            else if (BasicAuth is { } __value2 && basicAuth != null)
+            else if (Oauth2PasswordGrant is { } __value2 && oauth2PasswordGrant != null)
             {
-                return basicAuth(__value2);
+                return oauth2PasswordGrant(__value2);
             }
-            else if (BearerAuth is { } __value3 && bearerAuth != null)
+            else if (BasicAuth is { } __value3 && basicAuth != null)
             {
-                return bearerAuth(__value3);
+                return basicAuth(__value3);
             }
-            else if (Oauth2Jwt is { } __value4 && oauth2Jwt != null)
+            else if (BearerAuth is { } __value4 && bearerAuth != null)
             {
-                return oauth2Jwt(__value4);
+                return bearerAuth(__value4);
             }
-            else if (PrivateKeyJwt is { } __value5 && privateKeyJwt != null)
+            else if (Oauth2Jwt is { } __value5 && oauth2Jwt != null)
             {
-                return privateKeyJwt(__value5);
+                return oauth2Jwt(__value5);
             }
-            else if (Mtls is { } __value6 && mtls != null)
+            else if (PrivateKeyJwt is { } __value6 && privateKeyJwt != null)
             {
-                return mtls(__value6);
+                return privateKeyJwt(__value6);
             }
-            else if (CustomHeaderAuth is { } __value7 && customHeaderAuth != null)
+            else if (Mtls is { } __value7 && mtls != null)
             {
-                return customHeaderAuth(__value7);
+                return mtls(__value7);
             }
-            else if (ApiIntegrationOauth2AuthCode is { } __value8 && apiIntegrationOauth2AuthCode != null)
+            else if (CustomHeaderAuth is { } __value8 && customHeaderAuth != null)
             {
-                return apiIntegrationOauth2AuthCode(__value8);
+                return customHeaderAuth(__value8);
             }
-            else if (ApiIntegrationOauth2CustomApp is { } __value9 && apiIntegrationOauth2CustomApp != null)
+            else if (ApiIntegrationOauth2AuthCode is { } __value9 && apiIntegrationOauth2AuthCode != null)
             {
-                return apiIntegrationOauth2CustomApp(__value9);
+                return apiIntegrationOauth2AuthCode(__value9);
             }
-            else if (WhatsappAuth is { } __value10 && whatsappAuth != null)
+            else if (ApiIntegrationOauth2CustomApp is { } __value10 && apiIntegrationOauth2CustomApp != null)
             {
-                return whatsappAuth(__value10);
+                return apiIntegrationOauth2CustomApp(__value10);
             }
-            else if (SlackBotAuth is { } __value11 && slackBotAuth != null)
+            else if (WhatsappAuth is { } __value11 && whatsappAuth != null)
             {
-                return slackBotAuth(__value11);
+                return whatsappAuth(__value11);
             }
-            else if (UrlSecret is { } __value12 && urlSecret != null)
+            else if (SlackBotAuth is { } __value12 && slackBotAuth != null)
             {
-                return urlSecret(__value12);
+                return slackBotAuth(__value12);
+            }
+            else if (UrlSecret is { } __value13 && urlSecret != null)
+            {
+                return urlSecret(__value13);
             }
 
             return default(TResult);
@@ -964,6 +1033,8 @@ namespace ElevenLabs
 
             global::System.Action<global::ElevenLabs.RefreshTokenAuthResponse>? refreshTokenAuth = null,
 
+            global::System.Action<global::ElevenLabs.OAuth2PasswordGrantResponse>? oauth2PasswordGrant = null,
+
             global::System.Action<global::ElevenLabs.BasicAuthResponse>? basicAuth = null,
 
             global::System.Action<global::ElevenLabs.BearerAuthResponse>? bearerAuth = null,
@@ -1000,49 +1071,53 @@ namespace ElevenLabs
             {
                 refreshTokenAuth?.Invoke(__value1);
             }
-            else if (BasicAuth is { } __value2)
+            else if (Oauth2PasswordGrant is { } __value2)
             {
-                basicAuth?.Invoke(__value2);
+                oauth2PasswordGrant?.Invoke(__value2);
             }
-            else if (BearerAuth is { } __value3)
+            else if (BasicAuth is { } __value3)
             {
-                bearerAuth?.Invoke(__value3);
+                basicAuth?.Invoke(__value3);
             }
-            else if (Oauth2Jwt is { } __value4)
+            else if (BearerAuth is { } __value4)
             {
-                oauth2Jwt?.Invoke(__value4);
+                bearerAuth?.Invoke(__value4);
             }
-            else if (PrivateKeyJwt is { } __value5)
+            else if (Oauth2Jwt is { } __value5)
             {
-                privateKeyJwt?.Invoke(__value5);
+                oauth2Jwt?.Invoke(__value5);
             }
-            else if (Mtls is { } __value6)
+            else if (PrivateKeyJwt is { } __value6)
             {
-                mtls?.Invoke(__value6);
+                privateKeyJwt?.Invoke(__value6);
             }
-            else if (CustomHeaderAuth is { } __value7)
+            else if (Mtls is { } __value7)
             {
-                customHeaderAuth?.Invoke(__value7);
+                mtls?.Invoke(__value7);
             }
-            else if (ApiIntegrationOauth2AuthCode is { } __value8)
+            else if (CustomHeaderAuth is { } __value8)
             {
-                apiIntegrationOauth2AuthCode?.Invoke(__value8);
+                customHeaderAuth?.Invoke(__value8);
             }
-            else if (ApiIntegrationOauth2CustomApp is { } __value9)
+            else if (ApiIntegrationOauth2AuthCode is { } __value9)
             {
-                apiIntegrationOauth2CustomApp?.Invoke(__value9);
+                apiIntegrationOauth2AuthCode?.Invoke(__value9);
             }
-            else if (WhatsappAuth is { } __value10)
+            else if (ApiIntegrationOauth2CustomApp is { } __value10)
             {
-                whatsappAuth?.Invoke(__value10);
+                apiIntegrationOauth2CustomApp?.Invoke(__value10);
             }
-            else if (SlackBotAuth is { } __value11)
+            else if (WhatsappAuth is { } __value11)
             {
-                slackBotAuth?.Invoke(__value11);
+                whatsappAuth?.Invoke(__value11);
             }
-            else if (UrlSecret is { } __value12)
+            else if (SlackBotAuth is { } __value12)
             {
-                urlSecret?.Invoke(__value12);
+                slackBotAuth?.Invoke(__value12);
+            }
+            else if (UrlSecret is { } __value13)
+            {
+                urlSecret?.Invoke(__value13);
             }
         }
 
@@ -1052,6 +1127,7 @@ namespace ElevenLabs
         public void Switch(
             global::System.Action<global::ElevenLabs.OAuth2ClientCredsResponse>? oauth2ClientCredentials = null,
             global::System.Action<global::ElevenLabs.RefreshTokenAuthResponse>? refreshTokenAuth = null,
+            global::System.Action<global::ElevenLabs.OAuth2PasswordGrantResponse>? oauth2PasswordGrant = null,
             global::System.Action<global::ElevenLabs.BasicAuthResponse>? basicAuth = null,
             global::System.Action<global::ElevenLabs.BearerAuthResponse>? bearerAuth = null,
             global::System.Action<global::ElevenLabs.OAuth2JWTResponse>? oauth2Jwt = null,
@@ -1078,49 +1154,53 @@ namespace ElevenLabs
             {
                 refreshTokenAuth?.Invoke(__value1);
             }
-            else if (BasicAuth is { } __value2)
+            else if (Oauth2PasswordGrant is { } __value2)
             {
-                basicAuth?.Invoke(__value2);
+                oauth2PasswordGrant?.Invoke(__value2);
             }
-            else if (BearerAuth is { } __value3)
+            else if (BasicAuth is { } __value3)
             {
-                bearerAuth?.Invoke(__value3);
+                basicAuth?.Invoke(__value3);
             }
-            else if (Oauth2Jwt is { } __value4)
+            else if (BearerAuth is { } __value4)
             {
-                oauth2Jwt?.Invoke(__value4);
+                bearerAuth?.Invoke(__value4);
             }
-            else if (PrivateKeyJwt is { } __value5)
+            else if (Oauth2Jwt is { } __value5)
             {
-                privateKeyJwt?.Invoke(__value5);
+                oauth2Jwt?.Invoke(__value5);
             }
-            else if (Mtls is { } __value6)
+            else if (PrivateKeyJwt is { } __value6)
             {
-                mtls?.Invoke(__value6);
+                privateKeyJwt?.Invoke(__value6);
             }
-            else if (CustomHeaderAuth is { } __value7)
+            else if (Mtls is { } __value7)
             {
-                customHeaderAuth?.Invoke(__value7);
+                mtls?.Invoke(__value7);
             }
-            else if (ApiIntegrationOauth2AuthCode is { } __value8)
+            else if (CustomHeaderAuth is { } __value8)
             {
-                apiIntegrationOauth2AuthCode?.Invoke(__value8);
+                customHeaderAuth?.Invoke(__value8);
             }
-            else if (ApiIntegrationOauth2CustomApp is { } __value9)
+            else if (ApiIntegrationOauth2AuthCode is { } __value9)
             {
-                apiIntegrationOauth2CustomApp?.Invoke(__value9);
+                apiIntegrationOauth2AuthCode?.Invoke(__value9);
             }
-            else if (WhatsappAuth is { } __value10)
+            else if (ApiIntegrationOauth2CustomApp is { } __value10)
             {
-                whatsappAuth?.Invoke(__value10);
+                apiIntegrationOauth2CustomApp?.Invoke(__value10);
             }
-            else if (SlackBotAuth is { } __value11)
+            else if (WhatsappAuth is { } __value11)
             {
-                slackBotAuth?.Invoke(__value11);
+                whatsappAuth?.Invoke(__value11);
             }
-            else if (UrlSecret is { } __value12)
+            else if (SlackBotAuth is { } __value12)
             {
-                urlSecret?.Invoke(__value12);
+                slackBotAuth?.Invoke(__value12);
+            }
+            else if (UrlSecret is { } __value13)
+            {
+                urlSecret?.Invoke(__value13);
             }
         }
 
@@ -1135,6 +1215,8 @@ namespace ElevenLabs
                 typeof(global::ElevenLabs.OAuth2ClientCredsResponse),
                 RefreshTokenAuth,
                 typeof(global::ElevenLabs.RefreshTokenAuthResponse),
+                Oauth2PasswordGrant,
+                typeof(global::ElevenLabs.OAuth2PasswordGrantResponse),
                 BasicAuth,
                 typeof(global::ElevenLabs.BasicAuthResponse),
                 BearerAuth,
@@ -1175,6 +1257,7 @@ namespace ElevenLabs
             return
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.OAuth2ClientCredsResponse?>.Default.Equals(Oauth2ClientCredentials, other.Oauth2ClientCredentials) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.RefreshTokenAuthResponse?>.Default.Equals(RefreshTokenAuth, other.RefreshTokenAuth) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.OAuth2PasswordGrantResponse?>.Default.Equals(Oauth2PasswordGrant, other.Oauth2PasswordGrant) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.BasicAuthResponse?>.Default.Equals(BasicAuth, other.BasicAuth) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.BearerAuthResponse?>.Default.Equals(BearerAuth, other.BearerAuth) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.OAuth2JWTResponse?>.Default.Equals(Oauth2Jwt, other.Oauth2Jwt) &&

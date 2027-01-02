@@ -19,6 +19,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        AgentsEnvironmentVariablesWrite,
+        /// <summary>
+        ///
+        /// </summary>
         AudioIsolation,
         /// <summary>
         ///
@@ -84,6 +88,14 @@ namespace ElevenLabs
         ///
         /// </summary>
         ImageVideoGeneration,
+        /// <summary>
+        ///
+        /// </summary>
+        LipsyncRead,
+        /// <summary>
+        ///
+        /// </summary>
+        LipsyncWrite,
         /// <summary>
         ///
         /// </summary>
@@ -191,6 +203,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        Watermark,
+        /// <summary>
+        ///
+        /// </summary>
         WebhooksWrite,
         /// <summary>
         ///
@@ -208,6 +224,10 @@ namespace ElevenLabs
         ///
         /// </summary>
         WorkspaceMembersRemove,
+        /// <summary>
+        ///
+        /// </summary>
+        WorkspaceMembersUpdate,
         /// <summary>
         ///
         /// </summary>
@@ -232,6 +252,7 @@ namespace ElevenLabs
             {
                 PermissionType.AddVoiceFromVoiceLibrary => "add_voice_from_voice_library",
                 PermissionType.AgentsArchitect => "agents_architect",
+                PermissionType.AgentsEnvironmentVariablesWrite => "agents_environment_variables_write",
                 PermissionType.AudioIsolation => "audio_isolation",
                 PermissionType.AudioNativeRead => "audio_native_read",
                 PermissionType.AudioNativeWrite => "audio_native_write",
@@ -249,6 +270,8 @@ namespace ElevenLabs
                 PermissionType.ForcedAlignment => "forced_alignment",
                 PermissionType.GroupMembersManage => "group_members_manage",
                 PermissionType.ImageVideoGeneration => "image_video_generation",
+                PermissionType.LipsyncRead => "lipsync_read",
+                PermissionType.LipsyncWrite => "lipsync_write",
                 PermissionType.ModelsRead => "models_read",
                 PermissionType.ModelsWrite => "models_write",
                 PermissionType.MusicGeneration => "music_generation",
@@ -275,11 +298,13 @@ namespace ElevenLabs
                 PermissionType.VoiceGeneration => "voice_generation",
                 PermissionType.VoicesRead => "voices_read",
                 PermissionType.VoicesWrite => "voices_write",
+                PermissionType.Watermark => "watermark",
                 PermissionType.WebhooksWrite => "webhooks_write",
                 PermissionType.WorkspaceAnalyticsFullRead => "workspace_analytics_full_read",
                 PermissionType.WorkspaceMembersInvite => "workspace_members_invite",
                 PermissionType.WorkspaceMembersRead => "workspace_members_read",
                 PermissionType.WorkspaceMembersRemove => "workspace_members_remove",
+                PermissionType.WorkspaceMembersUpdate => "workspace_members_update",
                 PermissionType.WorkspaceRead => "workspace_read",
                 PermissionType.WorkspaceWrite => "workspace_write",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -294,6 +319,7 @@ namespace ElevenLabs
             {
                 "add_voice_from_voice_library" => PermissionType.AddVoiceFromVoiceLibrary,
                 "agents_architect" => PermissionType.AgentsArchitect,
+                "agents_environment_variables_write" => PermissionType.AgentsEnvironmentVariablesWrite,
                 "audio_isolation" => PermissionType.AudioIsolation,
                 "audio_native_read" => PermissionType.AudioNativeRead,
                 "audio_native_write" => PermissionType.AudioNativeWrite,
@@ -311,6 +337,8 @@ namespace ElevenLabs
                 "forced_alignment" => PermissionType.ForcedAlignment,
                 "group_members_manage" => PermissionType.GroupMembersManage,
                 "image_video_generation" => PermissionType.ImageVideoGeneration,
+                "lipsync_read" => PermissionType.LipsyncRead,
+                "lipsync_write" => PermissionType.LipsyncWrite,
                 "models_read" => PermissionType.ModelsRead,
                 "models_write" => PermissionType.ModelsWrite,
                 "music_generation" => PermissionType.MusicGeneration,
@@ -337,11 +365,13 @@ namespace ElevenLabs
                 "voice_generation" => PermissionType.VoiceGeneration,
                 "voices_read" => PermissionType.VoicesRead,
                 "voices_write" => PermissionType.VoicesWrite,
+                "watermark" => PermissionType.Watermark,
                 "webhooks_write" => PermissionType.WebhooksWrite,
                 "workspace_analytics_full_read" => PermissionType.WorkspaceAnalyticsFullRead,
                 "workspace_members_invite" => PermissionType.WorkspaceMembersInvite,
                 "workspace_members_read" => PermissionType.WorkspaceMembersRead,
                 "workspace_members_remove" => PermissionType.WorkspaceMembersRemove,
+                "workspace_members_update" => PermissionType.WorkspaceMembersUpdate,
                 "workspace_read" => PermissionType.WorkspaceRead,
                 "workspace_write" => PermissionType.WorkspaceWrite,
                 _ => null,

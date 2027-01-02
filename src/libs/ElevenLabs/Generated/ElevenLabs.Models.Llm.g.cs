@@ -111,6 +111,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        DeepseekV41Flash1214,
+        /// <summary>
+        ///
+        /// </summary>
         Gemini15Flash,
         /// <summary>
         ///
@@ -220,6 +224,18 @@ namespace ElevenLabs
         ///
         /// </summary>
         Gemini4Argon,
+        /// <summary>
+        ///
+        /// </summary>
+        Gemini4Hydrogen,
+        /// <summary>
+        ///
+        /// </summary>
+        Gemini4Neon,
+        /// <summary>
+        ///
+        /// </summary>
+        GeminiHelium,
         /// <summary>
         ///
         /// </summary>
@@ -419,15 +435,23 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        Gpt62Astra,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt62Sol,
+        /// <summary>
+        ///
+        /// </summary>
+        Gpt63Astra,
+        /// <summary>
+        ///
+        /// </summary>
         GptOss120b,
         /// <summary>
         ///
         /// </summary>
         GptOss20b,
-        /// <summary>
-        ///
-        /// </summary>
-        GrokBeta,
         /// <summary>
         ///
         /// </summary>
@@ -448,6 +472,10 @@ namespace ElevenLabs
         ///
         /// </summary>
         Qwen3635bA3b,
+        /// <summary>
+        ///
+        /// </summary>
+        Qwen435bA3b,
         /// <summary>
         ///
         /// </summary>
@@ -495,6 +523,7 @@ namespace ElevenLabs
                 Llm.ClaudeSonnet55 => "claude-sonnet-5-5",
                 Llm.CustomLlm => "custom-llm",
                 Llm.DeepseekV41Flash => "deepseek-v41-flash",
+                Llm.DeepseekV41Flash1214 => "deepseek-v41-flash-1214",
                 Llm.Gemini15Flash => "gemini-1.5-flash",
                 Llm.Gemini15Flash001 => "gemini-1.5-flash-001",
                 Llm.Gemini15Flash002 => "gemini-1.5-flash-002",
@@ -523,6 +552,9 @@ namespace ElevenLabs
                 Llm.Gemini37Flash => "gemini-3.7-flash",
                 Llm.Gemini38Flash => "gemini-3.8-flash",
                 Llm.Gemini4Argon => "gemini-4-argon",
+                Llm.Gemini4Hydrogen => "gemini-4-hydrogen",
+                Llm.Gemini4Neon => "gemini-4-neon",
+                Llm.GeminiHelium => "gemini-helium",
                 Llm.Glm45AirFp8 => "glm-45-air-fp8",
                 Llm.Glm52 => "glm-52",
                 Llm.Gpt35Turbo => "gpt-3.5-turbo",
@@ -572,14 +604,17 @@ namespace ElevenLabs
                 Llm.Gpt6Sol => "gpt-6-sol",
                 Llm.Gpt61Sol => "gpt-6.1-sol",
                 Llm.Gpt61Terra => "gpt-6.1-terra",
+                Llm.Gpt62Astra => "gpt-6.2-astra",
+                Llm.Gpt62Sol => "gpt-6.2-sol",
+                Llm.Gpt63Astra => "gpt-6.3-astra",
                 Llm.GptOss120b => "gpt-oss-120b",
                 Llm.GptOss20b => "gpt-oss-20b",
-                Llm.GrokBeta => "grok-beta",
                 Llm.Nemotron35SuperVlNvfp4 => "nemotron-35-super-vl-nvfp4",
                 Llm.Qwen330bA3b => "qwen3-30b-a3b",
                 Llm.Qwen34b => "qwen3-4b",
                 Llm.Qwen35397bA17b => "qwen35-397b-a17b",
                 Llm.Qwen3635bA3b => "qwen36-35b-a3b",
+                Llm.Qwen435bA3b => "qwen4-35b-a3b",
                 Llm.WattTool70b => "watt-tool-70b",
                 Llm.WattTool8b => "watt-tool-8b",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -617,6 +652,7 @@ namespace ElevenLabs
                 "claude-sonnet-5-5" => Llm.ClaudeSonnet55,
                 "custom-llm" => Llm.CustomLlm,
                 "deepseek-v41-flash" => Llm.DeepseekV41Flash,
+                "deepseek-v41-flash-1214" => Llm.DeepseekV41Flash1214,
                 "gemini-1.5-flash" => Llm.Gemini15Flash,
                 "gemini-1.5-flash-001" => Llm.Gemini15Flash001,
                 "gemini-1.5-flash-002" => Llm.Gemini15Flash002,
@@ -645,6 +681,9 @@ namespace ElevenLabs
                 "gemini-3.7-flash" => Llm.Gemini37Flash,
                 "gemini-3.8-flash" => Llm.Gemini38Flash,
                 "gemini-4-argon" => Llm.Gemini4Argon,
+                "gemini-4-hydrogen" => Llm.Gemini4Hydrogen,
+                "gemini-4-neon" => Llm.Gemini4Neon,
+                "gemini-helium" => Llm.GeminiHelium,
                 "glm-45-air-fp8" => Llm.Glm45AirFp8,
                 "glm-52" => Llm.Glm52,
                 "gpt-3.5-turbo" => Llm.Gpt35Turbo,
@@ -694,14 +733,17 @@ namespace ElevenLabs
                 "gpt-6-sol" => Llm.Gpt6Sol,
                 "gpt-6.1-sol" => Llm.Gpt61Sol,
                 "gpt-6.1-terra" => Llm.Gpt61Terra,
+                "gpt-6.2-astra" => Llm.Gpt62Astra,
+                "gpt-6.2-sol" => Llm.Gpt62Sol,
+                "gpt-6.3-astra" => Llm.Gpt63Astra,
                 "gpt-oss-120b" => Llm.GptOss120b,
                 "gpt-oss-20b" => Llm.GptOss20b,
-                "grok-beta" => Llm.GrokBeta,
                 "nemotron-35-super-vl-nvfp4" => Llm.Nemotron35SuperVlNvfp4,
                 "qwen3-30b-a3b" => Llm.Qwen330bA3b,
                 "qwen3-4b" => Llm.Qwen34b,
                 "qwen35-397b-a17b" => Llm.Qwen35397bA17b,
                 "qwen36-35b-a3b" => Llm.Qwen3635bA3b,
+                "qwen4-35b-a3b" => Llm.Qwen435bA3b,
                 "watt-tool-70b" => Llm.WattTool70b,
                 "watt-tool-8b" => Llm.WattTool8b,
                 _ => null,

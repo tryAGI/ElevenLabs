@@ -53,7 +53,7 @@ namespace ElevenLabs
         public global::ElevenLabs.AllowedValues? AllowedValues { get; set; }
 
         /// <summary>
-        /// DEPRECATED: use `allowed_values` instead. When set, the LLM provides the value but the runtime rejects any value not present in the list held by this dynamic variable (must be a JSON array such as ["ws_alpha", "ws_beta"]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
+        /// DEPRECATED: use `allowed_values` instead. When set, the LLM provides the value but the runtime rejects any value not held by this dynamic variable (a single value, or a JSON array such as ["ws_alpha", "ws_beta"]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("allowed_values_dynamic_variable")]
         [global::System.Obsolete("This property marked as deprecated.")]
@@ -83,7 +83,7 @@ namespace ElevenLabs
         /// LLM model to use for this analysis item. If not set, uses agent's analysis_llm default.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("llm")]
-        public global::ElevenLabs.Llm? Llm { get; set; }
+        public global::ElevenLabs.AnalysisLLM? Llm { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -137,7 +137,7 @@ namespace ElevenLabs
             global::ElevenLabs.AnyOf<string, int?, double?, bool?>? constantValue,
             bool? isOmitted,
             string? name,
-            global::ElevenLabs.Llm? llm)
+            global::ElevenLabs.AnalysisLLM? llm)
         {
             this.Type = type;
             this.Description = description;

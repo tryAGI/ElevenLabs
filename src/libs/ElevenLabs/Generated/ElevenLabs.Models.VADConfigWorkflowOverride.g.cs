@@ -4,7 +4,7 @@
 namespace ElevenLabs
 {
     /// <summary>
-    /// Example: {"background_voice_detection":false}
+    /// Example: {"background_voice_detection":true}
     /// </summary>
     public sealed partial class VADConfigWorkflowOverride
     {

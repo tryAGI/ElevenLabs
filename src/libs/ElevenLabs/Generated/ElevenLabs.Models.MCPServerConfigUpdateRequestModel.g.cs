@@ -61,6 +61,12 @@ namespace ElevenLabs
         public global::ElevenLabs.ToolExecutionMode? ExecutionMode { get; set; }
 
         /// <summary>
+        /// If set, changes how the agent receives large results from the tools of this MCP server.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("large_result_handling")]
+        public global::ElevenLabs.LargeResultHandling? LargeResultHandling { get; set; }
+
+        /// <summary>
         /// The maximum time in seconds to wait for each MCP tool call to complete.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("response_timeout_secs")]
@@ -124,6 +130,9 @@ namespace ElevenLabs
         /// <param name="executionMode">
         /// If set, overrides the server's execution_mode setting for this tool
         /// </param>
+        /// <param name="largeResultHandling">
+        /// If set, changes how the agent receives large results from the tools of this MCP server.
+        /// </param>
         /// <param name="responseTimeoutSecs">
         /// The maximum time in seconds to wait for each MCP tool call to complete.
         /// </param>
@@ -152,6 +161,7 @@ namespace ElevenLabs
             global::ElevenLabs.ToolCallSoundType? toolCallSound,
             global::ElevenLabs.ToolCallSoundBehavior? toolCallSoundBehavior,
             global::ElevenLabs.ToolExecutionMode? executionMode,
+            global::ElevenLabs.LargeResultHandling? largeResultHandling,
             int? responseTimeoutSecs,
             object? requestHeaders,
             object? requestMeta,
@@ -165,6 +175,7 @@ namespace ElevenLabs
             this.ToolCallSound = toolCallSound;
             this.ToolCallSoundBehavior = toolCallSoundBehavior;
             this.ExecutionMode = executionMode;
+            this.LargeResultHandling = largeResultHandling;
             this.ResponseTimeoutSecs = responseTimeoutSecs;
             this.RequestHeaders = requestHeaders;
             this.RequestMeta = requestMeta;

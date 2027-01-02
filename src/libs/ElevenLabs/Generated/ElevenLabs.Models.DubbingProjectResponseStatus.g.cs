@@ -4,30 +4,34 @@
 namespace ElevenLabs
 {
     /// <summary>
-    /// Lifecycle status of the project: `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, or `failed`. A project is never reported as `processing` — that value belongs to language targets.
+    /// Lifecycle status of the project: `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, `failed`, or `rejected` when content moderation flagged the source. A project is never reported as `processing` — that value belongs to language targets.
     /// </summary>
     public enum DubbingProjectResponseStatus
     {
         /// <summary>
-        /// `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, or `failed`. A project is never reported as `processing` — that value belongs to language targets.
+        /// `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, `failed`, or `rejected` when content moderation flagged the source. A project is never reported as `processing` — that value belongs to language targets.
         /// </summary>
         Failed,
         /// <summary>
-        /// `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, or `failed`. A project is never reported as `processing` — that value belongs to language targets.
+        /// `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, `failed`, or `rejected` when content moderation flagged the source. A project is never reported as `processing` — that value belongs to language targets.
         /// </summary>
         Preparing,
         /// <summary>
-        /// `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, or `failed`. A project is never reported as `processing` — that value belongs to language targets.
+        /// `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, `failed`, or `rejected` when content moderation flagged the source. A project is never reported as `processing` — that value belongs to language targets.
         /// </summary>
         Processing,
         /// <summary>
-        /// `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, or `failed`. A project is never reported as `processing` — that value belongs to language targets.
+        /// `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, `failed`, or `rejected` when content moderation flagged the source. A project is never reported as `processing` — that value belongs to language targets.
         /// </summary>
         Queued,
         /// <summary>
-        /// `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, or `failed`. A project is never reported as `processing` — that value belongs to language targets.
+        /// `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, `failed`, or `rejected` when content moderation flagged the source. A project is never reported as `processing` — that value belongs to language targets.
         /// </summary>
         Ready,
+        /// <summary>
+        /// `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, `failed`, or `rejected` when content moderation flagged the source. A project is never reported as `processing` — that value belongs to language targets.
+        /// </summary>
+        Rejected,
     }
 
     /// <summary>
@@ -47,6 +51,7 @@ namespace ElevenLabs
                 DubbingProjectResponseStatus.Processing => "processing",
                 DubbingProjectResponseStatus.Queued => "queued",
                 DubbingProjectResponseStatus.Ready => "ready",
+                DubbingProjectResponseStatus.Rejected => "rejected",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -62,6 +67,7 @@ namespace ElevenLabs
                 "processing" => DubbingProjectResponseStatus.Processing,
                 "queued" => DubbingProjectResponseStatus.Queued,
                 "ready" => DubbingProjectResponseStatus.Ready,
+                "rejected" => DubbingProjectResponseStatus.Rejected,
                 _ => null,
             };
         }

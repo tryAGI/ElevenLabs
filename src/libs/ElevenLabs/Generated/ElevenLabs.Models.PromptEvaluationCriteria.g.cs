@@ -55,7 +55,7 @@ namespace ElevenLabs
         /// LLM model to use for this evaluation criteria. If not set, uses agent's analysis_llm default.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("llm")]
-        public global::ElevenLabs.Llm? Llm { get; set; }
+        public global::ElevenLabs.AnalysisLLM? Llm { get; set; }
 
         /// <summary>
         /// How this criterion is scored. 'binary' resolves to success/failure/unknown. 'numeric_uniform' returns a number on the [0, max_score] scale which is normalized into the aggregate conversation success percentage.<br/>
@@ -130,7 +130,7 @@ namespace ElevenLabs
             string? type,
             bool? useKnowledgeBase,
             global::ElevenLabs.AnalysisScope? scope,
-            global::ElevenLabs.Llm? llm,
+            global::ElevenLabs.AnalysisLLM? llm,
             global::ElevenLabs.CriteriaScoringMode? scoringMode,
             int? maxScore,
             string? scoreInstructions)

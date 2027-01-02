@@ -35,6 +35,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        HumanVoice,
+        /// <summary>
+        ///
+        /// </summary>
         MedicalAndLegal,
         /// <summary>
         ///
@@ -71,6 +75,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        SyntheticVoice,
+        /// <summary>
+        ///
+        /// </summary>
         Violence,
         /// <summary>
         ///
@@ -96,6 +104,7 @@ namespace ElevenLabs
                 GuardrailType.HarassmentThreatening => "harassment_threatening",
                 GuardrailType.Hate => "hate",
                 GuardrailType.HateThreatening => "hate_threatening",
+                GuardrailType.HumanVoice => "human_voice",
                 GuardrailType.MedicalAndLegal => "medical_and_legal",
                 GuardrailType.Profanity => "profanity",
                 GuardrailType.PromptInjection => "prompt_injection",
@@ -105,6 +114,7 @@ namespace ElevenLabs
                 GuardrailType.SelfHarmIntent => "self_harm_intent",
                 GuardrailType.Sexual => "sexual",
                 GuardrailType.SexualMinors => "sexual_minors",
+                GuardrailType.SyntheticVoice => "synthetic_voice",
                 GuardrailType.Violence => "violence",
                 GuardrailType.ViolenceGraphic => "violence_graphic",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -123,6 +133,7 @@ namespace ElevenLabs
                 "harassment_threatening" => GuardrailType.HarassmentThreatening,
                 "hate" => GuardrailType.Hate,
                 "hate_threatening" => GuardrailType.HateThreatening,
+                "human_voice" => GuardrailType.HumanVoice,
                 "medical_and_legal" => GuardrailType.MedicalAndLegal,
                 "profanity" => GuardrailType.Profanity,
                 "prompt_injection" => GuardrailType.PromptInjection,
@@ -132,6 +143,7 @@ namespace ElevenLabs
                 "self_harm_intent" => GuardrailType.SelfHarmIntent,
                 "sexual" => GuardrailType.Sexual,
                 "sexual_minors" => GuardrailType.SexualMinors,
+                "synthetic_voice" => GuardrailType.SyntheticVoice,
                 "violence" => GuardrailType.Violence,
                 "violence_graphic" => GuardrailType.ViolenceGraphic,
                 _ => null,

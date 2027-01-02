@@ -86,6 +86,11 @@ namespace ElevenLabs
         public AudioNativeClient AudioNative { get; }
 
         /// <summary>
+        ///
+        /// </summary>
+        public ContentProvenanceClient ContentProvenance { get; }
+
+        /// <summary>
         /// Build and manage conversational AI agents (legacy tag — see also Agents Platform).
         /// </summary>
         public ConversationalAiClient ConversationalAi { get; }
@@ -94,6 +99,11 @@ namespace ElevenLabs
         ///
         /// </summary>
         public ConversationalAi2Client ConversationalAi2 { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public CustomerSupportClient CustomerSupport { get; }
 
         /// <summary>
         ///
@@ -124,6 +134,11 @@ namespace ElevenLabs
         ///
         /// </summary>
         public HistoryClient History { get; }
+
+        /// <summary>
+        /// Create and manage lipsync jobs, which re-render the speakers' lip movements in a video to match an audio track.
+        /// </summary>
+        public LipsyncClient Lipsync { get; }
 
         /// <summary>
         /// Access the different models of the platform.

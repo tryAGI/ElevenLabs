@@ -134,6 +134,12 @@ namespace ElevenLabs
         public global::ElevenLabs.ToolExecutionMode? ExecutionMode { get; set; }
 
         /// <summary>
+        /// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview and reads the parts it needs; with enabled false, it always gets the whole result. A new server that leaves this out gets enabled true. Applies to every tool from this MCP server unless overridden per tool.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("large_result_handling")]
+        public global::ElevenLabs.LargeResultHandling? LargeResultHandling { get; set; }
+
+        /// <summary>
         /// The maximum time in seconds to wait for each MCP tool call to complete. Must be between 5 and 300 seconds (inclusive).<br/>
         /// Default Value: 30
         /// </summary>
@@ -209,6 +215,9 @@ namespace ElevenLabs
         /// Determines when and how all tools from this MCP server execute: 'immediate' executes the tool right away when requested by the LLM, 'post_tool_speech' waits for the agent to finish speaking before executing, 'async' runs the tool in the background without blocking - best for long-running operations.<br/>
         /// Default Value: immediate
         /// </param>
+        /// <param name="largeResultHandling">
+        /// How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview and reads the parts it needs; with enabled false, it always gets the whole result. A new server that leaves this out gets enabled true. Applies to every tool from this MCP server unless overridden per tool.
+        /// </param>
         /// <param name="responseTimeoutSecs">
         /// The maximum time in seconds to wait for each MCP tool call to complete. Must be between 5 and 300 seconds (inclusive).<br/>
         /// Default Value: 30
@@ -239,6 +248,7 @@ namespace ElevenLabs
             global::ElevenLabs.ToolCallSoundType? toolCallSound,
             global::ElevenLabs.ToolCallSoundBehavior? toolCallSoundBehavior,
             global::ElevenLabs.ToolExecutionMode? executionMode,
+            global::ElevenLabs.LargeResultHandling? largeResultHandling,
             int? responseTimeoutSecs,
             global::System.Collections.Generic.IList<global::ElevenLabs.MCPToolConfigOverrideOutput>? toolConfigOverrides,
             bool? disableCompression)
@@ -258,6 +268,7 @@ namespace ElevenLabs
             this.ToolCallSound = toolCallSound;
             this.ToolCallSoundBehavior = toolCallSoundBehavior;
             this.ExecutionMode = executionMode;
+            this.LargeResultHandling = largeResultHandling;
             this.ResponseTimeoutSecs = responseTimeoutSecs;
             this.ToolConfigOverrides = toolConfigOverrides;
             this.DisableCompression = disableCompression;

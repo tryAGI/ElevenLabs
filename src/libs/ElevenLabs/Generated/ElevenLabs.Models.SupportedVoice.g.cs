@@ -71,6 +71,12 @@ namespace ElevenLabs
         public double? CloneStrength { get; set; }
 
         /// <summary>
+        /// Default Value: 0F
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("gain_db")]
+        public double? GainDb { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -89,6 +95,9 @@ namespace ElevenLabs
         /// <param name="speed"></param>
         /// <param name="similarityBoost"></param>
         /// <param name="cloneStrength"></param>
+        /// <param name="gainDb">
+        /// Default Value: 0F
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -102,7 +111,8 @@ namespace ElevenLabs
             double? stability,
             double? speed,
             double? similarityBoost,
-            double? cloneStrength)
+            double? cloneStrength,
+            double? gainDb)
         {
             this.Label = label ?? throw new global::System.ArgumentNullException(nameof(label));
             this.VoiceId = voiceId ?? throw new global::System.ArgumentNullException(nameof(voiceId));
@@ -114,6 +124,7 @@ namespace ElevenLabs
             this.Speed = speed;
             this.SimilarityBoost = similarityBoost;
             this.CloneStrength = cloneStrength;
+            this.GainDb = gainDb;
         }
 
         /// <summary>

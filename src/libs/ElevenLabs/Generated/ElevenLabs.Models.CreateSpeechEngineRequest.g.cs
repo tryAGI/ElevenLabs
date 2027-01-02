@@ -24,9 +24,9 @@ namespace ElevenLabs
 
         /// <summary>
         /// ASR configuration<br/>
-        /// Example: {"keywords":["hello","world"],"provider":"scribe_realtime","quality":"high","user_input_audio_format":"pcm_16000"}
+        /// Example: {"keywords":["hello","world"],"provider":"scribe_v3_live","quality":"high","user_input_audio_format":"pcm_16000"}
         /// </summary>
-        /// <example>{"keywords":["hello","world"],"provider":"scribe_realtime","quality":"high","user_input_audio_format":"pcm_16000"}</example>
+        /// <example>{"keywords":["hello","world"],"provider":"scribe_v3_live","quality":"high","user_input_audio_format":"pcm_16000"}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("asr")]
         public global::ElevenLabs.ASRConversationalConfig? Asr { get; set; }
 
@@ -48,9 +48,9 @@ namespace ElevenLabs
 
         /// <summary>
         /// Configuration for voice activity detection<br/>
-        /// Example: {"background_voice_detection":false}
+        /// Example: {"background_voice_detection":true}
         /// </summary>
-        /// <example>{"background_voice_detection":false}</example>
+        /// <example>{"background_voice_detection":true}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("vad")]
         public global::ElevenLabs.VADConfig? Vad { get; set; }
 
@@ -128,7 +128,7 @@ namespace ElevenLabs
         /// </param>
         /// <param name="asr">
         /// ASR configuration<br/>
-        /// Example: {"keywords":["hello","world"],"provider":"scribe_realtime","quality":"high","user_input_audio_format":"pcm_16000"}
+        /// Example: {"keywords":["hello","world"],"provider":"scribe_v3_live","quality":"high","user_input_audio_format":"pcm_16000"}
         /// </param>
         /// <param name="tts">
         /// TTS configuration<br/>
@@ -140,7 +140,7 @@ namespace ElevenLabs
         /// </param>
         /// <param name="vad">
         /// Configuration for voice activity detection<br/>
-        /// Example: {"background_voice_detection":false}
+        /// Example: {"background_voice_detection":true}
         /// </param>
         /// <param name="conversation">
         /// Conversation configuration (client events, etc.)<br/>

@@ -50,6 +50,19 @@ namespace ElevenLabs
         public string? ExternalId { get; set; }
 
         /// <summary>
+        /// Whether the segment is excluded from dubbing, keeping the source audio over its span. Set by an editor, or by the pipeline when it can't dub the segment.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
+        public bool? Disabled { get; set; }
+
+        /// <summary>
+        /// Why the pipeline is holding the segment disabled, or null if it is not. `licensed_lyrics`: the segment matched licensed music and cannot be enabled. New reasons may be added, so treat an unrecognized value as a hold.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("disabled_reason")]
+        public string? DisabledReason { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -76,6 +89,13 @@ namespace ElevenLabs
         /// <param name="externalId">
         /// The caller-supplied external ID for this segment, if one was provided.
         /// </param>
+        /// <param name="disabled">
+        /// Whether the segment is excluded from dubbing, keeping the source audio over its span. Set by an editor, or by the pipeline when it can't dub the segment.<br/>
+        /// Default Value: false
+        /// </param>
+        /// <param name="disabledReason">
+        /// Why the pipeline is holding the segment disabled, or null if it is not. `licensed_lyrics`: the segment matched licensed music and cannot be enabled. New reasons may be added, so treat an unrecognized value as a hold.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -85,7 +105,9 @@ namespace ElevenLabs
             string speakerId,
             double startS,
             double endS,
-            string? externalId)
+            string? externalId,
+            bool? disabled,
+            string? disabledReason)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));
@@ -93,6 +115,8 @@ namespace ElevenLabs
             this.StartS = startS;
             this.EndS = endS;
             this.ExternalId = externalId;
+            this.Disabled = disabled;
+            this.DisabledReason = disabledReason;
         }
 
         /// <summary>

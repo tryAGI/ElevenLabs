@@ -16,6 +16,12 @@ namespace ElevenLabs
         public string Type { get; set; } = "tool";
 
         /// <summary>
+        /// Human-readable label for the node used throughout the UI.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("label")]
+        public string? Label { get; set; }
+
+        /// <summary>
         /// Position of the node in the workflow.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("position")]
@@ -54,6 +60,9 @@ namespace ElevenLabs
         /// <param name="tools">
         /// List of tools to execute in parallel. The entire node is considered successful if all tools are executed successfully.
         /// </param>
+        /// <param name="label">
+        /// Human-readable label for the node used throughout the UI.
+        /// </param>
         /// <param name="type">
         /// Default Value: tool
         /// </param>
@@ -64,9 +73,11 @@ namespace ElevenLabs
             global::ElevenLabs.PositionOutput position,
             global::System.Collections.Generic.IList<string> edgeOrder,
             global::System.Collections.Generic.IList<global::ElevenLabs.WorkflowToolLocator> tools,
+            string? label,
             string type = "tool")
         {
             this.Type = type;
+            this.Label = label;
             this.Position = position ?? throw new global::System.ArgumentNullException(nameof(position));
             this.EdgeOrder = edgeOrder ?? throw new global::System.ArgumentNullException(nameof(edgeOrder));
             this.Tools = tools ?? throw new global::System.ArgumentNullException(nameof(tools));
