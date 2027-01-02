@@ -21,7 +21,7 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.RealtimeConversationGroupsResponseModel> ListConversationGroupsAsync(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationGroupsResponseModel> ListConversationGroupsAsync(
             int? pageSize = default,
             string? search = default,
             string? cursor = default,
@@ -44,7 +44,7 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.RealtimeConversationGroupsResponseModel>> ListConversationGroupsAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ConversationGroupsResponseModel>> ListConversationGroupsAsResponseAsync(
             int? pageSize = default,
             string? search = default,
             string? cursor = default,
@@ -52,7 +52,7 @@ namespace ElevenLabs
             global::System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Wraps ListConversationGroupsAsync as an IAsyncEnumerable&lt;global::ElevenLabs.RealtimeConversationGroupResponseModel&gt; that auto-pages over the response.
+        /// Wraps ListConversationGroupsAsync as an IAsyncEnumerable&lt;global::ElevenLabs.ConversationGroupResponseModel&gt; that auto-pages over the response.
         /// </summary>
         /// <param name="pageSize">
         /// How many conversation groups to return. Can not exceed 100.<br/>
@@ -63,7 +63,7 @@ namespace ElevenLabs
         /// </param>
         /// <param name="cursor">Initial cursor to start enumerating from. Defaults to null (first page).</param>
         /// <param name="cancellationToken"></param>
-        global::System.Collections.Generic.IAsyncEnumerable<global::ElevenLabs.RealtimeConversationGroupResponseModel> ListConversationGroupsAutoPagingAsync(
+        global::System.Collections.Generic.IAsyncEnumerable<global::ElevenLabs.ConversationGroupResponseModel> ListConversationGroupsAutoPagingAsync(
               int? pageSize = default,
             string? search = default,
             string? cursor = null,

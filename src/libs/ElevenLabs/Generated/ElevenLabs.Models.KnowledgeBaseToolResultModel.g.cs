@@ -34,6 +34,12 @@ namespace ElevenLabs
         public string? Message { get; set; }
 
         /// <summary>
+        /// Document content returned by the cat and keyword strategies.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("entries")]
+        public global::System.Collections.Generic.IList<global::ElevenLabs.EntriesVariant1Item>? Entries { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -54,6 +60,9 @@ namespace ElevenLabs
         /// <param name="message">
         /// Default Value: Referenced knowledge base.
         /// </param>
+        /// <param name="entries">
+        /// Document content returned by the cat and keyword strategies.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -61,12 +70,14 @@ namespace ElevenLabs
             string? resultType,
             global::ElevenLabs.KnowledgeBaseToolStatus? status,
             int? chunkCount,
-            string? message)
+            string? message,
+            global::System.Collections.Generic.IList<global::ElevenLabs.EntriesVariant1Item>? entries)
         {
             this.ResultType = resultType;
             this.Status = status;
             this.ChunkCount = chunkCount;
             this.Message = message;
+            this.Entries = entries;
         }
 
         /// <summary>

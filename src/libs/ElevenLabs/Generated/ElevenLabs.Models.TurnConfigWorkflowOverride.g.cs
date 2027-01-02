@@ -63,7 +63,7 @@ namespace ElevenLabs
         public global::ElevenLabs.TurnModel? TurnModel { get; set; }
 
         /// <summary>
-        /// List of terms that should not trigger an interruption when spoken by the user (e.g. 'gotcha', 'understood'). Uses case-insensitive exact matching.
+        /// Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing "okay" and "got it" matches "Okay, got it."
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("interruption_ignore_terms")]
         public global::System.Collections.Generic.IList<string>? InterruptionIgnoreTerms { get; set; }
@@ -135,7 +135,7 @@ namespace ElevenLabs
         /// Version of the turn detection model to use.
         /// </param>
         /// <param name="interruptionIgnoreTerms">
-        /// List of terms that should not trigger an interruption when spoken by the user (e.g. 'gotcha', 'understood'). Uses case-insensitive exact matching.
+        /// Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing "okay" and "got it" matches "Okay, got it."
         /// </param>
         /// <param name="interruptionIgnoreTermLanguages">
         /// Language codes for which preset ignore-term categories have been activated. Stored explicitly so display is not inferred from term overlap.

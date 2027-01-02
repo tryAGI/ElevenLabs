@@ -35,6 +35,13 @@ namespace ElevenLabs
         public required string ProcedureName { get; set; }
 
         /// <summary>
+        /// Default Value: continue
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("completion_behavior")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.EndProcedureCompletionBehaviorJsonConverter))]
+        public global::ElevenLabs.EndProcedureCompletionBehavior? CompletionBehavior { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("message")]
@@ -57,6 +64,9 @@ namespace ElevenLabs
         /// <param name="status">
         /// Default Value: success
         /// </param>
+        /// <param name="completionBehavior">
+        /// Default Value: continue
+        /// </param>
         /// <param name="message"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -66,12 +76,14 @@ namespace ElevenLabs
             string procedureName,
             string? resultType,
             string? status,
+            global::ElevenLabs.EndProcedureCompletionBehavior? completionBehavior,
             string? message)
         {
             this.ResultType = resultType;
             this.Status = status;
             this.ProcedureId = procedureId ?? throw new global::System.ArgumentNullException(nameof(procedureId));
             this.ProcedureName = procedureName ?? throw new global::System.ArgumentNullException(nameof(procedureName));
+            this.CompletionBehavior = completionBehavior;
             this.Message = message;
         }
 

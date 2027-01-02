@@ -51,6 +51,12 @@ namespace ElevenLabs
         public double? CloneStrength { get; set; }
 
         /// <summary>
+        /// The gain in dB for generated speech
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("gain_db")]
+        public double? GainDb { get; set; }
+
+        /// <summary>
         /// The pronunciation dictionary locators
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("pronunciation_dictionary_locators")]
@@ -86,6 +92,9 @@ namespace ElevenLabs
         /// <param name="cloneStrength">
         /// The clone strength for generated speech
         /// </param>
+        /// <param name="gainDb">
+        /// The gain in dB for generated speech
+        /// </param>
         /// <param name="pronunciationDictionaryLocators">
         /// The pronunciation dictionary locators
         /// </param>
@@ -100,6 +109,7 @@ namespace ElevenLabs
             double? speed,
             double? similarityBoost,
             double? cloneStrength,
+            double? gainDb,
             global::System.Collections.Generic.IList<global::ElevenLabs.PydanticPronunciationDictionaryVersionLocator>? pronunciationDictionaryLocators)
         {
             this.ModelId = modelId;
@@ -109,6 +119,7 @@ namespace ElevenLabs
             this.Speed = speed;
             this.SimilarityBoost = similarityBoost;
             this.CloneStrength = cloneStrength;
+            this.GainDb = gainDb;
             this.PronunciationDictionaryLocators = pronunciationDictionaryLocators;
         }
 

@@ -16,7 +16,7 @@ namespace ElevenLabs
         public required string ProjectId { get; set; }
 
         /// <summary>
-        /// Lifecycle status of the project: `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, or `failed`. A project is never reported as `processing` — that value belongs to language targets.
+        /// Lifecycle status of the project: `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, `failed`, or `rejected` when content moderation flagged the source. A project is never reported as `processing` — that value belongs to language targets.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.DubbingProjectResponseStatusJsonConverter))]
@@ -78,7 +78,14 @@ namespace ElevenLabs
         /// Non-fatal conditions raised while preparing the source, empty when there are none. Reflects the latest preparation. Conditions raised while dubbing a particular language are reported on that language instead.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("warnings")]
-        public global::System.Collections.Generic.IList<global::ElevenLabs.VoicesNotPermittedWarning>? Warnings { get; set; }
+        public global::System.Collections.Generic.IList<global::ElevenLabs.WarningsItem>? Warnings { get; set; }
+
+        /// <summary>
+        /// Whether languages added to this project default to dubbing every speaker with a library voice instead of a clone of their own.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("disable_voice_cloning")]
+        public bool? DisableVoiceCloning { get; set; }
 
         /// <summary>
         /// When the project was created.
@@ -107,7 +114,7 @@ namespace ElevenLabs
         /// Unique identifier of the dubbing project.
         /// </param>
         /// <param name="status">
-        /// Lifecycle status of the project: `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, or `failed`. A project is never reported as `processing` — that value belongs to language targets.
+        /// Lifecycle status of the project: `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, `failed`, or `rejected` when content moderation flagged the source. A project is never reported as `processing` — that value belongs to language targets.
         /// </param>
         /// <param name="revision">
         /// Monotonic counter incremented whenever the source transcript is edited (segment add/edit/delete).
@@ -144,6 +151,10 @@ namespace ElevenLabs
         /// <param name="warnings">
         /// Non-fatal conditions raised while preparing the source, empty when there are none. Reflects the latest preparation. Conditions raised while dubbing a particular language are reported on that language instead.
         /// </param>
+        /// <param name="disableVoiceCloning">
+        /// Whether languages added to this project default to dubbing every speaker with a library voice instead of a clone of their own.<br/>
+        /// Default Value: false
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -160,7 +171,8 @@ namespace ElevenLabs
             global::System.Collections.Generic.IList<string>? languageIds,
             global::System.Collections.Generic.IList<string>? webhookIds,
             global::ElevenLabs.DubbingError? error,
-            global::System.Collections.Generic.IList<global::ElevenLabs.VoicesNotPermittedWarning>? warnings)
+            global::System.Collections.Generic.IList<global::ElevenLabs.WarningsItem>? warnings,
+            bool? disableVoiceCloning)
         {
             this.ProjectId = projectId ?? throw new global::System.ArgumentNullException(nameof(projectId));
             this.Status = status;
@@ -173,6 +185,7 @@ namespace ElevenLabs
             this.Revision = revision;
             this.Error = error;
             this.Warnings = warnings;
+            this.DisableVoiceCloning = disableVoiceCloning;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
         }

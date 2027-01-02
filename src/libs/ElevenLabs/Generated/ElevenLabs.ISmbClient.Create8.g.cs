@@ -15,10 +15,10 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.SMBPhoneAssignmentDBModel> Create8Async(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.ReceptionPhoneAssignment> Create8Async(
+            string xiWorkspaceId,
 
             global::ElevenLabs.CreatePhoneAssignmentRequest request,
-            string? xiWorkspaceId = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -32,10 +32,10 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.SMBPhoneAssignmentDBModel>> Create8AsResponseAsync(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ReceptionPhoneAssignment>> Create8AsResponseAsync(
+            string xiWorkspaceId,
 
             global::ElevenLabs.CreatePhoneAssignmentRequest request,
-            string? xiWorkspaceId = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -49,7 +49,7 @@ namespace ElevenLabs
         /// The receptionist that answers calls to the number.
         /// </param>
         /// <param name="areaCodes">
-        /// Preferred US or Canadian area codes, e.g. `["415", "628"]`. Codes outside the business's country are ignored, and any number is given when none of these is available.
+        /// Preferred area codes, e.g. `["415", "628"]`. In the US and Canada, codes outside the business's country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. `["020"]` for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address's own area, or where numbers have no area.
         /// </param>
         /// <param name="numberType">
         /// Local or mobile, in a country that requires paperwork before a number takes calls. Leave unset to try mobile first. Ignored in the US and Canada.
@@ -60,9 +60,9 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.SMBPhoneAssignmentDBModel> Create8Async(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.ReceptionPhoneAssignment> Create8Async(
+            string xiWorkspaceId,
             string customerFacingAgentId,
-            string? xiWorkspaceId = default,
             global::System.Collections.Generic.IList<string>? areaCodes = default,
             global::ElevenLabs.ApplicationNumberType? numberType = default,
             string? idempotencyKey = default,

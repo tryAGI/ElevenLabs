@@ -16,7 +16,7 @@ namespace ElevenLabs
         public int? AgentConcurrencyLimit { get; set; }
 
         /// <summary>
-        /// The maximum number of conversations per day<br/>
+        /// The maximum number of conversations per day. -1 indicates that there is no maximum<br/>
         /// Default Value: 100000
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("daily_limit")]
@@ -43,7 +43,7 @@ namespace ElevenLabs
         /// Default Value: -1
         /// </param>
         /// <param name="dailyLimit">
-        /// The maximum number of conversations per day<br/>
+        /// The maximum number of conversations per day. -1 indicates that there is no maximum<br/>
         /// Default Value: 100000
         /// </param>
         /// <param name="burstingEnabled">

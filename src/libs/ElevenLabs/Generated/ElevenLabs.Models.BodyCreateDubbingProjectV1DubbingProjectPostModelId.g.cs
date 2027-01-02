@@ -16,6 +16,10 @@ namespace ElevenLabs
         ///
         /// </summary>
         DubbingV2,
+        /// <summary>
+        ///
+        /// </summary>
+        DubbingV25,
     }
 
     /// <summary>
@@ -32,6 +36,7 @@ namespace ElevenLabs
             {
                 BodyCreateDubbingProjectV1DubbingProjectPostModelId.DubbingV1 => "dubbing_v1",
                 BodyCreateDubbingProjectV1DubbingProjectPostModelId.DubbingV2 => "dubbing_v2",
+                BodyCreateDubbingProjectV1DubbingProjectPostModelId.DubbingV25 => "dubbing_v2.5",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -44,6 +49,7 @@ namespace ElevenLabs
             {
                 "dubbing_v1" => BodyCreateDubbingProjectV1DubbingProjectPostModelId.DubbingV1,
                 "dubbing_v2" => BodyCreateDubbingProjectV1DubbingProjectPostModelId.DubbingV2,
+                "dubbing_v2.5" => BodyCreateDubbingProjectV1DubbingProjectPostModelId.DubbingV25,
                 _ => null,
             };
         }

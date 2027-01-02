@@ -12,16 +12,15 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public global::ElevenLabs.PromptAgentAPIModelWorkflowOverrideInputToolsVariant1ItemDiscriminatorType? Type { get; }
+        public global::ElevenLabs.PermittedPromptAgentAPIModelToolsVariant1ItemDiscriminatorType? Type { get; }
 
         /// <summary>
-        /// A webhook tool is a tool that calls an external webhook from our server<br/>
         /// Example: {"response_timeout_secs":20,"type":"webhook"}
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::ElevenLabs.WebhookToolConfigInput? Webhook { get; init; }
+        public global::ElevenLabs.PermittedWebhookToolConfig? Webhook { get; init; }
 #else
-        public global::ElevenLabs.WebhookToolConfigInput? Webhook { get; }
+        public global::ElevenLabs.PermittedWebhookToolConfig? Webhook { get; }
 #endif
 
         /// <summary>
@@ -39,7 +38,7 @@ namespace ElevenLabs
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::ElevenLabs.WebhookToolConfigInput? value)
+            out global::ElevenLabs.PermittedWebhookToolConfig? value)
         {
             value = Webhook;
             return IsWebhook;
@@ -48,18 +47,17 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public global::ElevenLabs.WebhookToolConfigInput PickWebhook() => Webhook is { } value
+        public global::ElevenLabs.PermittedWebhookToolConfig PickWebhook() => Webhook is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Webhook' but the value was {ToString()}.");
 
         /// <summary>
-        /// A client tool is one that sends an event to the user's client to trigger something client side<br/>
         /// Example: {"expects_response":false,"type":"client"}
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::ElevenLabs.ClientToolConfigInput? Client { get; init; }
+        public global::ElevenLabs.PermittedClientToolConfig? Client { get; init; }
 #else
-        public global::ElevenLabs.ClientToolConfigInput? Client { get; }
+        public global::ElevenLabs.PermittedClientToolConfig? Client { get; }
 #endif
 
         /// <summary>
@@ -77,7 +75,7 @@ namespace ElevenLabs
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::ElevenLabs.ClientToolConfigInput? value)
+            out global::ElevenLabs.PermittedClientToolConfig? value)
         {
             value = Client;
             return IsClient;
@@ -86,17 +84,17 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public global::ElevenLabs.ClientToolConfigInput PickClient() => Client is { } value
+        public global::ElevenLabs.PermittedClientToolConfig PickClient() => Client is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Client' but the value was {ToString()}.");
 
         /// <summary>
-        /// A system tool is a tool that is used to call a system method in the server
+        ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::ElevenLabs.SystemToolConfigInput? System { get; init; }
+        public global::ElevenLabs.PermittedSystemToolConfig? System { get; init; }
 #else
-        public global::ElevenLabs.SystemToolConfigInput? System { get; }
+        public global::ElevenLabs.PermittedSystemToolConfig? System { get; }
 #endif
 
         /// <summary>
@@ -114,7 +112,7 @@ namespace ElevenLabs
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::ElevenLabs.SystemToolConfigInput? value)
+            out global::ElevenLabs.PermittedSystemToolConfig? value)
         {
             value = System;
             return IsSystem;
@@ -123,7 +121,7 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public global::ElevenLabs.SystemToolConfigInput PickSystem() => System is { } value
+        public global::ElevenLabs.PermittedSystemToolConfig PickSystem() => System is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'System' but the value was {ToString()}.");
 
@@ -131,9 +129,9 @@ namespace ElevenLabs
         /// An MCP tool configuration that can be used to call MCP servers
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::ElevenLabs.MCPToolConfigInput? Mcp { get; init; }
+        public global::ElevenLabs.MCPToolConfigOutput? Mcp { get; init; }
 #else
-        public global::ElevenLabs.MCPToolConfigInput? Mcp { get; }
+        public global::ElevenLabs.MCPToolConfigOutput? Mcp { get; }
 #endif
 
         /// <summary>
@@ -151,7 +149,7 @@ namespace ElevenLabs
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::ElevenLabs.MCPToolConfigInput? value)
+            out global::ElevenLabs.MCPToolConfigOutput? value)
         {
             value = Mcp;
             return IsMcp;
@@ -160,7 +158,7 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public global::ElevenLabs.MCPToolConfigInput PickMcp() => Mcp is { } value
+        public global::ElevenLabs.MCPToolConfigOutput PickMcp() => Mcp is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Mcp' but the value was {ToString()}.");
 
@@ -168,9 +166,9 @@ namespace ElevenLabs
         ///
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::ElevenLabs.ApiIntegrationWebhookToolConfigInput? ApiIntegrationWebhook { get; init; }
+        public global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig? ApiIntegrationWebhook { get; init; }
 #else
-        public global::ElevenLabs.ApiIntegrationWebhookToolConfigInput? ApiIntegrationWebhook { get; }
+        public global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig? ApiIntegrationWebhook { get; }
 #endif
 
         /// <summary>
@@ -188,7 +186,7 @@ namespace ElevenLabs
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::ElevenLabs.ApiIntegrationWebhookToolConfigInput? value)
+            out global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig? value)
         {
             value = ApiIntegrationWebhook;
             return IsApiIntegrationWebhook;
@@ -197,7 +195,7 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public global::ElevenLabs.ApiIntegrationWebhookToolConfigInput PickApiIntegrationWebhook() => ApiIntegrationWebhook is { } value
+        public global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig PickApiIntegrationWebhook() => ApiIntegrationWebhook is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ApiIntegrationWebhook' but the value was {ToString()}.");
 
@@ -240,17 +238,17 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator ToolsVariant1Item(global::ElevenLabs.WebhookToolConfigInput value) => new ToolsVariant1Item((global::ElevenLabs.WebhookToolConfigInput?)value);
+        public static implicit operator ToolsVariant1Item(global::ElevenLabs.PermittedWebhookToolConfig value) => new ToolsVariant1Item((global::ElevenLabs.PermittedWebhookToolConfig?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::ElevenLabs.WebhookToolConfigInput?(ToolsVariant1Item @this) => @this.Webhook;
+        public static implicit operator global::ElevenLabs.PermittedWebhookToolConfig?(ToolsVariant1Item @this) => @this.Webhook;
 
         /// <summary>
         ///
         /// </summary>
-        public ToolsVariant1Item(global::ElevenLabs.WebhookToolConfigInput? value)
+        public ToolsVariant1Item(global::ElevenLabs.PermittedWebhookToolConfig? value)
         {
             Webhook = value;
         }
@@ -258,22 +256,22 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public static ToolsVariant1Item FromWebhook(global::ElevenLabs.WebhookToolConfigInput? value) => new ToolsVariant1Item(value);
+        public static ToolsVariant1Item FromWebhook(global::ElevenLabs.PermittedWebhookToolConfig? value) => new ToolsVariant1Item(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator ToolsVariant1Item(global::ElevenLabs.ClientToolConfigInput value) => new ToolsVariant1Item((global::ElevenLabs.ClientToolConfigInput?)value);
+        public static implicit operator ToolsVariant1Item(global::ElevenLabs.PermittedClientToolConfig value) => new ToolsVariant1Item((global::ElevenLabs.PermittedClientToolConfig?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::ElevenLabs.ClientToolConfigInput?(ToolsVariant1Item @this) => @this.Client;
+        public static implicit operator global::ElevenLabs.PermittedClientToolConfig?(ToolsVariant1Item @this) => @this.Client;
 
         /// <summary>
         ///
         /// </summary>
-        public ToolsVariant1Item(global::ElevenLabs.ClientToolConfigInput? value)
+        public ToolsVariant1Item(global::ElevenLabs.PermittedClientToolConfig? value)
         {
             Client = value;
         }
@@ -281,22 +279,22 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public static ToolsVariant1Item FromClient(global::ElevenLabs.ClientToolConfigInput? value) => new ToolsVariant1Item(value);
+        public static ToolsVariant1Item FromClient(global::ElevenLabs.PermittedClientToolConfig? value) => new ToolsVariant1Item(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator ToolsVariant1Item(global::ElevenLabs.SystemToolConfigInput value) => new ToolsVariant1Item((global::ElevenLabs.SystemToolConfigInput?)value);
+        public static implicit operator ToolsVariant1Item(global::ElevenLabs.PermittedSystemToolConfig value) => new ToolsVariant1Item((global::ElevenLabs.PermittedSystemToolConfig?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::ElevenLabs.SystemToolConfigInput?(ToolsVariant1Item @this) => @this.System;
+        public static implicit operator global::ElevenLabs.PermittedSystemToolConfig?(ToolsVariant1Item @this) => @this.System;
 
         /// <summary>
         ///
         /// </summary>
-        public ToolsVariant1Item(global::ElevenLabs.SystemToolConfigInput? value)
+        public ToolsVariant1Item(global::ElevenLabs.PermittedSystemToolConfig? value)
         {
             System = value;
         }
@@ -304,22 +302,22 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public static ToolsVariant1Item FromSystem(global::ElevenLabs.SystemToolConfigInput? value) => new ToolsVariant1Item(value);
+        public static ToolsVariant1Item FromSystem(global::ElevenLabs.PermittedSystemToolConfig? value) => new ToolsVariant1Item(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator ToolsVariant1Item(global::ElevenLabs.MCPToolConfigInput value) => new ToolsVariant1Item((global::ElevenLabs.MCPToolConfigInput?)value);
+        public static implicit operator ToolsVariant1Item(global::ElevenLabs.MCPToolConfigOutput value) => new ToolsVariant1Item((global::ElevenLabs.MCPToolConfigOutput?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::ElevenLabs.MCPToolConfigInput?(ToolsVariant1Item @this) => @this.Mcp;
+        public static implicit operator global::ElevenLabs.MCPToolConfigOutput?(ToolsVariant1Item @this) => @this.Mcp;
 
         /// <summary>
         ///
         /// </summary>
-        public ToolsVariant1Item(global::ElevenLabs.MCPToolConfigInput? value)
+        public ToolsVariant1Item(global::ElevenLabs.MCPToolConfigOutput? value)
         {
             Mcp = value;
         }
@@ -327,22 +325,22 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public static ToolsVariant1Item FromMcp(global::ElevenLabs.MCPToolConfigInput? value) => new ToolsVariant1Item(value);
+        public static ToolsVariant1Item FromMcp(global::ElevenLabs.MCPToolConfigOutput? value) => new ToolsVariant1Item(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator ToolsVariant1Item(global::ElevenLabs.ApiIntegrationWebhookToolConfigInput value) => new ToolsVariant1Item((global::ElevenLabs.ApiIntegrationWebhookToolConfigInput?)value);
+        public static implicit operator ToolsVariant1Item(global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig value) => new ToolsVariant1Item((global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::ElevenLabs.ApiIntegrationWebhookToolConfigInput?(ToolsVariant1Item @this) => @this.ApiIntegrationWebhook;
+        public static implicit operator global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig?(ToolsVariant1Item @this) => @this.ApiIntegrationWebhook;
 
         /// <summary>
         ///
         /// </summary>
-        public ToolsVariant1Item(global::ElevenLabs.ApiIntegrationWebhookToolConfigInput? value)
+        public ToolsVariant1Item(global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig? value)
         {
             ApiIntegrationWebhook = value;
         }
@@ -350,7 +348,7 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
-        public static ToolsVariant1Item FromApiIntegrationWebhook(global::ElevenLabs.ApiIntegrationWebhookToolConfigInput? value) => new ToolsVariant1Item(value);
+        public static ToolsVariant1Item FromApiIntegrationWebhook(global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig? value) => new ToolsVariant1Item(value);
 
         /// <summary>
         ///
@@ -379,12 +377,12 @@ namespace ElevenLabs
         ///
         /// </summary>
         public ToolsVariant1Item(
-            global::ElevenLabs.PromptAgentAPIModelWorkflowOverrideInputToolsVariant1ItemDiscriminatorType? type,
-            global::ElevenLabs.WebhookToolConfigInput? webhook,
-            global::ElevenLabs.ClientToolConfigInput? client,
-            global::ElevenLabs.SystemToolConfigInput? system,
-            global::ElevenLabs.MCPToolConfigInput? mcp,
-            global::ElevenLabs.ApiIntegrationWebhookToolConfigInput? apiIntegrationWebhook,
+            global::ElevenLabs.PermittedPromptAgentAPIModelToolsVariant1ItemDiscriminatorType? type,
+            global::ElevenLabs.PermittedWebhookToolConfig? webhook,
+            global::ElevenLabs.PermittedClientToolConfig? client,
+            global::ElevenLabs.PermittedSystemToolConfig? system,
+            global::ElevenLabs.MCPToolConfigOutput? mcp,
+            global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig? apiIntegrationWebhook,
             global::ElevenLabs.SMBToolConfig? smb
             )
         {
@@ -434,11 +432,11 @@ namespace ElevenLabs
         ///
         /// </summary>
         public TResult? Match<TResult>(
-            global::System.Func<global::ElevenLabs.WebhookToolConfigInput, TResult>? webhook = null,
-            global::System.Func<global::ElevenLabs.ClientToolConfigInput, TResult>? client = null,
-            global::System.Func<global::ElevenLabs.SystemToolConfigInput, TResult>? system = null,
-            global::System.Func<global::ElevenLabs.MCPToolConfigInput, TResult>? mcp = null,
-            global::System.Func<global::ElevenLabs.ApiIntegrationWebhookToolConfigInput, TResult>? apiIntegrationWebhook = null,
+            global::System.Func<global::ElevenLabs.PermittedWebhookToolConfig, TResult>? webhook = null,
+            global::System.Func<global::ElevenLabs.PermittedClientToolConfig, TResult>? client = null,
+            global::System.Func<global::ElevenLabs.PermittedSystemToolConfig, TResult>? system = null,
+            global::System.Func<global::ElevenLabs.MCPToolConfigOutput, TResult>? mcp = null,
+            global::System.Func<global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig, TResult>? apiIntegrationWebhook = null,
             global::System.Func<global::ElevenLabs.SMBToolConfig, TResult>? smb = null,
             bool validate = true)
         {
@@ -479,15 +477,15 @@ namespace ElevenLabs
         ///
         /// </summary>
         public void Match(
-            global::System.Action<global::ElevenLabs.WebhookToolConfigInput>? webhook = null,
+            global::System.Action<global::ElevenLabs.PermittedWebhookToolConfig>? webhook = null,
 
-            global::System.Action<global::ElevenLabs.ClientToolConfigInput>? client = null,
+            global::System.Action<global::ElevenLabs.PermittedClientToolConfig>? client = null,
 
-            global::System.Action<global::ElevenLabs.SystemToolConfigInput>? system = null,
+            global::System.Action<global::ElevenLabs.PermittedSystemToolConfig>? system = null,
 
-            global::System.Action<global::ElevenLabs.MCPToolConfigInput>? mcp = null,
+            global::System.Action<global::ElevenLabs.MCPToolConfigOutput>? mcp = null,
 
-            global::System.Action<global::ElevenLabs.ApiIntegrationWebhookToolConfigInput>? apiIntegrationWebhook = null,
+            global::System.Action<global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig>? apiIntegrationWebhook = null,
 
             global::System.Action<global::ElevenLabs.SMBToolConfig>? smb = null,
             bool validate = true)
@@ -527,11 +525,11 @@ namespace ElevenLabs
         ///
         /// </summary>
         public void Switch(
-            global::System.Action<global::ElevenLabs.WebhookToolConfigInput>? webhook = null,
-            global::System.Action<global::ElevenLabs.ClientToolConfigInput>? client = null,
-            global::System.Action<global::ElevenLabs.SystemToolConfigInput>? system = null,
-            global::System.Action<global::ElevenLabs.MCPToolConfigInput>? mcp = null,
-            global::System.Action<global::ElevenLabs.ApiIntegrationWebhookToolConfigInput>? apiIntegrationWebhook = null,
+            global::System.Action<global::ElevenLabs.PermittedWebhookToolConfig>? webhook = null,
+            global::System.Action<global::ElevenLabs.PermittedClientToolConfig>? client = null,
+            global::System.Action<global::ElevenLabs.PermittedSystemToolConfig>? system = null,
+            global::System.Action<global::ElevenLabs.MCPToolConfigOutput>? mcp = null,
+            global::System.Action<global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig>? apiIntegrationWebhook = null,
             global::System.Action<global::ElevenLabs.SMBToolConfig>? smb = null,
             bool validate = true)
         {
@@ -574,15 +572,15 @@ namespace ElevenLabs
             var fields = new object?[]
             {
                 Webhook,
-                typeof(global::ElevenLabs.WebhookToolConfigInput),
+                typeof(global::ElevenLabs.PermittedWebhookToolConfig),
                 Client,
-                typeof(global::ElevenLabs.ClientToolConfigInput),
+                typeof(global::ElevenLabs.PermittedClientToolConfig),
                 System,
-                typeof(global::ElevenLabs.SystemToolConfigInput),
+                typeof(global::ElevenLabs.PermittedSystemToolConfig),
                 Mcp,
-                typeof(global::ElevenLabs.MCPToolConfigInput),
+                typeof(global::ElevenLabs.MCPToolConfigOutput),
                 ApiIntegrationWebhook,
-                typeof(global::ElevenLabs.ApiIntegrationWebhookToolConfigInput),
+                typeof(global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig),
                 Smb,
                 typeof(global::ElevenLabs.SMBToolConfig),
             };
@@ -601,11 +599,11 @@ namespace ElevenLabs
         public bool Equals(ToolsVariant1Item other)
         {
             return
-                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.WebhookToolConfigInput?>.Default.Equals(Webhook, other.Webhook) &&
-                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.ClientToolConfigInput?>.Default.Equals(Client, other.Client) &&
-                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.SystemToolConfigInput?>.Default.Equals(System, other.System) &&
-                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.MCPToolConfigInput?>.Default.Equals(Mcp, other.Mcp) &&
-                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.ApiIntegrationWebhookToolConfigInput?>.Default.Equals(ApiIntegrationWebhook, other.ApiIntegrationWebhook) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.PermittedWebhookToolConfig?>.Default.Equals(Webhook, other.Webhook) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.PermittedClientToolConfig?>.Default.Equals(Client, other.Client) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.PermittedSystemToolConfig?>.Default.Equals(System, other.System) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.MCPToolConfigOutput?>.Default.Equals(Mcp, other.Mcp) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.PermittedApiIntegrationWebhookToolConfig?>.Default.Equals(ApiIntegrationWebhook, other.ApiIntegrationWebhook) &&
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.SMBToolConfig?>.Default.Equals(Smb, other.Smb)
                 ;
         }

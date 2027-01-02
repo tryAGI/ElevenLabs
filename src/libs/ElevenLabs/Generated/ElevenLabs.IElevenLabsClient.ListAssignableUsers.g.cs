@@ -5,7 +5,7 @@ namespace ElevenLabs
     public partial interface IElevenLabsClient
     {
         /// <summary>
-        /// Get Agent Conversation Ticket Assignable Users<br/>
+        /// Get Agent Issue Assignable Users<br/>
         /// All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
         /// </summary>
         /// <param name="agentId"></param>
@@ -17,7 +17,7 @@ namespace ElevenLabs
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Get Agent Conversation Ticket Assignable Users<br/>
+        /// Get Agent Issue Assignable Users<br/>
         /// All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
         /// </summary>
         /// <param name="agentId"></param>

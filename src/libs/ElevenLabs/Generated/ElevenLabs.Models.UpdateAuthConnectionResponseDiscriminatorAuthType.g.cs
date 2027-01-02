@@ -43,6 +43,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        Oauth2PasswordGrant,
+        /// <summary>
+        ///
+        /// </summary>
         PrivateKeyJwt,
         /// <summary>
         ///
@@ -82,6 +86,7 @@ namespace ElevenLabs
                 UpdateAuthConnectionResponseDiscriminatorAuthType.Mtls => "mtls",
                 UpdateAuthConnectionResponseDiscriminatorAuthType.Oauth2ClientCredentials => "oauth2_client_credentials",
                 UpdateAuthConnectionResponseDiscriminatorAuthType.Oauth2Jwt => "oauth2_jwt",
+                UpdateAuthConnectionResponseDiscriminatorAuthType.Oauth2PasswordGrant => "oauth2_password_grant",
                 UpdateAuthConnectionResponseDiscriminatorAuthType.PrivateKeyJwt => "private_key_jwt",
                 UpdateAuthConnectionResponseDiscriminatorAuthType.RefreshTokenAuth => "refresh_token_auth",
                 UpdateAuthConnectionResponseDiscriminatorAuthType.SlackBotAuth => "slack_bot_auth",
@@ -105,6 +110,7 @@ namespace ElevenLabs
                 "mtls" => UpdateAuthConnectionResponseDiscriminatorAuthType.Mtls,
                 "oauth2_client_credentials" => UpdateAuthConnectionResponseDiscriminatorAuthType.Oauth2ClientCredentials,
                 "oauth2_jwt" => UpdateAuthConnectionResponseDiscriminatorAuthType.Oauth2Jwt,
+                "oauth2_password_grant" => UpdateAuthConnectionResponseDiscriminatorAuthType.Oauth2PasswordGrant,
                 "private_key_jwt" => UpdateAuthConnectionResponseDiscriminatorAuthType.PrivateKeyJwt,
                 "refresh_token_auth" => UpdateAuthConnectionResponseDiscriminatorAuthType.RefreshTokenAuth,
                 "slack_bot_auth" => UpdateAuthConnectionResponseDiscriminatorAuthType.SlackBotAuth,

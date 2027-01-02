@@ -15,6 +15,12 @@ namespace ElevenLabs
         public global::ElevenLabs.SystemToolConfigInput? TransferToAgent { get; set; }
 
         /// <summary>
+        /// The update state tool
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("update_state")]
+        public global::ElevenLabs.SystemToolConfigInput? UpdateState { get; set; }
+
+        /// <summary>
         /// The end call tool
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("end_call")]
@@ -45,7 +51,7 @@ namespace ElevenLabs
         public global::ElevenLabs.SystemToolConfigInput? PlayKeypadTouchTone { get; set; }
 
         /// <summary>
-        /// The voicemail detection tool
+        /// The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("voicemail_detection")]
         public global::ElevenLabs.SystemToolConfigInput? VoicemailDetection { get; set; }
@@ -61,6 +67,9 @@ namespace ElevenLabs
         /// </summary>
         /// <param name="transferToAgent">
         /// The transfer to agent tool
+        /// </param>
+        /// <param name="updateState">
+        /// The update state tool
         /// </param>
         /// <param name="endCall">
         /// The end call tool
@@ -78,13 +87,14 @@ namespace ElevenLabs
         /// The play DTMF tool
         /// </param>
         /// <param name="voicemailDetection">
-        /// The voicemail detection tool
+        /// The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BuiltInToolsWorkflowOverrideInput(
             global::ElevenLabs.SystemToolConfigInput? transferToAgent,
+            global::ElevenLabs.SystemToolConfigInput? updateState,
             global::ElevenLabs.SystemToolConfigInput? endCall,
             global::ElevenLabs.SystemToolConfigInput? languageDetection,
             global::ElevenLabs.SystemToolConfigInput? transferToNumber,
@@ -93,6 +103,7 @@ namespace ElevenLabs
             global::ElevenLabs.SystemToolConfigInput? voicemailDetection)
         {
             this.TransferToAgent = transferToAgent;
+            this.UpdateState = updateState;
             this.EndCall = endCall;
             this.LanguageDetection = languageDetection;
             this.TransferToNumber = transferToNumber;

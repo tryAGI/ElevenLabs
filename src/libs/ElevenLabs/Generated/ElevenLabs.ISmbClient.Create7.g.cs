@@ -8,7 +8,9 @@ namespace ElevenLabs
         /// Add Transfer Rule<br/>
         /// Add a phone forwarding rule to the named receptionist.
         /// </summary>
-        /// <param name="agentId"></param>
+        /// <param name="agentId">
+        /// ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+        /// </param>
         /// <param name="xiWorkspaceId">
         /// The customer workspace a reseller's API key acts on.
         /// </param>
@@ -16,18 +18,20 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.SMBTransferRule> Create7Async(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.ReceptionTransferRule> Create7Async(
             string agentId,
+            string xiWorkspaceId,
 
-            global::ElevenLabs.SMBCreateTransferRuleRequest request,
-            string? xiWorkspaceId = default,
+            global::ElevenLabs.ReceptionCreateTransferRuleRequest request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Transfer Rule<br/>
         /// Add a phone forwarding rule to the named receptionist.
         /// </summary>
-        /// <param name="agentId"></param>
+        /// <param name="agentId">
+        /// ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+        /// </param>
         /// <param name="xiWorkspaceId">
         /// The customer workspace a reseller's API key acts on.
         /// </param>
@@ -35,26 +39,38 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.SMBTransferRule>> Create7AsResponseAsync(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ReceptionTransferRule>> Create7AsResponseAsync(
             string agentId,
+            string xiWorkspaceId,
 
-            global::ElevenLabs.SMBCreateTransferRuleRequest request,
-            string? xiWorkspaceId = default,
+            global::ElevenLabs.ReceptionCreateTransferRuleRequest request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add Transfer Rule<br/>
         /// Add a phone forwarding rule to the named receptionist.
         /// </summary>
-        /// <param name="agentId"></param>
+        /// <param name="agentId">
+        /// ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.
+        /// </param>
         /// <param name="xiWorkspaceId">
         /// The customer workspace a reseller's API key acts on.
         /// </param>
         /// <param name="label">
         /// Name of the transfer destination, e.g. 'Alvin' or 'Billing team'.
         /// </param>
+        /// <param name="transferMethod">
+        /// 'standard' dials phone_number. 'sip_refer' asks the caller's PBX to take the call to phone_number, sip_uri or extension; it needs a SIP trunk from a reseller that enabled SIP REFER.<br/>
+        /// Default Value: standard
+        /// </param>
         /// <param name="phoneNumber">
-        /// Number to transfer to. Without a country code it is dialed locally in the business's country, so include the country code for a number abroad.
+        /// Number to transfer to. Without a country code it is dialed locally in the business's country, so include the country code for a number abroad. Required for a standard transfer.
+        /// </param>
+        /// <param name="sipUri">
+        /// SIP address to transfer to over SIP REFER.
+        /// </param>
+        /// <param name="extension">
+        /// Extension on the reseller's PBX to transfer to over SIP REFER, sent as sip:&lt;extension&gt;@&lt;the reseller's PBX domain&gt;.
         /// </param>
         /// <param name="condition">
         /// What the caller does that triggers the transfer, e.g. 'The caller asks to speak to a human or to Alvin'. Describe only the trigger; do not restate the phone number or the word 'transfer'.
@@ -65,12 +81,15 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.SMBTransferRule> Create7Async(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.ReceptionTransferRule> Create7Async(
             string agentId,
+            string xiWorkspaceId,
             string label,
-            string phoneNumber,
             string condition,
-            string? xiWorkspaceId = default,
+            global::ElevenLabs.ReceptionTransferMethod? transferMethod = default,
+            string? phoneNumber = default,
+            string? sipUri = default,
+            string? extension = default,
             string? postDialDigits = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);

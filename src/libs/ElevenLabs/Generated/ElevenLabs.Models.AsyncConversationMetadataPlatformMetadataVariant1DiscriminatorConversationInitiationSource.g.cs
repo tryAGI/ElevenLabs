@@ -15,6 +15,10 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        SlackIntegration,
+        /// <summary>
+        ///
+        /// </summary>
         ZendeskIntegration,
     }
 
@@ -31,6 +35,7 @@ namespace ElevenLabs
             return value switch
             {
                 AsyncConversationMetadataPlatformMetadataVariant1DiscriminatorConversationInitiationSource.PlainIntegration => "plain_integration",
+                AsyncConversationMetadataPlatformMetadataVariant1DiscriminatorConversationInitiationSource.SlackIntegration => "slack_integration",
                 AsyncConversationMetadataPlatformMetadataVariant1DiscriminatorConversationInitiationSource.ZendeskIntegration => "zendesk_integration",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -43,6 +48,7 @@ namespace ElevenLabs
             return value switch
             {
                 "plain_integration" => AsyncConversationMetadataPlatformMetadataVariant1DiscriminatorConversationInitiationSource.PlainIntegration,
+                "slack_integration" => AsyncConversationMetadataPlatformMetadataVariant1DiscriminatorConversationInitiationSource.SlackIntegration,
                 "zendesk_integration" => AsyncConversationMetadataPlatformMetadataVariant1DiscriminatorConversationInitiationSource.ZendeskIntegration,
                 _ => null,
             };

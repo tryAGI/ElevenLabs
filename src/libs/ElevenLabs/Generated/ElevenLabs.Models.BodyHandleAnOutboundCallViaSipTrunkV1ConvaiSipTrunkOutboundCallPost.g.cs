@@ -42,6 +42,13 @@ namespace ElevenLabs
         public global::ElevenLabs.TelephonyCallConfigInput? TelephonyCallConfig { get; set; }
 
         /// <summary>
+        /// Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.<br/>
+        /// Default Value: false
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("async")]
+        public bool? Async { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -57,6 +64,10 @@ namespace ElevenLabs
         /// <param name="telephonyCallConfig">
         /// Default Value: {"ringing_timeout_secs":60,"twilio_call_recording_enabled":false}
         /// </param>
+        /// <param name="async">
+        /// Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.<br/>
+        /// Default Value: false
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -65,13 +76,15 @@ namespace ElevenLabs
             string agentPhoneNumberId,
             string toNumber,
             global::ElevenLabs.ConversationInitiationClientDataRequestInput? conversationInitiationClientData,
-            global::ElevenLabs.TelephonyCallConfigInput? telephonyCallConfig)
+            global::ElevenLabs.TelephonyCallConfigInput? telephonyCallConfig,
+            bool? async)
         {
             this.AgentId = agentId ?? throw new global::System.ArgumentNullException(nameof(agentId));
             this.AgentPhoneNumberId = agentPhoneNumberId ?? throw new global::System.ArgumentNullException(nameof(agentPhoneNumberId));
             this.ToNumber = toNumber ?? throw new global::System.ArgumentNullException(nameof(toNumber));
             this.ConversationInitiationClientData = conversationInitiationClientData;
             this.TelephonyCallConfig = telephonyCallConfig;
+            this.Async = async;
         }
 
         /// <summary>

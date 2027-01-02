@@ -21,6 +21,13 @@ namespace ElevenLabs
         public object? Procedures { get; set; }
 
         /// <summary>
+        /// Default Value: continue
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("completion_behavior")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::ElevenLabs.JsonConverters.EndProcedureCompletionBehaviorJsonConverter))]
+        public global::ElevenLabs.EndProcedureCompletionBehavior? CompletionBehavior { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -33,15 +40,20 @@ namespace ElevenLabs
         /// Default Value: end_procedure
         /// </param>
         /// <param name="procedures"></param>
+        /// <param name="completionBehavior">
+        /// Default Value: continue
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public EndProcedureToolConfig(
             string? systemToolType,
-            object? procedures)
+            object? procedures,
+            global::ElevenLabs.EndProcedureCompletionBehavior? completionBehavior)
         {
             this.SystemToolType = systemToolType;
             this.Procedures = procedures;
+            this.CompletionBehavior = completionBehavior;
         }
 
         /// <summary>

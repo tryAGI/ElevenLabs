@@ -61,6 +61,19 @@ namespace ElevenLabs
         public bool? UseAudioAsReference { get; set; }
 
         /// <summary>
+        /// The ID of the finetune to use for the generation
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("finetune_id")]
+        public string? FinetuneId { get; set; }
+
+        /// <summary>
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("finetune_strength")]
+        public double? FinetuneStrength { get; set; }
+
+        /// <summary>
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
         /// Default Value: false
         /// </summary>
@@ -105,6 +118,13 @@ namespace ElevenLabs
         /// When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.<br/>
         /// Default Value: false
         /// </param>
+        /// <param name="finetuneId">
+        /// The ID of the finetune to use for the generation
+        /// </param>
+        /// <param name="finetuneStrength">
+        /// How strongly the finetune influences the generation, where 1 is the strongest..<br/>
+        /// Default Value: 1F
+        /// </param>
         /// <param name="signWithC2pa">
         /// Whether to sign the generated song with C2PA. Applicable only for mp3 files.<br/>
         /// Default Value: false
@@ -120,6 +140,8 @@ namespace ElevenLabs
             bool? addSfx,
             bool? separateTracks,
             bool? useAudioAsReference,
+            string? finetuneId,
+            double? finetuneStrength,
             bool? signWithC2pa)
         {
             this.Videos = videos ?? throw new global::System.ArgumentNullException(nameof(videos));
@@ -129,6 +151,8 @@ namespace ElevenLabs
             this.AddSfx = addSfx;
             this.SeparateTracks = separateTracks;
             this.UseAudioAsReference = useAudioAsReference;
+            this.FinetuneId = finetuneId;
+            this.FinetuneStrength = finetuneStrength;
             this.SignWithC2pa = signWithC2pa;
         }
 

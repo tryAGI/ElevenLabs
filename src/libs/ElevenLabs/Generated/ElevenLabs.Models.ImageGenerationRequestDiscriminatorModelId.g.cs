@@ -52,6 +52,14 @@ namespace ElevenLabs
         ///
         /// </summary>
         GptImage25Sunburst,
+        /// <summary>
+        ///
+        /// </summary>
+        GptImage26Flare,
+        /// <summary>
+        ///
+        /// </summary>
+        GptImage26Sunburst,
     }
 
     /// <summary>
@@ -77,6 +85,8 @@ namespace ElevenLabs
                 ImageGenerationRequestDiscriminatorModelId.GptImage2 => "gpt-image-2",
                 ImageGenerationRequestDiscriminatorModelId.GptImage25Flare => "gpt-image-2.5-flare",
                 ImageGenerationRequestDiscriminatorModelId.GptImage25Sunburst => "gpt-image-2.5-sunburst",
+                ImageGenerationRequestDiscriminatorModelId.GptImage26Flare => "gpt-image-2.6-flare",
+                ImageGenerationRequestDiscriminatorModelId.GptImage26Sunburst => "gpt-image-2.6-sunburst",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -98,6 +108,8 @@ namespace ElevenLabs
                 "gpt-image-2" => ImageGenerationRequestDiscriminatorModelId.GptImage2,
                 "gpt-image-2.5-flare" => ImageGenerationRequestDiscriminatorModelId.GptImage25Flare,
                 "gpt-image-2.5-sunburst" => ImageGenerationRequestDiscriminatorModelId.GptImage25Sunburst,
+                "gpt-image-2.6-flare" => ImageGenerationRequestDiscriminatorModelId.GptImage26Flare,
+                "gpt-image-2.6-sunburst" => ImageGenerationRequestDiscriminatorModelId.GptImage26Sunburst,
                 _ => null,
             };
         }

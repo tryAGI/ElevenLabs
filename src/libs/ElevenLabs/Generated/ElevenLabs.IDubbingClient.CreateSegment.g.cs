@@ -57,6 +57,10 @@ namespace ElevenLabs
         /// <param name="endS">
         /// End time of the segment, in seconds.
         /// </param>
+        /// <param name="disabled">
+        /// Exclude the segment from dubbing, keeping the source audio over its span.<br/>
+        /// Default Value: false
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -66,6 +70,7 @@ namespace ElevenLabs
             string speakerId,
             double startS,
             double endS,
+            bool? disabled = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

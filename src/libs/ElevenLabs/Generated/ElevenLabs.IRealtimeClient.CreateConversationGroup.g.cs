@@ -12,9 +12,9 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.RealtimeConversationGroupResponseModel> CreateConversationGroupAsync(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationGroupResponseModel> CreateConversationGroupAsync(
 
-            global::ElevenLabs.CreateRealtimeConversationGroupRequestModel request,
+            global::ElevenLabs.CreateConversationGroupRequestModel request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -25,9 +25,9 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::ElevenLabs.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.RealtimeConversationGroupResponseModel>> CreateConversationGroupAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.AutoSDKHttpResponse<global::ElevenLabs.ConversationGroupResponseModel>> CreateConversationGroupAsResponseAsync(
 
-            global::ElevenLabs.CreateRealtimeConversationGroupRequestModel request,
+            global::ElevenLabs.CreateConversationGroupRequestModel request,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -43,7 +43,7 @@ namespace ElevenLabs
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        global::System.Threading.Tasks.Task<global::ElevenLabs.RealtimeConversationGroupResponseModel> CreateConversationGroupAsync(
+        global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationGroupResponseModel> CreateConversationGroupAsync(
             string title,
             string? description = default,
             global::ElevenLabs.AutoSDKRequestOptions? requestOptions = default,

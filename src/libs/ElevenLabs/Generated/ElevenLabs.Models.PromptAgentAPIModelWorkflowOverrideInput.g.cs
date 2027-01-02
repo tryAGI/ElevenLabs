@@ -139,7 +139,7 @@ namespace ElevenLabs
         /// A list of tools that the agent can use over the course of the conversation, use tool_ids instead
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tools")]
-        public global::System.Collections.Generic.IList<global::ElevenLabs.ToolsVariant1Item>? Tools { get; set; }
+        public global::System.Collections.Generic.IList<global::ElevenLabs.ToolsVariant1Item2>? Tools { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -241,7 +241,7 @@ namespace ElevenLabs
             string? timezone,
             global::ElevenLabs.AnyOf<global::ElevenLabs.BackupLLMDefault, global::ElevenLabs.BackupLLMDisabled, global::ElevenLabs.BackupLLMOverride>? backupLlmConfig,
             double? cascadeTimeoutSeconds,
-            global::System.Collections.Generic.IList<global::ElevenLabs.ToolsVariant1Item>? tools)
+            global::System.Collections.Generic.IList<global::ElevenLabs.ToolsVariant1Item2>? tools)
         {
             this.Prompt = prompt;
             this.Llm = llm;

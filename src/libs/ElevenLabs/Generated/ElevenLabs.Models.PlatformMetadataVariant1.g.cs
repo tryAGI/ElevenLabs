@@ -87,6 +87,43 @@ namespace ElevenLabs
         public global::ElevenLabs.ZendeskPlatformMetadata PickZendeskIntegration() => ZendeskIntegration is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'ZendeskIntegration' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::ElevenLabs.SlackPlatformMetadata? SlackIntegration { get; init; }
+#else
+        public global::ElevenLabs.SlackPlatformMetadata? SlackIntegration { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(SlackIntegration))]
+#endif
+        public bool IsSlackIntegration => SlackIntegration != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickSlackIntegration(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::ElevenLabs.SlackPlatformMetadata? value)
+        {
+            value = SlackIntegration;
+            return IsSlackIntegration;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::ElevenLabs.SlackPlatformMetadata PickSlackIntegration() => SlackIntegration is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'SlackIntegration' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -136,22 +173,48 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator PlatformMetadataVariant1(global::ElevenLabs.SlackPlatformMetadata value) => new PlatformMetadataVariant1((global::ElevenLabs.SlackPlatformMetadata?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::ElevenLabs.SlackPlatformMetadata?(PlatformMetadataVariant1 @this) => @this.SlackIntegration;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public PlatformMetadataVariant1(global::ElevenLabs.SlackPlatformMetadata? value)
+        {
+            SlackIntegration = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static PlatformMetadataVariant1 FromSlackIntegration(global::ElevenLabs.SlackPlatformMetadata? value) => new PlatformMetadataVariant1(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public PlatformMetadataVariant1(
             global::ElevenLabs.AsyncConversationMetadataPlatformMetadataVariant1DiscriminatorConversationInitiationSource? conversationInitiationSource,
             global::ElevenLabs.PlainPlatformMetadata? plainIntegration,
-            global::ElevenLabs.ZendeskPlatformMetadata? zendeskIntegration
+            global::ElevenLabs.ZendeskPlatformMetadata? zendeskIntegration,
+            global::ElevenLabs.SlackPlatformMetadata? slackIntegration
             )
         {
             ConversationInitiationSource = conversationInitiationSource;
 
             PlainIntegration = plainIntegration;
             ZendeskIntegration = zendeskIntegration;
+            SlackIntegration = slackIntegration;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            SlackIntegration as object ??
             ZendeskIntegration as object ??
             PlainIntegration as object
             ;
@@ -161,7 +224,8 @@ namespace ElevenLabs
         /// </summary>
         public override string? ToString() =>
             PlainIntegration?.ToString() ??
-            ZendeskIntegration?.ToString()
+            ZendeskIntegration?.ToString() ??
+            SlackIntegration?.ToString()
             ;
 
         /// <summary>
@@ -169,7 +233,7 @@ namespace ElevenLabs
         /// </summary>
         public bool Validate()
         {
-            return IsPlainIntegration && !IsZendeskIntegration || !IsPlainIntegration && IsZendeskIntegration;
+            return IsPlainIntegration && !IsZendeskIntegration && !IsSlackIntegration || !IsPlainIntegration && IsZendeskIntegration && !IsSlackIntegration || !IsPlainIntegration && !IsZendeskIntegration && IsSlackIntegration;
         }
 
         /// <summary>
@@ -178,6 +242,7 @@ namespace ElevenLabs
         public TResult? Match<TResult>(
             global::System.Func<global::ElevenLabs.PlainPlatformMetadata, TResult>? plainIntegration = null,
             global::System.Func<global::ElevenLabs.ZendeskPlatformMetadata, TResult>? zendeskIntegration = null,
+            global::System.Func<global::ElevenLabs.SlackPlatformMetadata, TResult>? slackIntegration = null,
             bool validate = true)
         {
             if (validate)
@@ -193,6 +258,10 @@ namespace ElevenLabs
             {
                 return zendeskIntegration(__value1);
             }
+            else if (SlackIntegration is { } __value2 && slackIntegration != null)
+            {
+                return slackIntegration(__value2);
+            }
 
             return default(TResult);
         }
@@ -204,6 +273,8 @@ namespace ElevenLabs
             global::System.Action<global::ElevenLabs.PlainPlatformMetadata>? plainIntegration = null,
 
             global::System.Action<global::ElevenLabs.ZendeskPlatformMetadata>? zendeskIntegration = null,
+
+            global::System.Action<global::ElevenLabs.SlackPlatformMetadata>? slackIntegration = null,
             bool validate = true)
         {
             if (validate)
@@ -218,6 +289,10 @@ namespace ElevenLabs
             else if (ZendeskIntegration is { } __value1)
             {
                 zendeskIntegration?.Invoke(__value1);
+            }
+            else if (SlackIntegration is { } __value2)
+            {
+                slackIntegration?.Invoke(__value2);
             }
         }
 
@@ -227,6 +302,7 @@ namespace ElevenLabs
         public void Switch(
             global::System.Action<global::ElevenLabs.PlainPlatformMetadata>? plainIntegration = null,
             global::System.Action<global::ElevenLabs.ZendeskPlatformMetadata>? zendeskIntegration = null,
+            global::System.Action<global::ElevenLabs.SlackPlatformMetadata>? slackIntegration = null,
             bool validate = true)
         {
             if (validate)
@@ -241,6 +317,10 @@ namespace ElevenLabs
             else if (ZendeskIntegration is { } __value1)
             {
                 zendeskIntegration?.Invoke(__value1);
+            }
+            else if (SlackIntegration is { } __value2)
+            {
+                slackIntegration?.Invoke(__value2);
             }
         }
 
@@ -255,6 +335,8 @@ namespace ElevenLabs
                 typeof(global::ElevenLabs.PlainPlatformMetadata),
                 ZendeskIntegration,
                 typeof(global::ElevenLabs.ZendeskPlatformMetadata),
+                SlackIntegration,
+                typeof(global::ElevenLabs.SlackPlatformMetadata),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -272,7 +354,8 @@ namespace ElevenLabs
         {
             return
                 global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.PlainPlatformMetadata?>.Default.Equals(PlainIntegration, other.PlainIntegration) &&
-                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.ZendeskPlatformMetadata?>.Default.Equals(ZendeskIntegration, other.ZendeskIntegration)
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.ZendeskPlatformMetadata?>.Default.Equals(ZendeskIntegration, other.ZendeskIntegration) &&
+                global::System.Collections.Generic.EqualityComparer<global::ElevenLabs.SlackPlatformMetadata?>.Default.Equals(SlackIntegration, other.SlackIntegration)
                 ;
         }
 

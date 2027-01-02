@@ -74,6 +74,12 @@ namespace ElevenLabs
         public global::ElevenLabs.EditedTranscriptVariant1? EditedTranscript { get; set; }
 
         /// <summary>
+        /// Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("speaker_names")]
+        public global::System.Collections.Generic.Dictionary<string, string>? SpeakerNames { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -112,6 +118,9 @@ namespace ElevenLabs
         /// <param name="editedTranscript">
         /// Result of the optional transcript edit: the edited text, or an error if it could not be produced. Absent when no edit was requested. On success, both `text` and `edited_text` hold the edited transcript; compare them with the top-level `text` to see what changed.
         /// </param>
+        /// <param name="speakerNames">
+        /// Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -125,7 +134,8 @@ namespace ElevenLabs
             string? transcriptionId,
             global::System.Collections.Generic.IList<global::ElevenLabs.DetectedEntity>? entities,
             double? audioDurationSecs,
-            global::ElevenLabs.EditedTranscriptVariant1? editedTranscript)
+            global::ElevenLabs.EditedTranscriptVariant1? editedTranscript,
+            global::System.Collections.Generic.Dictionary<string, string>? speakerNames)
         {
             this.LanguageCode = languageCode ?? throw new global::System.ArgumentNullException(nameof(languageCode));
             this.LanguageProbability = languageProbability;
@@ -137,6 +147,7 @@ namespace ElevenLabs
             this.Entities = entities;
             this.AudioDurationSecs = audioDurationSecs;
             this.EditedTranscript = editedTranscript;
+            this.SpeakerNames = speakerNames;
         }
 
         /// <summary>

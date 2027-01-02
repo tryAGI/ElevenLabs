@@ -80,6 +80,12 @@ namespace ElevenLabs
         /// <summary>
         ///
         /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("campaign")]
+        public global::ElevenLabs.BatchCallingCampaignInformation? Campaign { get; set; }
+
+        /// <summary>
+        ///
+        /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("termination_reason")]
         public string? TerminationReason { get; set; }
 
@@ -190,6 +196,12 @@ namespace ElevenLabs
         public global::System.Collections.Generic.IList<global::ElevenLabs.ConversationVoiceRewardModel>? VoiceRewards { get; set; }
 
         /// <summary>
+        /// Delivery status of each post-call webhook event the conversation's webhook settings send. Unset until the conversation's post-call webhooks run, and for conversations from before this field was added.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("post_call_webhooks")]
+        public global::System.Collections.Generic.Dictionary<string, global::ElevenLabs.PostCallWebhookDelivery>? PostCallWebhooks { get; set; }
+
+        /// <summary>
         /// Total fiat cost of the conversation in USD, i.e. the sum of the LLM price and the non-LLM platform price (the fiat analogue of ``cost``). ``None`` when neither is set (e.g. conversations that predate fiat cost tracking).<br/>
         /// Included only in responses
         /// </summary>
@@ -220,6 +232,7 @@ namespace ElevenLabs
         /// <param name="charging"></param>
         /// <param name="phoneCall"></param>
         /// <param name="batchCall"></param>
+        /// <param name="campaign"></param>
         /// <param name="terminationReason"></param>
         /// <param name="error"></param>
         /// <param name="warnings"></param>
@@ -247,6 +260,9 @@ namespace ElevenLabs
         /// Default Value: unknown
         /// </param>
         /// <param name="voiceRewards"></param>
+        /// <param name="postCallWebhooks">
+        /// Delivery status of each post-call webhook event the conversation's webhook settings send. Unset until the conversation's post-call webhooks run, and for conversations from before this field was added.
+        /// </param>
         /// <param name="costFiat">
         /// Total fiat cost of the conversation in USD, i.e. the sum of the LLM price and the non-LLM platform price (the fiat analogue of ``cost``). ``None`` when neither is set (e.g. conversations that predate fiat cost tracking).<br/>
         /// Included only in responses
@@ -266,6 +282,7 @@ namespace ElevenLabs
             global::ElevenLabs.ConversationChargingCommonModel? charging,
             global::ElevenLabs.PhoneCallVariant1? phoneCall,
             global::ElevenLabs.ConversationHistoryBatchCallModel? batchCall,
+            global::ElevenLabs.BatchCallingCampaignInformation? campaign,
             string? terminationReason,
             global::ElevenLabs.ConversationHistoryErrorCommonModel? error,
             global::System.Collections.Generic.IList<string>? warnings,
@@ -284,6 +301,7 @@ namespace ElevenLabs
             global::ElevenLabs.AgentDefinitionSource? agentCreatedFrom,
             global::ElevenLabs.AgentDefinitionSource? agentLastUpdatedFrom,
             global::System.Collections.Generic.IList<global::ElevenLabs.ConversationVoiceRewardModel>? voiceRewards,
+            global::System.Collections.Generic.Dictionary<string, global::ElevenLabs.PostCallWebhookDelivery>? postCallWebhooks,
             double? costFiat)
         {
             this.StartTimeUnixSecs = startTimeUnixSecs;
@@ -297,6 +315,7 @@ namespace ElevenLabs
             this.Charging = charging;
             this.PhoneCall = phoneCall;
             this.BatchCall = batchCall;
+            this.Campaign = campaign;
             this.TerminationReason = terminationReason;
             this.Error = error;
             this.Warnings = warnings;
@@ -315,6 +334,7 @@ namespace ElevenLabs
             this.AgentCreatedFrom = agentCreatedFrom;
             this.AgentLastUpdatedFrom = agentLastUpdatedFrom;
             this.VoiceRewards = voiceRewards;
+            this.PostCallWebhooks = postCallWebhooks;
             this.CostFiat = costFiat;
         }
 

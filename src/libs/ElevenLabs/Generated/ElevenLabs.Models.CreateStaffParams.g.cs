@@ -15,7 +15,7 @@ namespace ElevenLabs
         public string? SmbToolType { get; set; }
 
         /// <summary>
-        /// Whether to offer a working_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.<br/>
+        /// Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.<br/>
         /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("per_resource_timezones")]
@@ -34,7 +34,7 @@ namespace ElevenLabs
         /// Default Value: create_staff
         /// </param>
         /// <param name="perResourceTimezones">
-        /// Whether to offer a working_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.<br/>
+        /// Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.<br/>
         /// Default Value: false
         /// </param>
 #if NET7_0_OR_GREATER

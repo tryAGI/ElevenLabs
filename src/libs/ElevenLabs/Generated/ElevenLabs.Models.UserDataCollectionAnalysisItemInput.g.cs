@@ -25,7 +25,7 @@ namespace ElevenLabs
         /// LLM to use for this item. If unset, the attaching agent's analysis_llm default is used.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("llm")]
-        public global::ElevenLabs.Llm? Llm { get; set; }
+        public global::ElevenLabs.AnalysisLLM? Llm { get; set; }
 
         /// <summary>
         /// Default Value: data_collection
@@ -72,7 +72,7 @@ namespace ElevenLabs
             string name,
             global::ElevenLabs.DataCollectionValueSchema valueSchema,
             string? source,
-            global::ElevenLabs.Llm? llm,
+            global::ElevenLabs.AnalysisLLM? llm,
             string? kind)
         {
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
